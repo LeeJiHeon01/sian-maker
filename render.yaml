@@ -1,0 +1,8 @@
+# Render Blueprint: one free Docker web service for the JSP prototypes
+services:
+  - type: web
+    name: sian-maker
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true

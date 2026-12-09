@@ -1,0 +1,7 @@
+.git
+.idea
+.claude
+.playwright-mcp
+doc
+tools
+*.md
