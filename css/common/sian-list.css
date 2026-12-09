@@ -1,0 +1,50 @@
+/* ==========================================================
+   css/common/sian-list.css — 시안 목록 화면(jsp/index.jsp) 전용
+   ========================================================== */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh;
+  font: 400 15px/1.6 "Pretendard Variable", Pretendard, system-ui, "Malgun Gothic", sans-serif;
+  color: #111827; background: #f4f7fb; word-break: keep-all;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 72px 24px; }
+.eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2251ff; }
+h1 { margin: 8px 0 0; font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+.desc { margin: 8px 0 0; color: #5b6475; }
+.card { margin-top: 32px; background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(16,38,90,.04), 0 8px 24px rgba(16,38,90,.06); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; padding: 0; }
+th, td { padding: 18px 24px; text-align: left; vertical-align: middle; }
+thead th { font-size: 13px; font-weight: 700; color: #5b6475; background: #fafbfd; border-bottom: 1px solid #e3e7ee; }
+tbody tr { border-top: 1px solid #e3e7ee; transition: background-color .2s; }
+tbody tr:first-child { border-top: 0; }
+tbody tr:hover { background: #f7f9ff; }
+.no { width: 88px; font-weight: 800; font-variant-numeric: tabular-nums; color: #2251ff; }
+.name { font-weight: 700; font-size: 16px; }
+.concept { color: #5b6475; }
+.path a { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: #2251ff; text-decoration: none; }
+.path a:hover { text-decoration: underline; }
+.path .path_ui { display: block; margin-top: 4px; font-family: inherit; font-size: 12px; font-weight: 600; color: #5b6475; }
+.date { width: 120px; color: #5b6475; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.go { width: 120px; text-align: right; white-space: nowrap; }
+.go a {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px;
+  font-size: 14px; font-weight: 700; color: #fff; background: #2251ff; border-radius: 999px; text-decoration: none;
+  transition: background-color .2s;
+}
+.go a:hover { background: #1638c9; }
+.go a:focus-visible, .path a:focus-visible { outline: 2px solid #2251ff; outline-offset: 2px; }
+.blind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tip { margin-top: 24px; font-size: 13px; color: #5b6475; }
+.tip code { padding: 2px 6px; border-radius: 4px; background: #e9edf5; font-size: 12px; }
+@media (max-width: 768px) {
+  .wrap { padding: 40px 16px; }
+  h1 { font-size: 26px; }
+  thead { display: none; }
+  tbody tr { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 16px; }
+  th, td { padding: 0; }
+  .no { flex: 0 0 100%; width: auto; }
+  tbody td:not(.no) { flex: 0 0 100%; }
+  .go { text-align: left; margin-top: 8px; width: auto; }
+  .date { width: auto; }
+}

@@ -1,0 +1,84 @@
+/* tokens.css — sian_5 (DESIGN-sian_5.md) */
+:root {
+  --sl-pager: seg;   /* 카드 슬라이드 아래 위치 표시 모양 (kit.js) */
+  --bp-gnb: 901;            /* 이 너비(px)부터 데스크톱 메뉴. core.js가 읽는다 (숫자만) */
+  --color-brand-900: #16181b;
+  --color-brand-800: #202328;
+  --color-brand-700: #33373e;
+  --color-primary: #ff6a13;        /* 면 · 선 · 큰 그래픽용. 글자에는 --color-primary-text */
+  --color-primary-text: #c2410c;   /* 흰 바탕 오렌지 글자 (대비 5.2:1) */
+  --color-primary-active: #e0560a;
+  --color-primary-soft: #fff1e8;
+  --color-accent: #ffb27f;
+  --color-blue: #3a63ff;
+  --color-blue-soft: #eef2ff;
+  --color-on-primary: #ffffff;
+  --color-on-fill: #16181b;        /* 오렌지(primary) 면 위 글자색 — 흰 글자는 대비 부족 */
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #16181b;
+  --color-ink-secondary: #3a3d44;
+  --color-ink-muted: #60646d;
+  --color-ink-faint: #6b7079;   /* 작은 글자 대비 4.5:1 이상 */
+  --color-hairline: #e4e6ea;
+  --color-input-border: #cdd1d8;
+  --color-footer: #16181b;
+  --color-footer-ink: #a4a8b0;
+  --color-success: #14915a;
+  --color-warning: #d97706;
+  --color-danger: #d92d20;
+  --color-on-dark-muted: rgba(255,255,255,0.72);
+  --color-on-dark-line: rgba(255,255,255,0.14);
+  --color-on-dark-fill: rgba(255,255,255,0.06);
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: var(--font-display-override, var(--font-sans));
+
+  --text-display: 800 60px/1.14 var(--font-display);
+  --text-heading-1: 800 42px/1.2 var(--font-display);
+  --text-heading-2: 700 30px/1.28 var(--font-sans);
+  --text-heading-3: 700 22px/1.36 var(--font-sans);
+  --text-title: 700 18px/1.45 var(--font-sans);
+  --text-body-lg: 400 18px/1.65 var(--font-sans);
+  --text-body-md: 400 16px/1.65 var(--font-sans);
+  --text-body-sm: 400 15px/1.55 var(--font-sans);
+  --text-button: 600 16px/1.4 var(--font-sans);
+  --text-caption: 500 13px/1.5 var(--font-sans);
+  --text-eyebrow: 700 13px/1.4 var(--font-sans);
+  --tracking-display: -1.8px;
+  --tracking-heading-1: -1.2px;
+  --tracking-heading-2: -0.7px;
+  --tracking-heading-3: -0.4px;
+  --tracking-title: -0.2px;
+  --tracking-eyebrow: 0.8px;
+
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 9999px;
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px; --space-24: 24px;
+  --space-32: 32px; --space-40: 40px; --space-48: 48px; --space-64: 64px; --space-96: 96px; --space-120: 120px;
+  --space-section: var(--space-120);
+
+  --shadow-card: 0 1px 2px rgba(15, 20, 40, 0.04), 0 8px 24px rgba(15, 20, 40, 0.06);
+  --shadow-lift: 0 2px 6px rgba(15, 20, 40, 0.06), 0 20px 44px rgba(15, 20, 40, 0.14);
+
+  --container-max: 1280px;
+  --container-gutter: 24px;
+  --header-utility: 0px;
+  --header-main: 80px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slide: 700ms;
+  --duration-reveal: 800ms;
+
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --radius-lg: 14px; --radius-xl: 22px;
+  /* 시안 목록 버튼 (css/common/sian-tools.css) */
+  --sian-back-bg: rgba(22, 24, 27, 0.84);
+  --sian-back-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  :root { --container-gutter: 20px; --space-section: 72px; --header-main: 64px; }
+}

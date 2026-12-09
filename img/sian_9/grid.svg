@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <!-- 시안 9 모티프: 달력 · 공고판 칸 (직접 그림) -->
+  <g fill="none" stroke="#1f3f8f" stroke-opacity="0.12" stroke-width="1">
+    <path d="M0 0.5H560M0 70.5H560M0 140.5H560M0 210.5H560M0 280.5H560M0 350.5H560M0 419.5H560"/>
+    <path d="M0.5 0V420M80.5 0V420M160.5 0V420M240.5 0V420M320.5 0V420M400.5 0V420M480.5 0V420M559.5 0V420"/>
+  </g>
+  <g fill="#1f3f8f">
+    <rect x="96" y="86" width="16" height="16" fill-opacity="0.16"/>
+    <rect x="256" y="156" width="16" height="16" fill-opacity="0.22"/>
+    <rect x="416" y="86" width="16" height="16" fill-opacity="0.12"/>
+    <rect x="336" y="296" width="16" height="16" fill-opacity="0.18"/>
+  </g>
+  <rect x="176" y="226" width="16" height="16" fill="#b3361d" fill-opacity="0.5"/>
+</svg>

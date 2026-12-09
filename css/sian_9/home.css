@@ -1,0 +1,67 @@
+/* ==========================================================
+   home.css — 시안 9 메인에만 있는 배치 (비주얼 · 바로가기 겹침 · 교육 2단 · 소식 2단)
+   부품 모양은 components.css
+   ========================================================== */
+
+/* 1. 비주얼: 소개 글 + 마감 달력 */
+.hero { position: relative; padding-block: var(--space-64) var(--space-120); background: var(--color-canvas-soft); overflow: hidden; }
+.hero::before { content: ""; position: absolute; right: 0; top: 0; width: 560px; height: 420px; background: url("../../img/sian_9/grid.svg") no-repeat right top; pointer-events: none; }
+.hero_in { position: relative; display: flex; align-items: center; gap: var(--space-64); }
+.hero_txt { flex: 1 1 0; min-width: 0; }
+.hero_eye { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--text-eyebrow); color: var(--color-primary); }
+.hero_eye::before { content: ""; width: 8px; height: 8px; background: currentColor; }
+.hero_tit { margin-top: var(--space-16); font: var(--text-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.hero_tit em { font-style: normal; color: var(--color-primary); }
+.hero_desc { margin-top: var(--space-16); font: var(--text-body-lg); color: var(--color-ink-muted); }
+.hero_act { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-32); }
+.hero_note { margin-top: var(--space-40); padding-top: var(--space-20); border-top: 1px solid var(--color-input-border); font: var(--text-body-sm); color: var(--color-ink-secondary); }
+.hero_note a { font-weight: 700; color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+.hero_note .dd { margin-left: var(--space-4); }
+.hero .cal { flex: 0 0 460px; min-width: 0; }
+
+/* 2. 바로가기: 비주얼 아래에 걸친 흰 판 */
+.qk { position: relative; z-index: 1; margin-top: calc(var(--space-64) * -1); }
+.qk .qk_list { border: 1px solid var(--color-hairline); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-card); overflow: hidden; }
+
+/* 4. 교육: 왼쪽 분야 + 오른쪽 슬라이드 */
+.edu { display: flex; gap: var(--space-64); }
+.edu_side { flex: 0 0 300px; display: flex; flex-direction: column; }
+.edu_side .sl_ctrl { margin-top: var(--space-32); }
+.edu_main { flex: 1 1 0; min-width: 0; }
+
+/* 6. 소식 + 행사 */
+.news { display: flex; gap: var(--space-48); align-items: flex-start; }
+.news_main { flex: 1 1 0; min-width: 0; }
+.news_head { display: flex; align-items: center; gap: var(--space-24); padding-bottom: var(--space-16); border-bottom: 2px solid var(--color-ink); }
+.news_head .sec_tit { margin-top: 0; }
+.news_head .link_more { margin-left: auto; }
+.evt { flex: 0 0 420px; padding: var(--space-24) var(--space-24) var(--space-8); border-radius: var(--radius-lg); background: var(--color-canvas-soft); }
+.evt_head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }
+.evt_tit { font: var(--text-heading-3); letter-spacing: var(--tracking-heading-3); }
+
+@media (max-width: 1280px) {
+  .hero .cal { flex-basis: 420px; }
+  .hero_in { gap: var(--space-40); }
+}
+@media (max-width: 1024px) {
+  .hero { padding-top: var(--space-48); }
+  .hero_in { flex-direction: column; align-items: stretch; }
+  .hero .cal { flex: none; }
+  .hero::before { opacity: 0.6; }
+  .edu { flex-direction: column; gap: var(--space-32); }
+  .edu_side { flex: none; }
+  .edu_cats { display: flex; flex-wrap: wrap; gap: var(--space-8); border-top: 0; }
+  .edu_cats li { flex: none; }
+  .edu_cat { gap: var(--space-8); width: auto; padding: var(--space-8) var(--space-16); border: 1px solid var(--color-on-dark-line); border-radius: var(--radius-sm); }
+  .edu_cat[aria-pressed="true"] { padding-left: var(--space-16); background: var(--color-surface); color: var(--color-brand-900); box-shadow: none; }
+  .edu_cat[aria-pressed="true"] .txt_num { color: var(--color-primary); }
+  .news { flex-direction: column; align-items: stretch; }
+  .news_main { flex: none; }
+  .evt { flex: none; width: 100%; }
+}
+@media (max-width: 640px) {
+  .hero::before { display: none; }
+  .news_head { flex-wrap: wrap; gap: var(--space-12); }
+  .hero_act .btn { flex: 1 1 100%; }
+  .qk { margin-top: calc(var(--space-48) * -1); }
+}

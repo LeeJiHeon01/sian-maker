@@ -1,0 +1,104 @@
+/* ==========================================================
+   tokens.css — DESIGN.md(Hangyeol Civic) 토큰
+   색·폰트·간격·라운드·그림자는 여기 있는 변수만 사용한다.
+   DESIGN.md를 바꾸면 이 파일도 함께 갱신한다.
+   ========================================================== */
+:root {
+  /* ---------- Colors ---------- */
+  --color-brand-900: #0a1a3f;
+  --color-brand-800: #10265a;
+  --color-brand-700: #1b3a80;
+  --color-primary: #2251ff;
+  --color-primary-active: #1638c9;
+  --color-primary-soft: #eaf0ff;
+  --color-accent: #3fd0ff;
+  --color-on-primary: #ffffff;
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-ink: #111827;
+  --color-ink-secondary: #374151;
+  --color-ink-muted: #5b6475;
+  --color-ink-faint: #8a93a3;
+  --color-hairline: #e3e7ee;
+  --color-input-border: #cfd6e2;
+  --color-footer: #0d1220;
+  --color-footer-ink: #aab2c2;
+  --color-success: #0f8a45;
+  --color-warning: #d9480f;
+  --color-danger: #d92d20;
+
+  /* 네이비 배경 위 반투명 */
+  --color-on-dark-muted: rgba(255, 255, 255, 0.72);
+  --color-on-dark-line: rgba(255, 255, 255, 0.16);
+  --color-on-dark-fill: rgba(255, 255, 255, 0.08);
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --text-display: 800 56px/1.18 var(--font-sans);
+  --text-heading-1: 800 40px/1.22 var(--font-sans);
+  --text-heading-2: 700 30px/1.28 var(--font-sans);
+  --text-heading-3: 700 22px/1.36 var(--font-sans);
+  --text-title: 700 18px/1.45 var(--font-sans);
+  --text-body-lg: 400 18px/1.65 var(--font-sans);
+  --text-body-md: 400 16px/1.65 var(--font-sans);
+  --text-body-sm: 400 15px/1.55 var(--font-sans);
+  --text-button: 600 16px/1.4 var(--font-sans);
+  --text-caption: 500 13px/1.5 var(--font-sans);
+  --text-eyebrow: 700 13px/1.4 var(--font-sans);
+
+  --tracking-display: -1.6px;
+  --tracking-heading-1: -1.1px;
+  --tracking-heading-2: -0.7px;
+  --tracking-heading-3: -0.4px;
+  --tracking-title: -0.2px;
+  --tracking-eyebrow: 0.6px;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ---------- Spacing ---------- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-section: var(--space-120);
+
+  /* ---------- Elevation ---------- */
+  --shadow-card: 0 1px 2px rgba(16, 38, 90, 0.04), 0 8px 24px rgba(16, 38, 90, 0.06);
+  --shadow-lift: 0 2px 6px rgba(16, 38, 90, 0.06), 0 20px 44px rgba(16, 38, 90, 0.14);
+
+  /* ---------- Layout ---------- */
+  --container-max: 1280px;
+  --container-gutter: 24px;
+  --header-utility: 36px;
+  --header-main: 80px;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slide: 700ms;
+  --duration-reveal: 800ms;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --container-gutter: 20px;
+    --space-section: 72px;
+    --header-main: 64px;
+  }
+}

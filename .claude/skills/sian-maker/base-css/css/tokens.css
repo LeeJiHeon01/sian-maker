@@ -1,0 +1,47 @@
+@charset "utf-8";
+/* 토큰 : common.css · board.css 가 쓰는 색 · 글꼴 변수. 프로젝트(시안)마다 이 파일 값만 바꾼다.
+   기본값은 cis. common.css 보다 먼저 불러온다. */
+:root {
+	/* 대표색 (rgb 는 rgba(var(--main_color_rgb), .12) 처럼 투명도용) */
+	--main_color: #4026FF;
+	--sub_color: #1A4DFF;
+	--main_color_rgb: 64, 38, 255;
+	--sub_color_rgb: 26, 77, 255;
+
+	/* 글꼴 */
+	--tit_font: 'Pretendard', sans-serif;
+	--txt_font: 'Pretendard', sans-serif;
+
+	/* 기능색 : 버튼(btn-*) · 배경(bg_*) · 글자(txt_*) */
+	--ad-primary: #1A4DFF;
+	--ad-secondary: #3F48CC;
+	--ad-success: #07B9DE;
+	--ad-danger: #F73463;
+	--ad-warning: #FBBC05;
+	--ad-info: #43D1A7;
+	--ad-light: #F7FAFD;
+	--ad-dark: #00081F;
+	--ad-gray: #8592A3;
+	--ad-white: #ffffff;
+
+	--ad-primary-rgb: 26, 77, 255;
+	--ad-secondary-rgb: 63, 72, 204;
+	--ad-success-rgb: 7, 185, 222;
+	--ad-danger-rgb: 247, 52, 99;
+	--ad-warning-rgb: 251, 188, 5;
+	--ad-info-rgb: 67, 209, 167;
+	--ad-light-rgb: 247, 250, 253;
+	--ad-dark-rgb: 0, 8, 31;
+	--ad-gray-rgb: 133, 146, 163;
+	--ad-white-rgb: 255, 255, 255;
+
+	/* 글자 · 선 · 면 : cis 에서 hex 로 반복해 쓰던 값 */
+	--tit_color: #222;
+	--txt_strong: #333;
+	--txt_color: #666;
+	--txt_mute: #767676;
+	--line_color: #ddd;
+	--line_soft: #eee;
+	--line_form: #E6EBF1;
+	--bg_soft: #f9f9f9;
+}

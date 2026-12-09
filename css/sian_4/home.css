@@ -1,0 +1,87 @@
+/* ==========================================================
+   home.css — 시안 4 메인 (새봄창업타운 · Saebom Village)
+   흐름: 아치 사진 히어로 → 아이소메트릭 건물 층별 안내 → 요금(월/1년) → 혜택 → 모임(좌석) → FAQ
+   크림 바탕 + 숲색 행동 + 테라코타 · 햇살 노랑 포인트, 큰 라운드.
+   ========================================================== */
+
+/* ---------- 1. Hero ---------- */
+.hero { padding-block: var(--space-48) var(--space-96); overflow: hidden; }
+.hero_grid { display: flex; gap: var(--space-48); align-items: center; }
+.hero_grid > :first-child { flex: 0 0 calc((100% - var(--space-48)) * 1.05 / 2.05); min-width: 0; }   /* 1.05 : 1 */
+.hero_pill { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 var(--space-16); border-radius: var(--radius-full); background: #fff; box-shadow: 0 1px 0 var(--color-hairline); font: var(--text-body-sm); font-weight: 700; }
+.hero_live { width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 0 rgba(224,103,58,.5); animation: live 1.8s ease-out infinite; }
+@keyframes live { to { box-shadow: 0 0 0 10px rgba(224,103,58,0); } }
+.hero_tit { margin-top: var(--space-24); font: 800 60px/1.15 var(--font-sans); letter-spacing: -2.4px; }
+.hero_tit span { position: relative; display: inline-block; color: var(--color-primary); }
+.hero_tit span::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: 4px; height: 16px; background: var(--color-sun); border-radius: 8px; z-index: -1; transform: scaleX(0); transform-origin: left; transition: transform 900ms var(--ease-out) 600ms; }
+.hero_tit.is_vis span::after { transform: scaleX(1); }
+.hero_desc { margin-top: var(--space-20); max-width: 30em; font: var(--text-body-lg); color: var(--color-ink-secondary); }
+.hero_cta { display: flex; flex-wrap: wrap; gap: var(--space-12); margin-top: var(--space-32); }
+.hero_cta .btn_lf { height: 54px; padding: 0 var(--space-24); font-size: 16px; }
+.hero_fact { display: flex; flex-wrap: wrap; gap: var(--space-32); margin-top: var(--space-48); padding-top: var(--space-24); border-top: 1px dashed var(--color-input-border); }
+.hero_fact dt { font: var(--text-caption); color: var(--color-ink-muted); }
+.hero_fact dd { margin-top: 2px; font: 800 20px/1.2 var(--font-sans); letter-spacing: -0.5px; }
+.hero_vis { position: relative; flex: none; margin-left: auto; width: min(500px, calc((100% - var(--space-48)) / 2.05)); aspect-ratio: 5 / 6; }
+
+/* ---------- 2. Floors ---------- */
+.flr { background: #fff; border-radius: var(--radius-xl); margin-inline: var(--space-16); }
+.flr_body { display: flex; flex-wrap: wrap; --col: 2; gap: var(--space-48); --cg: var(--space-48); align-items: center; }
+.flr_body > * { flex: 0 0 calc((100% - (var(--col) - 1) * var(--cg)) / var(--col)); min-width: 0; }
+.bld { width: 100%; max-width: 520px; display: block; margin-inline: auto; overflow: visible; }
+.bld_floor { cursor: pointer; transition: transform 500ms var(--ease-out); outline: none; }
+.bld_top { fill: #fffaf2; stroke: #e2d3bb; stroke-width: 1.2; transition: fill 400ms var(--ease-out); }
+.bld_left { fill: #f0b79b; transition: fill 400ms; }
+.bld_right { fill: #d98d6b; transition: fill 400ms; }
+.bld_win path { fill: #fff3e2; opacity: .75; }
+.bld_lbl { font: 800 18px/1 var(--font-sans); fill: var(--color-ink-faint); pointer-events: none; transition: fill 400ms; }
+.bld_floor:hover .bld_top { fill: var(--color-sun-soft); }
+.bld_floor.is_act { transform: translateX(-26px); }
+.bld_floor.is_act .bld_top { fill: var(--color-sun); }
+.bld_floor.is_act .bld_left { fill: #2c7560; }
+.bld_floor.is_act .bld_right { fill: var(--color-primary); }
+.bld_floor.is_act .bld_win path { fill: #c8ecd9; }
+.bld_floor.is_act .bld_lbl { fill: var(--color-ink); }
+.bld_floor:focus-visible .bld_top { stroke: var(--color-primary); stroke-width: 3; }
+.ftabs { display: flex; flex-wrap: wrap; --col: 5; gap: 6px; --cg: 6px; padding: 6px; border-radius: var(--radius-full); background: var(--color-canvas); }
+.ftabs > * { flex: 0 0 calc((100% - (var(--col) - 1) * var(--cg)) / var(--col)); min-width: 0; }
+.ftab { display: flex; flex-direction: column; align-items: center; gap: 0; height: 52px; justify-content: center; border: 0; border-radius: var(--radius-full); background: transparent; cursor: pointer; color: var(--color-ink-muted); transition: background-color var(--duration-base), color var(--duration-base); }
+.ftab b { font: 800 16px/1.1 var(--font-sans); }
+.ftab span { font: 600 10.5px/1.2 var(--font-sans); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+.ftab:hover { color: var(--color-ink); }
+.ftab[aria-selected="true"] { background: var(--color-primary); color: #fff; }
+
+/* ---------- 4. Perks ---------- */
+.perk_in { display: flex; gap: var(--space-48); align-items: flex-start; }
+.perk_in > :first-child { flex: 0 0 320px; }
+.perk_in > :last-child { flex: 1 1 0; min-width: 0; }
+
+/* ---------- 6. FAQ ---------- */
+.faq_in { display: flex; gap: var(--space-48); align-items: flex-start; }
+.faq_in > :first-child { flex: 0 0 360px; }
+.faq_in > :last-child { flex: 1 1 0; min-width: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .hero_tit { font-size: 50px; letter-spacing: -2px; }
+  .perk_in, .faq_in { flex-direction: column; align-items: stretch; gap: var(--space-24); }
+  .perk_in > :first-child, .faq_in > :first-child { flex-basis: auto; }
+}
+@media (max-width: 1024px) {
+  .hero_grid { flex-direction: column; align-items: stretch; }
+  .hero_grid > :first-child { flex-basis: auto; }
+  .hero_vis { flex: none; align-self: center; margin-left: 0; width: min(440px, 86%); }
+  .flr_body { --col: 1; gap: var(--space-24); --cg: var(--space-24); }
+  .bld { max-width: 420px; }
+}
+@media (max-width: 768px) {
+  .hero { padding-block: var(--space-32) var(--space-64); }
+  .hero_tit { font-size: 38px; letter-spacing: -1.4px; }
+  .hero_desc { font: var(--text-body-md); }
+  .hero_fact { gap: var(--space-16) var(--space-32); }
+  .hero_fact > div { flex: 0 0 calc(50% - var(--space-16)); }
+  .flr { margin-inline: 0; border-radius: var(--radius-lg); }
+}
+@media (max-width: 600px) {
+  .ftab span { display: none; }
+  .bld_floor.is_act { transform: translateX(-14px); }
+}

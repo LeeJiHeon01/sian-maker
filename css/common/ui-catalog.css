@@ -1,0 +1,45 @@
+/* ==========================================================
+   css/common/ui-catalog.css — 시안별 "컴포넌트 모음" 화면(jsp/sian_N/ui.jsp) 틀
+   각 시안 tokens.css 값으로 그려지므로 시안마다 그 시안 색 · 글꼴로 보인다.
+   (화면 틀만 담당. 카드 · 슬라이드 모양은 각 시안 components.css)
+   ========================================================== */
+.uic { padding-block: var(--space-48) var(--space-96); }
+.uic_head { padding-bottom: var(--space-32); border-bottom: 1px solid var(--color-hairline); }
+.uic_head h1 { font: var(--text-heading-1); letter-spacing: var(--tracking-heading-1, -0.8px); }
+.uic_head p { margin-top: var(--space-8); color: var(--color-ink-muted); max-width: 48em; }
+.uic_toc { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-24); }
+.uic_toc a { display: inline-flex; align-items: center; height: 32px; padding: 0 var(--space-12); border: 1px solid var(--color-hairline); border-radius: var(--radius-full); font: var(--text-caption); font-weight: 600; color: var(--color-ink-secondary); background: var(--color-surface); }
+.uic_toc a:hover { border-color: var(--color-ink); text-decoration: none; }
+
+.uic_sec { padding-top: var(--space-64); scroll-margin-top: calc(var(--header-main) + 16px); }
+.uic_lbl { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-8) var(--space-16); margin-bottom: var(--space-24); }
+.uic_lbl h2 { font: var(--text-heading-3); letter-spacing: var(--tracking-heading-3, -0.3px); }
+.uic_lbl code, .uic_code {
+  font: 500 12.5px/1.6 var(--font-mono, ui-monospace, "SFMono-Regular", Consolas, monospace);
+  color: var(--color-ink-muted);
+}
+.uic_code { display: block; margin-top: var(--space-16); padding: var(--space-12) var(--space-16); border-radius: var(--radius-md); background: var(--color-canvas-soft); color: var(--color-ink-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.uic_note { margin-top: var(--space-8); font: var(--text-body-sm); color: var(--color-ink-muted); }
+
+/* 유틸 견본 */
+.uic_swts { --col: 7; display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.uic_swts > * { flex: 0 0 calc((100% - (var(--col) - 1) * var(--space-12)) / var(--col)); min-width: 0; }
+@media (max-width: 1024px) { .uic_swts { --col: 4; } }
+@media (max-width: 600px) { .uic_swts { --col: 2; } }
+.uic_swt { padding: var(--space-16); border: 1px solid var(--color-hairline); border-radius: var(--radius-md); background: var(--color-surface); }
+.uic_swt i { display: block; height: 10px; margin-bottom: var(--space-12); border-radius: var(--radius-sm); background: currentColor; }   /* 글자색 유틸 견본: 색 띠로 보여 줌 */
+.uic_swt b { display: block; font: var(--text-title); }
+.uic_swt span { display: block; margin-top: 4px; font: 500 12px/1.4 var(--font-mono, ui-monospace, monospace); color: var(--color-ink-muted); }
+.uic_type > * + * { margin-top: var(--space-12); }
+.uic_type span { margin-left: var(--space-12); font: 500 12px/1 var(--font-mono, ui-monospace, monospace); color: var(--color-ink-muted); vertical-align: middle; }
+.uic_row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+.uic_pn { padding: var(--space-32); border-radius: var(--radius-lg); background: var(--color-surface); }
+.uic_pn_dk { background: var(--color-brand-900); color: var(--color-on-primary); }
+.uic_pn_sf { background: var(--color-canvas-soft); }
+
+@media (max-width: 768px) {
+  .uic_head h1 { font: var(--text-heading-2); }
+  .uic_pn { padding: var(--space-20); }
+}
+.uic_swt.bg_main span { color: inherit; }   /* 대표색 배경 견본 안의 이름표는 배경 대비 글자색 그대로 */
+.uic_dark { padding: var(--space-24); border-radius: var(--radius-lg); }   /* 어두운 바탕 컴포넌트 미리보기 */

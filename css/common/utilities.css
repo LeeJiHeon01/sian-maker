@@ -1,0 +1,113 @@
+/* ==========================================================
+   css/common/utilities.css — 모든 시안 공통 유틸 클래스
+   이름 규칙: 종류_값, 언더바 빼고 8글자 이하  (txt_err, bg_soft, fw_bold, mt_24 ...)
+   색은 모두 각 시안 tokens.css 변수를 쓰므로, 같은 클래스라도 시안마다 그 시안 색으로 보인다.
+   인라인 style="" 대신 여기 클래스를 쓴다. 없는 건 여기 추가한다 (한 시안에서만 쓰면 그 시안 components.css).
+   ========================================================== */
+
+/* ---------- 글자 색 ---------- */
+.txt_main   { color: var(--color-primary) !important; }
+.txt_point    { color: var(--color-accent) !important; }
+.txt_ink       { color: var(--color-ink) !important; }
+.txt_sub       { color: var(--color-ink-secondary) !important; }
+.txt_mute     { color: var(--color-ink-muted) !important; }
+.txt_faint     { color: var(--color-ink-faint) !important; }
+.txt_ok   { color: var(--color-success) !important; }
+.txt_warn   { color: var(--color-warning) !important; }
+.txt_err    { color: var(--color-danger) !important; }
+.txt_white     { color: var(--color-on-primary) !important; }
+
+/* ---------- 배경 ---------- */
+.bg_canvas  { background-color: var(--color-canvas) !important; }
+.bg_soft    { background-color: var(--color-canvas-soft) !important; }
+.bg_surf { background-color: var(--color-surface) !important; }
+.bg_main { background-color: var(--color-primary) !important; color: var(--color-on-fill, var(--color-on-primary)); }
+.bg_tint    { background-color: var(--color-primary-soft) !important; }
+
+/* ---------- 글자 크기 (시안 타입 스케일) ---------- */
+.fs_disp { font: var(--text-display); letter-spacing: var(--tracking-display, -1px); }
+.fs_h1      { font: var(--text-heading-1); letter-spacing: var(--tracking-heading-1, -0.8px); }
+.fs_h2      { font: var(--text-heading-2); letter-spacing: var(--tracking-heading-2, -0.5px); }
+.fs_h3      { font: var(--text-heading-3); letter-spacing: var(--tracking-heading-3, -0.3px); }
+.fs_title   { font: var(--text-title); }
+.fs_lg      { font: var(--text-body-lg); }
+.fs_md      { font: var(--text-body-md); }
+.fs_sm      { font: var(--text-body-sm); }
+.fs_cap { font: var(--text-caption); }
+
+/* ---------- 글자 모양 ---------- */
+.fw_reg { font-weight: 400 !important; }
+.fw_medium  { font-weight: 500 !important; }
+.fw_bold    { font-weight: 700 !important; }
+.fw_heavy   { font-weight: 800 !important; }
+.ta_left    { text-align: left !important; }
+.ta_center  { text-align: center !important; }
+.ta_right   { text-align: right !important; }
+.txt_num { font-variant-numeric: tabular-nums; }
+.txt_mono   { font-family: var(--font-mono, ui-monospace, "SFMono-Regular", Consolas, monospace); }
+.nowrap { white-space: nowrap; }
+.txt_line   { text-decoration: line-through; }
+
+/* 말줄임: 한 줄 / 두 줄 / 세 줄 */
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.clamp_2, .clamp_3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp_2 { -webkit-line-clamp: 2; line-clamp: 2; }
+.clamp_3 { -webkit-line-clamp: 3; line-clamp: 3; }
+
+/* ---------- 간격 (4·8 배수, 토큰) ---------- */
+.mt_0  { margin-top: 0 !important; }
+.mt_8  { margin-top: var(--space-8) !important; }
+.mt_12 { margin-top: var(--space-12) !important; }
+.mt_16 { margin-top: var(--space-16) !important; }
+.mt_24 { margin-top: var(--space-24) !important; }
+.mt_32 { margin-top: var(--space-32) !important; }
+.mt_40 { margin-top: var(--space-40) !important; }
+.mt_48 { margin-top: var(--space-48) !important; }
+.mb_0  { margin-bottom: 0 !important; }
+.mb_8  { margin-bottom: var(--space-8) !important; }
+.mb_16 { margin-bottom: var(--space-16) !important; }
+.mb_24 { margin-bottom: var(--space-24) !important; }
+.mb_32 { margin-bottom: var(--space-32) !important; }
+.gap_8  { gap: var(--space-8) !important; }
+.gap_16 { gap: var(--space-16) !important; }
+.gap_24 { gap: var(--space-24) !important; }
+
+/* ---------- 배치 ---------- */
+.d_flex   { display: flex !important; }
+.d_block  { display: block !important; }
+.d_inline { display: inline-flex !important; }
+.ai_center { align-items: center !important; }
+.jc_btw { justify-content: space-between !important; }
+.jc_center  { justify-content: center !important; }
+.jc_end     { justify-content: flex-end !important; }
+.flex_wrap  { flex-wrap: wrap !important; }
+.w_full     { width: 100% !important; }
+
+/* ---------- 모서리 · 그림자 (시안 토큰) ---------- */
+.rd_sm   { border-radius: var(--radius-sm) !important; }
+.rd_md   { border-radius: var(--radius-md) !important; }
+.rd_lg   { border-radius: var(--radius-lg) !important; }
+.rd_full { border-radius: var(--radius-full) !important; }
+.shd_card { box-shadow: var(--shadow-card) !important; }
+.line_top    { border-top: 1px solid var(--color-hairline) !important; }
+.line_btm { border-bottom: 1px solid var(--color-hairline) !important; }
+
+/* ---------- 이미지 비율 (카드 썸네일 등) ---------- */
+.rt_16x9, .rt_4x3, .rt_1x1, .rt_3x4 { overflow: hidden; }
+.rt_16x9 { aspect-ratio: 16 / 9; }
+.rt_4x3  { aspect-ratio: 4 / 3; }
+.rt_1x1  { aspect-ratio: 1 / 1; }
+.rt_3x4  { aspect-ratio: 3 / 4; }
+:is(.rt_16x9, .rt_4x3, .rt_1x1, .rt_3x4) > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 보이기 · 숨기기 ---------- */
+.blind {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+@media (max-width: 768px) { .hide_mo { display: none !important; } }
+@media (min-width: 769px) { .hide_pc { display: none !important; } }
+
+/* 표 칸 너비 (th · col에만, 항상 %) — <col class="w_10"> */
+.w_5 { width: 5%; } .w_10 { width: 10%; } .w_15 { width: 15%; } .w_20 { width: 20%; } .w_25 { width: 25%; } .w_30 { width: 30%; } .w_35 { width: 35%; } .w_40 { width: 40%; } .w_45 { width: 45%; } .w_50 { width: 50%; }

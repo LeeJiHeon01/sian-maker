@@ -1,0 +1,122 @@
+/* ==========================================================
+   tokens.css — 시안 9 (한빛시 청년창업지원센터 · "남색 공고판") · DESIGN-sian_9.md
+   흰 바탕 위 남색 하나로 이끈다. 마감 임박은 벽돌 빨강 글자로만 짧게.
+   색·폰트·간격·라운드·그림자는 여기 있는 변수만 사용한다.
+   ========================================================== */
+:root {
+  --sl-pager: bar;          /* 카드 슬라이드 위치: 차오르는 막대 (components.css .sl_prog) */
+  --bp-gnb: 1281;           /* 이 너비(px)부터 데스크톱 메뉴. core.js가 읽는다 (숫자만) */
+
+  /* ---------- Colors ---------- */
+  --color-brand-900: #0f1d3d;   /* 교육 띠 · 전체 메뉴 머리 */
+  --color-brand-800: #172a55;
+  --color-primary: #1f3f8f;     /* 남색 — 주요 버튼 · 링크 · 선택 (흰 글자 9.6:1) */
+  --color-primary-active: #183273;
+  --color-primary-soft: #e8eefb;
+  --color-primary-line: #c3d1f0;
+  --color-primary-text: #1f3f8f;
+  --color-accent: #ffc56b;      /* 남색 위 짧은 강조 글자 · 선 (넓은 면 금지) */
+  --color-hot: #b3361d;         /* 마감 임박 글자 (흰 바탕 6.1:1) */
+  --color-hot-soft: #fdece7;
+  --color-on-primary: #ffffff;
+  --color-on-fill: #ffffff;
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #f1f4f9;
+  --color-surface: #ffffff;
+  --color-ink: #121a2b;
+  --color-ink-secondary: #333d52;
+  --color-ink-muted: #566075;   /* 흰 바탕 6.3:1 */
+  --color-ink-faint: #8790a3;   /* 장식 · 비활성 전용 */
+  --color-hairline: #e1e6ef;
+  --color-input-border: #c2c9d6;
+  --color-footer: #f1f4f9;
+  --color-footer-ink: #333d52;
+  --color-success: #17704a;
+  --color-warning: #8a5a00;
+  --color-danger: #c0301f;
+  --color-danger-soft: #fde8e6;
+
+  --color-on-dark-muted: rgba(255, 255, 255, 0.76);
+  --color-on-dark-line: rgba(255, 255, 255, 0.18);
+  --color-on-dark-fill: rgba(255, 255, 255, 0.08);
+  --color-scrim: rgba(15, 29, 61, 0.56);
+  --color-booked: #c3d1f0;      /* 예약 현황 표: 예약된 칸 */
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --text-display: 800 46px/1.26 var(--font-sans);
+  --text-heading-1: 800 32px/1.3 var(--font-sans);
+  --text-heading-2: 700 24px/1.36 var(--font-sans);
+  --text-heading-3: 700 19px/1.42 var(--font-sans);
+  --text-title: 700 17px/1.45 var(--font-sans);
+  --text-body-lg: 400 18px/1.7 var(--font-sans);
+  --text-body-md: 400 16px/1.7 var(--font-sans);
+  --text-body-sm: 400 15px/1.6 var(--font-sans);
+  --text-button: 700 15px/1.4 var(--font-sans);
+  --text-caption: 500 13px/1.5 var(--font-sans);
+  --text-eyebrow: 700 14px/1.4 var(--font-sans);
+  --text-num: 800 22px/1 var(--font-sans);
+
+  --tracking-display: -1.4px;
+  --tracking-heading-1: -1px;
+  --tracking-heading-2: -0.6px;
+  --tracking-heading-3: -0.4px;
+
+  /* ---------- Radius (각진 편) ---------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ---------- Spacing ---------- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-section: 104px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-card: 0 1px 2px rgba(15, 29, 61, 0.06), 0 6px 18px rgba(15, 29, 61, 0.07);
+  --shadow-lift: 0 2px 6px rgba(15, 29, 61, 0.08), 0 20px 44px rgba(15, 29, 61, 0.16);
+
+  /* ---------- Layout ---------- */
+  --container-max: 1360px;
+  --container-gutter: 32px;
+  --header-main: 84px;
+  --sub-w: 460px;       /* 하위 메뉴 판 너비 */
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slide: 700ms;
+  --duration-reveal: 860ms;
+  --duration-flow: 48s;  /* 관련기관 띠 한 바퀴 */
+
+  /* 시안 목록 버튼 (css/common/sian-tools.css) */
+  --sian-back-bg: rgba(15, 29, 61, 0.9);
+  --sian-back-radius: 4px;
+}
+
+@media (max-width: 1280px) {
+  :root { --header-main: 68px; }
+}
+@media (max-width: 768px) {
+  :root {
+    --container-gutter: 20px;
+    --space-section: 72px;
+    --text-display: 800 30px/1.32 var(--font-sans);
+    --text-heading-1: 800 26px/1.34 var(--font-sans);
+    --text-heading-2: 700 21px/1.4 var(--font-sans);
+  }
+}

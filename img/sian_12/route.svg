@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" fill="none">
+  <!-- 시안 12 모티프: 동네 길 선 + 센터 핀 (푸터 장식) -->
+  <path d="M0 150 C 90 150 110 70 200 72 S 320 150 400 128 S 520 40 640 52" stroke="#d9c2f0" stroke-opacity=".35" stroke-width="14" stroke-linecap="round"/>
+  <path d="M0 150 C 90 150 110 70 200 72 S 320 150 400 128 S 520 40 640 52" stroke="#d9c2f0" stroke-opacity=".7" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M260 0 C 270 60 250 120 300 200" stroke="#ffffff" stroke-opacity=".12" stroke-width="8"/>
+  <circle cx="200" cy="72" r="9" fill="#d9c2f0"/><circle cx="200" cy="72" r="18" stroke="#d9c2f0" stroke-opacity=".5" stroke-width="2"/>
+  <circle cx="400" cy="128" r="9" fill="#d9c2f0"/>
+  <circle cx="560" cy="58" r="9" fill="#d9c2f0"/>
+</svg>
