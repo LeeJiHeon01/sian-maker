@@ -33,6 +33,29 @@
 
 다운로드 URL 형식: `https://images.unsplash.com/photo-<ID>?w=...&fit=crop`
 
+## 시안 13 상권닥터 매물 사진 (Unsplash License)
+
+| 파일 | 원본 |
+|---|---|
+| store/cafe-interior.jpg | https://unsplash.com/photos/1554118811-1e0d58224f24 (2026-12-09, Unsplash License) |
+| store/coffee-shop.jpg | https://unsplash.com/photos/1501339847302-ac426a4a7cbb (2026-12-09, Unsplash License) |
+| store/cafe-bar.jpg | https://unsplash.com/photos/1453614512568-c4024d13c247 (2026-12-09, Unsplash License) |
+| store/cafe-counter.jpg | https://unsplash.com/photos/1559925393-8be0ec4767c8 (2026-12-09, Unsplash License) |
+| store/restaurant.jpg | https://unsplash.com/photos/1517248135467-4c7edcad34c4 (2026-12-09, Unsplash License) |
+| store/restaurant-2.jpg | https://unsplash.com/photos/1555396273-367ea4eb4db5 (2026-12-09, Unsplash License) |
+| store/office.jpg | https://unsplash.com/photos/1497366216548-37526070297c (2026-12-09, Unsplash License) |
+| store/office-2.jpg | https://unsplash.com/photos/1497366754035-f200968a6e72 (2026-12-09, Unsplash License) |
+| store/building.jpg | https://unsplash.com/photos/1486406146926-c627a92ad1ab (2026-12-09, Unsplash License) |
+| store/apt-room.jpg | https://unsplash.com/photos/1560448204-e02f11c3d0e2 (2026-12-09, Unsplash License) |
+| store/apt-room-2.jpg | https://unsplash.com/photos/1522708323590-d24dbb6b0267 (2026-12-09, Unsplash License) |
+| store/shop.jpg | https://unsplash.com/photos/1441986300917-64674bd600d8 (2026-12-09, Unsplash License) |
+| store/bakery.jpg | https://unsplash.com/photos/1509440159596-0249088772ff (2026-12-09, Unsplash License) |
+| store/burger.jpg | https://unsplash.com/photos/1568901346375-23c9450c58cd (2026-12-09, Unsplash License) |
+| store/pizza.jpg | https://unsplash.com/photos/1513104890138-7c749659a591 (2026-12-09, Unsplash License) |
+| store/apartment.jpg | https://unsplash.com/photos/1545324418-cc1a3fa10c00 (2026-12-09, Unsplash License) |
+| store/storefront.jpg | https://unsplash.com/photos/1528698827591-e19ccd7bc23d (2026-12-09, Unsplash License) |
+| store/street-shops.jpg | https://unsplash.com/photos/1519567241046-7f570eee3ce6 (2026-12-09, Unsplash License) |
+
 ## 직접 그린 장식 (SVG, 출처 표기 불필요)
 
 | 파일 | 내용 |
@@ -40,6 +63,10 @@
 | sian_9/grid.svg | 시안 9 모티프 — 달력 · 공고판 칸 |
 | sian_10/steps.svg | 시안 10 모티프 — 창업 단계 계단 |
 | sian_12/route.svg | 시안 12 모티프 — 동네 길 선 + 센터 핀 (푸터) |
+| sian_13/pulse.svg | 시안 13 모티프 — 맥박 선 (심전도 → 매출 그래프) |
+| sian_13/map-city.svg · map-region.svg | 시안 13 지도 대신 쓰는 그림 (대구 시내 · 대구 · 경북) — 실제 지도 서비스 아님 |
+| sian_13/logo-symbol.png | 상권닥터 심볼 — 화면설계서 doc/sangkwon/img 에서 가져옴 (고객 제공 로고, 시안 확인용) |
+| common/icon_check.svg · icon_radio.svg · icon_down.png | 회사 기준 CSS(sian-maker base-css/images) 복사 |
 
 ## 글꼴 · 아이콘
 
@@ -48,3 +75,5 @@
 | 글꼴 | Noto Serif KR (시안 11 제목) | Google Fonts CDN | SIL OFL 1.1 | 2026-11-29 |
 | 글꼴 | G마켓 산스 Medium · Bold (시안 12 제목) | jsDelivr (projectnoonnu) | G마켓 무료 글꼴 — 상업 이용 허용 | 2026-11-29 |
 | 아이콘 | boxicons 2.1.4 (시안 11 · 12) | unpkg CDN | MIT | 2026-11-29 |
+| 글꼴 | IBM Plex Sans KR (시안 13 제목 · 숫자) | Google Fonts CDN | SIL OFL 1.1 | 2026-12-09 |
+| 아이콘 | boxicons 2.1.4 (시안 13) | unpkg CDN | MIT | 2026-12-09 |

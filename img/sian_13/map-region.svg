@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <!-- 시안 13 지도 그림: 대구 · 경북 일부(시 · 군 경계 · 강 · 고속도로). 시연용 그림 -->
+  <rect width="1200" height="800" fill="#eef0e7"/>
+  <g fill="#e3e7d9" stroke="#cfd5c2" stroke-width="2" stroke-dasharray="8 6">
+    <path d="M80 80 L420 60 L470 300 L300 360 L90 330 Z"/>
+    <path d="M300 360 L470 300 L560 420 L470 520 L330 500 Z"/>
+    <path d="M470 300 L820 280 L860 600 L640 680 L470 520 L560 420 Z"/>
+    <path d="M820 280 L1120 240 L1150 560 L860 600 Z"/>
+    <path d="M420 60 L1100 40 L1120 240 L820 280 L470 300 Z"/>
+    <path d="M90 330 L300 360 L330 500 L470 520 L640 680 L380 760 L70 700 Z"/>
+  </g>
+  <!-- 낙동강 · 금호강 -->
+  <path d="M300 20 C330 200 300 330 350 450 S420 650 380 790" fill="none" stroke="#c7dae2" stroke-width="22" stroke-linecap="round"/>
+  <path d="M360 470 C480 470 560 430 660 440 S900 420 1180 380" fill="none" stroke="#c7dae2" stroke-width="12" stroke-linecap="round"/>
+  <!-- 고속도로 -->
+  <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round">
+    <path d="M60 150 L360 300 L640 470 L1180 600"/>
+    <path d="M640 470 L700 60"/>
+    <path d="M640 470 L560 790"/>
+    <path d="M640 470 L1180 300"/>
+  </g>
+  <!-- 시 · 군 이름 -->
+  <g font-family="Pretendard, sans-serif" font-size="24" font-weight="700" fill="#a3aa96" text-anchor="middle">
+    <text x="250" y="210">구미시</text>
+    <text x="420" y="420">칠곡군</text>
+    <text x="660" y="560">대구광역시</text>
+    <text x="990" y="440">경산시</text>
+    <text x="760" y="150">군위군</text>
+    <text x="260" y="640">고령군 · 성주군</text>
+  </g>
+</svg>
