@@ -1,4 +1,7 @@
 {
+  "permissions": {
+    "allow": ["Bash(python tools/fetch_photos.py:*)"]
+  },
   "hooks": {
     "PostToolUse": [
       {
