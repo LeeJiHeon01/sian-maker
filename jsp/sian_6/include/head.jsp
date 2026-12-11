@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_6/tokens.css">
 <%-- 공통(css/common) → 시안(css/sian_6) 순서. 페이지 전용 css는 각 페이지 <head>에서 추가 --%>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/common/reset.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/legacy/reset.css">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_6/components.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/common/utilities.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/common/sian-tools.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/legacy/utilities.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/legacy/sian-tools.css">
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
-<script src="${pageContext.request.contextPath}/js/common/boot.js"></script>
+<script src="${pageContext.request.contextPath}/js/legacy/boot.js"></script>
 <script src="${pageContext.request.contextPath}/js/sian_6/mock-data.js" defer></script>
-<script src="${pageContext.request.contextPath}/js/common/core.js" defer></script>
-<script src="${pageContext.request.contextPath}/js/common/kit.js" defer></script>
+<script src="${pageContext.request.contextPath}/js/legacy/core.js" defer></script>
+<script src="${pageContext.request.contextPath}/js/legacy/kit.js" defer></script>
 <script src="${pageContext.request.contextPath}/js/sian_6/ui.js" defer></script>

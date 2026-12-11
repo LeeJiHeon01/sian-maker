@@ -1,15 +1,16 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%--
-  시안 8 컴포넌트 모음 — 메인에 쓰인 조각을 home.css 없이 따로 불러 본 화면.
+  시안 8 컴포넌트 모음 — 메인에 쓰인 카드 · 슬라이드 · 버튼 · 유틸을 다른 페이지처럼 따로 불러 본 화면.
+  home.css 를 쓰지 않는다 → 여기서 제대로 보이면 다른 페이지에서도 그대로 쓸 수 있다.
   그리는 방법: js/common/ui-catalog.js (data-ui="함수명" data-mock="데이터키")
 --%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <%@ include file="/jsp/sian_8/include/head.jsp" %>
-  <title>컴포넌트 모음 | 온누리청년정책센터</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common/ui-catalog.css">
-  <script src="${pageContext.request.contextPath}/js/common/ui-catalog.js" defer></script>
+  <title>컴포넌트 모음 | 새봄창업타운</title>
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/legacy/ui-catalog.css">
+  <script src="${pageContext.request.contextPath}/js/legacy/ui-catalog.js" defer></script>
 </head>
 <body data-page="ui" data-ctx="${pageContext.request.contextPath}">
   <%@ include file="/jsp/sian_8/include/header.jsp" %>
@@ -18,68 +19,73 @@
     <div class="inner">
       <header class="uic_head">
         <h1>컴포넌트 모음</h1>
-        <p>온누리청년정책센터(시안 8) 메인에 쓰인 조각입니다. 새 화면을 만들 때 아래 마크업 · 함수 이름을 그대로 가져다 쓰면 같은 모양으로 나옵니다. 색 · 글꼴은 css/sian_8/tokens.css 에서 옵니다.</p>
+        <p>새봄창업타운 메인에 쓰인 조각입니다. 새 페이지를 만들 때 아래 마크업 · 함수 이름을 그대로 가져다 쓰면 같은 모양으로 나옵니다. 색 · 글꼴은 css/sian_8/tokens.css 에서 옵니다.</p>
         <nav class="uic_toc" aria-label="이 화면 목차">
-          <a href="#u-color">색 · 배경</a><a href="#u-type">글자 크기</a><a href="#u-btn">버튼</a><a href="#u-hero">사진 슬라이드</a><a href="#u-spc">공간 카드</a><a href="#u-week">요일 탭</a><a href="#u-prg">지원사업</a><a href="#u-news">소식 · 공지</a>
+          <a href="#u-color">색 · 배경</a><a href="#u-type">글자 크기</a><a href="#u-btn">버튼 · 링크</a><a href="#u-head">섹션 머리 · 요금 전환</a><a href="#u-photo">아치 사진 묶음</a><a href="#u-floor">사진 + 설명 카드</a><a href="#u-plan">요금 카드</a><a href="#u-perk">아이콘 혜택</a><a href="#u-event">모임 카드</a><a href="#u-faq">FAQ</a>
         </nav>
       </header>
 
-      <%@ include file="/jsp/common/ui-utilities.jsp" %>
+      <%@ include file="/jsp/legacy/ui-utilities.jsp" %>
 
       <section class="uic_sec" id="u-btn" aria-labelledby="u-btn-t">
-        <div class="uic_lbl"><h2 id="u-btn-t">버튼 · 상태</h2><code>css/sian_8/components.css</code></div>
+        <div class="uic_lbl"><h2 id="u-btn-t">버튼 · 링크</h2><code>css/sian_8/components.css</code></div>
         <div class="uic_row">
-          <a class="btn btn_pri" href="#" data-soon>온라인 신청 <span class="btn_ar" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          <a class="btn btn_line" href="#" data-soon>공고문 보기</a>
-          <a class="btn btn_sm btn_hot" href="#" data-soon>신청</a>
-          <button class="arw_btn" type="button" aria-label="다음"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <a class="link_more" href="#" data-soon>전체 보기 <span class="btn_ar" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          <span class="dd dd_hot txt_num">D-3</span><span class="dd dd_open">접수 중</span><span class="dd dd_end">마감</span>
+          <button class="btn_lf" type="button" data-open-consult>입주 상담 신청</button>
+          <button class="btn_lf btn_lf_wm" type="button">따뜻한 버튼</button>
+          <button class="btn_lf btn_lf_gh" type="button">선 버튼</button>
+          <a class="link_more" href="#" data-soon>자세히 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <code class="uic_code">&lt;button class="btn_lf" data-open-consult&gt;입주 상담 신청&lt;/button&gt;  ← data-open-consult 만 붙이면 어느 페이지에서든 상담 창이 열림</code>
+      </section>
+
+      <section class="uic_sec" id="u-head" aria-labelledby="u-head-t">
+        <div class="uic_lbl"><h2 id="u-head-t">섹션 머리 · 요금 전환</h2><code>.sec_head · .bill</code></div>
+        <div class="sec_head sec_row">
+          <div><p class="sec_eye">PLANS</p><h2 class="sec_tit">섹션 제목이 들어갑니다</h2><p class="sec_desc">한 줄 설명. 없으면 빼도 됩니다.</p></div>
+          <div class="bill" role="group" aria-label="결제 단위"><button type="button" data-billing="month" aria-pressed="true">월 단위</button><button type="button" data-billing="year" aria-pressed="false">1년 약정 <b>-15%</b></button></div>
         </div>
       </section>
 
-      <section class="uic_sec" id="u-hero" aria-labelledby="u-hero-t">
-        <div class="uic_lbl"><h2 id="u-hero-t">사진 슬라이드 (자동 넘김 + 정지)</h2><code>UI.initHero · css .hsl</code></div>
-        <div class="hsl" data-ui-init="initHero">
-          <div class="swiper"><div class="swiper-wrapper" data-hero-list></div></div>
-          <div class="hsl_ctrl">
-            <p class="hsl_cnt txt_num" aria-hidden="true"><b data-hcur>01</b><span data-htot>03</span></p>
-            <p class="hsl_bar" aria-hidden="true"><span></span></p>
-            <button class="hsl_btn" type="button" data-hprev aria-label="이전 소식"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="hsl_btn" type="button" data-htoggle aria-label="자동 넘김 정지"><svg class="ic_pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 4.5v9M11.5 4.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="ic_play" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4v10l8-5z" fill="currentColor"/></svg></button>
-            <button class="hsl_btn" type="button" data-hnext aria-label="다음 소식"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <section class="uic_sec" id="u-photo" aria-labelledby="u-photo-t">
+        <div class="uic_lbl"><h2 id="u-photo-t">아치 사진 묶음</h2><code>.arch · .bubble · .spin · .sticker</code></div>
+        <div class="uic_row jc_center">
+          <div class="arch_box">
+            <figure class="arch"><img src="${pageContext.request.contextPath}/img/facility/coworking.jpg" alt="코워킹 공간" width="900" height="1100"></figure>
+            <figure class="bubble"><img src="${pageContext.request.contextPath}/img/facility/seminar-room.jpg" alt="" width="400" height="400"></figure>
+            <p class="sticker" aria-hidden="true">시제품 장비 18종</p>
           </div>
         </div>
+        <code class="uic_code">&lt;figure class="arch"&gt;&lt;img …&gt;&lt;/figure&gt;  둥근 아치 사진 · &lt;figure class="bubble"&gt; 떠 있는 원형 사진 · &lt;p class="sticker"&gt; 기울어진 꼬리표</code>
       </section>
 
-      <section class="uic_sec" id="u-spc" aria-labelledby="u-spc-t">
-        <div class="uic_lbl"><h2 id="u-spc-t">청년공간 카드 슬라이드</h2><code>UI.spaceCard · UI.LISTS.spaces · css .spc_card</code></div>
-        <div class="uic_row mb_16"><div class="sl_ctrl" data-target="u-space-rail"><button class="arw_btn" type="button" data-prev aria-label="이전 공간"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14 9H4M8 4.5L3.5 9 8 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="sl_cnt" aria-hidden="true"><b data-current>01</b><span data-total>01</span></p><button class="arw_btn" type="button" data-next aria-label="다음 공간"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-        <div class="slider" id="u-space-rail" data-list="spaces" aria-label="청년공간 예시" aria-busy="true"><div class="swiper"><div class="swiper-wrapper"></div></div></div>
+      <section class="uic_sec" id="u-floor" aria-labelledby="u-floor-t">
+        <div class="uic_lbl"><h2 id="u-floor-t">사진 + 설명 카드</h2><code>UI.floorPanel · .fp</code></div>
+        <div class="fp" data-ui="floorPanel" data-mock="floors" data-ui-single></div>
+        <code class="uic_code">panel.innerHTML = UI.floorPanel(MOCK.flr[0]);</code>
       </section>
 
-      <section class="uic_sec" id="u-week" aria-labelledby="u-week-t">
-        <div class="uic_lbl"><h2 id="u-week-t">요일 탭 + 프로그램 줄 (짙은 바탕)</h2><code>UI.initWeekBox · css .days .wk_item</code></div>
-        <div class="on_dark uic_dark" data-ui-init="initWeekBox">
-          <div class="days" role="tablist" aria-label="요일 선택"></div>
-          <div class="wk_pn" id="week-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
-        </div>
+      <section class="uic_sec" id="u-plan" aria-labelledby="u-plan-t">
+        <div class="uic_lbl"><h2 id="u-plan-t">요금 카드</h2><code>UI.planCard · .plan_grid · .plan</code></div>
+        <ul class="plan_grid" data-ui="planCard" data-mock="plans"></ul>
+        <code class="uic_code">grid.innerHTML = MOCK.plans.map((p, i) =&gt; UI.planCard(p, i)).join('');  App.reveal(grid);</code>
       </section>
 
-      <section class="uic_sec" id="u-prg" aria-labelledby="u-prg-t">
-        <div class="uic_lbl"><h2 id="u-prg-t">지원사업 큰 카드 · 목록 줄</h2><code>UI.programLead · UI.programRow · css .lead .prow</code></div>
-        <div class="uic_row">
-          <div class="w_full" data-ui="programLead" data-mock="programs" data-ui-single></div>
-        </div>
-        <ul class="mt_24" data-ui="programRow" data-mock="programs" data-limit="3"></ul>
+      <section class="uic_sec" id="u-perk" aria-labelledby="u-perk-t">
+        <div class="uic_lbl"><h2 id="u-perk-t">아이콘 혜택</h2><code>UI.perkItem · .perk_grid · .perk</code></div>
+        <ul class="perk_grid" data-ui="perkItem" data-mock="perks" data-limit="3"></ul>
       </section>
 
-      <section class="uic_sec" id="u-news" aria-labelledby="u-news-t">
-        <div class="uic_lbl"><h2 id="u-news-t">소식 카드 · 공지 한 줄 · 자주 찾는 서비스</h2><code>UI.storyCard · UI.noticeItem · UI.quickItem</code></div>
-        <ul class="sto_list" data-ui="storyCard" data-mock="stories" data-limit="3"></ul>
-        <ul class="mt_24" data-ui="noticeItem" data-mock="notices" data-limit="3"></ul>
-        <nav class="qk mt_24" aria-label="자주 찾는 서비스 예시"><p class="qk_tit">자주 찾는 서비스</p><ul class="qk_list" data-ui="quickItem" data-mock="quick"></ul></nav>
+      <section class="uic_sec" id="u-event" aria-labelledby="u-event-t">
+        <div class="uic_lbl"><h2 id="u-event-t">모임 카드</h2><code>UI.eventCard · .evs_list · .ev</code></div>
+        <ul class="evs_list" data-ui="eventCard" data-mock="events" data-limit="2" data-ui-arg="false"></ul>
+        <code class="uic_code">UI.eventCard(모임, 신청여부)  — 남은 자리 3개 이하면 ev_few, 0이면 ev_full</code>
       </section>
+
+      <section class="uic_sec" id="u-faq" aria-labelledby="u-faq-t">
+        <div class="uic_lbl"><h2 id="u-faq-t">FAQ</h2><code>UI.faqItem · UI.initAccordion · .qa</code></div>
+        <div class="faq_list" data-ui="faqItem" data-mock="faq" data-limit="3" data-ui-after="initAccordion"></div>
+      </section>
+
     </div>
   </main>
 

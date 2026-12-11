@@ -1,0 +1,80 @@
+@charset "utf-8";
+/* 시안 1 공통 부품 : 버튼 · 배지 · 상태 · 분류 표시 · 더보기 · 빈 상태 · 스켈레톤 · 섹션 머리 */
+
+/* 버튼 : 각진 모서리, 채움은 벽돌 → 마우스 올리면 먹색 */
+.btn {display: inline-flex; align-items: center; justify-content: center; gap: var(--space_8); height: var(--space_48); padding: 0 var(--space_24); font-size: var(--fs_md); font-weight: 600; line-height: 1; white-space: nowrap; border: 1px solid transparent; border-radius: var(--radius_sm); transition: color var(--dur_fast) var(--ease_out), background-color var(--dur_fast) var(--ease_out), border-color var(--dur_fast) var(--ease_out), transform var(--dur_fast) var(--ease_out);}
+.btn i {font-size: var(--icon_sm);}
+.btn:active {transform: scale(.98);}
+.btn.sm {height: var(--space_40); padding: 0 var(--space_16); font-size: var(--fs_sm);}
+.btn.lg {height: calc(var(--space_48) + var(--space_8)); padding: 0 var(--space_32); font-size: var(--fs_lg);}
+.btn-primary {color: var(--ad-white); background: var(--ad-primary);}
+.btn-primary:hover {background: var(--tit_color);}
+.btn-secondary {color: var(--ad-white); background: var(--ad-secondary);}
+.btn-secondary:hover {background: var(--tit_color);}
+.btn-dark {color: var(--txt_inv); background: var(--tit_color);}
+.btn-dark:hover {background: var(--ad-primary);}
+.btn-danger {color: var(--ad-white); background: var(--ad-danger);}
+.btn-line-dark {color: var(--tit_color); background: transparent; border-color: var(--tit_color);}
+.btn-line-dark:hover {color: var(--ad-primary); border-color: var(--ad-primary);}
+.btn-line-primary {color: var(--ad-primary); background: transparent; border-color: var(--ad-primary);}
+.btn-line-primary:hover {color: var(--ad-white); background: var(--ad-primary);}
+.btn-line-danger {color: var(--ad-danger); background: transparent; border-color: var(--ad-danger);}
+.btn-line-danger:hover {color: var(--ad-white); background: var(--ad-danger);}
+.btn-icon {width: var(--space_40); height: var(--space_40); padding: 0; color: var(--tit_color); border: 1px solid var(--line_color); background: transparent;}
+.btn-icon:hover {border-color: var(--tit_color);}
+.btn-icon:disabled {color: var(--line_color); border-color: var(--line_soft); cursor: default;}
+
+/* 배지 · 상태 : 글자 + 점으로 (색만으로 구분하지 않음) */
+.badge {display: inline-flex; align-items: center; gap: var(--space_5); height: calc(var(--space_24) + var(--space_4)); padding: 0 var(--space_10); font-size: var(--fs_xs); font-weight: 600; line-height: 1; white-space: nowrap; color: var(--txt_strong); background: var(--bg_soft); border-radius: var(--radius_sm);}
+.badge.md {height: var(--space_32); padding: 0 var(--space_12); font-size: var(--fs_sm);}
+.state::before {content: ''; width: var(--space_5); height: var(--space_5); border-radius: 50%; background: currentColor;}
+.state.ing {color: var(--ad-primary); background: rgba(var(--main_color_rgb), .09);}
+.state.end {color: var(--txt_mute); background: transparent; border: 1px solid var(--line_color);}
+.state.wait {color: var(--ad-secondary); background: rgba(var(--sub_color_rgb), .1);}
+.state.soon {color: var(--ad-danger); background: rgba(var(--ad-danger-rgb), .08);}
+
+.cate {font-size: var(--fs_sm); font-weight: 600; color: var(--ad-secondary);}
+
+/* 더보기 : 글자 + 화살표가 4px 옮겨 감 (이 시안의 호버 방식) */
+.link_more {display: inline-flex; align-items: center; gap: var(--space_8); font-size: var(--fs_sm); font-weight: 600; color: var(--txt_strong); transition: color var(--dur_fast) var(--ease_out);}
+.link_more i {font-size: var(--icon_sm); transition: transform var(--dur_fast) var(--ease_out);}
+.link_more:hover {color: var(--ad-primary);}
+.link_more:hover i {transform: translateX(4px); /* ok */}
+
+/* 섹션 머리 */
+.main_tit {font-family: var(--tit_font); font-size: var(--fs_3xl); font-weight: 700; color: var(--tit_color); letter-spacing: -.03em; line-height: 1.2;}
+.main_exp {margin-top: var(--space_12); font-size: var(--fs_md); color: var(--txt_color);}
+
+/* 빈 상태 · 오류 */
+.no_list {display: flex; flex-direction: column; align-items: center; gap: var(--space_12); padding: var(--space_48) var(--space_20); text-align: center; color: var(--txt_color);}
+.no_list > i {font-size: var(--space_32); color: var(--txt_mute);}
+
+/* 불러오는 중 */
+.skel_box {display: flex; flex-direction: column; gap: var(--space_12);}
+.skel_line {height: var(--space_16); border-radius: var(--radius_sm); background: linear-gradient(90deg, var(--bg_soft) 0%, var(--line_soft) 50%, var(--bg_soft) 100%); background-size: 200% 100%; animation: skel_shine var(--dur_slow) var(--ease_out) infinite alternate;}
+@keyframes skel_shine {from {background-position: 100% 0;} to {background-position: 0 0;}}
+
+/* 목록 차례 등장 (Kit.stagger) */
+[data-state] > .stagger_item {transition: opacity var(--dur_base) var(--ease_out), transform var(--dur_base) var(--ease_out); transition-delay: calc(var(--i) * 35ms);}
+[data-state="closed"] > .stagger_item {opacity: 0; transform: translateY(8px); /* ok */ transition: none;}
+
+/* 탭 패널 : 짧게 사라졌다 나타남 */
+[role="tabpanel"] {transition: opacity var(--dur_fast) var(--ease_out);}
+[role="tabpanel"][data-state="closed"] {opacity: 0;}
+
+/* 파일 형식 표시 (메인 자료실 · 학습 자료실) */
+.file_type {display: inline-block; min-width: 3.4em; margin-right: var(--space_8); padding: var(--space_4) var(--space_5); font-size: var(--fs_xs); font-weight: 700; line-height: 1; text-align: center; color: var(--txt_strong); border: 1px solid var(--line_color); border-radius: var(--radius_sm); vertical-align: 2px; /* ok */}
+
+/* 공간 현황 칸 : 아이콘 + 글자 (메인 · 대관 현황) */
+.space_legend {display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space_8) var(--space_20); margin-bottom: var(--space_16); font-size: var(--fs_sm); color: var(--txt_color);}
+.space_legend li {display: inline-flex; align-items: center; gap: var(--space_5);}
+.space_legend i {font-size: var(--icon_sm);}
+.slot {display: inline-flex; align-items: center; gap: var(--space_5); font-size: var(--fs_sm); white-space: nowrap;}
+.slot i {font-size: var(--fs_md);}
+.slot.able {font-weight: 600; color: var(--ad-success);}
+.slot.used {color: var(--txt_mute);}
+.slot.class {color: var(--ad-secondary);}
+
+@media (max-width: 768px) {
+	.btn {height: var(--space_40); padding: 0 var(--space_16); font-size: var(--fs_sm);}
+}

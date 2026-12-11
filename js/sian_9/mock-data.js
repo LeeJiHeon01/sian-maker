@@ -1,77 +1,46 @@
-/* js/sian_9/mock-data.js — 시안 9(한빛시 청년창업지원센터 · 남색 공고판) 가상 데이터 (window.MOCK). 기관 · 사람 · 연락처는 모두 가상 */
+/* ==========================================================
+   mock-data.js — 시안 9 (프로토랩) 가짜 데이터 · 견적 단가표
+   회사 · 제품 · 모델명은 모두 가상이다.
+   ========================================================== */
 window.MOCK = {
-  today: '2026-11-30',   // D-day · 달력 계산 기준일 (고정, 월요일)
-  nowHour: 13,           // 예약 현황: 오늘 이 시각 전은 '지난 시간'
-
-  /* 바로가기 (ic: ui.js ICONS 키) */
-  quick: [
-    { ic: 'doc', label: '사업 공고', sub: '접수 중 5건', href: '#biz' },
-    { ic: 'step', label: '사업 신청', sub: '3단계 신청서', href: '#' },
-    { ic: 'cap', label: '교육 신청', sub: '12월 6개 과정', href: '#edu' },
-    { ic: 'door', label: '공간 예약', sub: '회원 무료', href: '#rsv' },
-    { ic: 'file', label: '자료실', sub: '서식 · 양식', href: '#news' },
-    { ic: 'talk', label: '1:1 문의', sub: '하루 안에 답변', href: '#' }
+  // 견적 계산 기준: 기본비 + (가장 긴 변 cm)^2 × 단가 × 소재 배수, 수량 할인, 급행 +30%
+  processes: [
+    { id: 'fdm', name: 'FDM', full: 'FDM 3D 프린팅', base: 8000, rate: 180, days: 2,
+      materials: [{ name: 'PLA', mul: 1 }, { name: 'PETG', mul: 1.2 }, { name: 'ABS', mul: 1.25 }, { name: 'CF 나일론', mul: 2.1 }],
+      bars: { 정밀도: 55, 강도: 70, 표면: 45, 속도: 85, 단가: 92 }, uses: ['기능 시제품', '지그 · 치구', '대형 부품'] },
+    { id: 'sla', name: 'SLA', full: 'SLA 레진 프린팅', base: 15000, rate: 320, days: 2,
+      materials: [{ name: '스탠다드 레진', mul: 1 }, { name: '고인성 레진', mul: 1.4 }, { name: '투명 레진', mul: 1.5 }],
+      bars: { 정밀도: 95, 강도: 50, 표면: 95, 속도: 65, 단가: 60 }, uses: ['외관 목업', '피규어', '정밀 부품'] },
+    { id: 'laser', name: '레이저', full: '레이저 커팅 · 각인', base: 5000, rate: 60, days: 1,
+      materials: [{ name: '아크릴 3T', mul: 1 }, { name: 'MDF 5T', mul: 0.8 }, { name: '원목 합판', mul: 1.1 }],
+      bars: { 정밀도: 80, 강도: 60, 표면: 75, 속도: 95, 단가: 95 }, uses: ['판재 가공', '패널 · 간판', '포장 목업'] },
+    { id: 'cnc', name: 'CNC', full: 'CNC 절삭 가공', base: 40000, rate: 900, days: 5,
+      materials: [{ name: '알루미늄 6061', mul: 1 }, { name: 'POM', mul: 0.8 }, { name: '스테인리스', mul: 1.9 }],
+      bars: { 정밀도: 98, 강도: 98, 표면: 85, 속도: 40, 단가: 30 }, uses: ['금속 부품', '양산 전 검증', '고하중 부품'] }
   ],
 
-  /* 지원사업 공고 — start ~ end 로 상태 계산 (ui.js UI.state) */
-  programs: [
-    { id: 1, field: '사업화', title: '2027 예비창업패키지 한빛 특화분야', amount: '사업화 자금 최대 5,000만 원', target: '예비창업자', seats: 24, start: '2026-11-16', end: '2026-12-03' },
-    { id: 2, field: '공간', title: '청년창업타운 2027 상반기 입주기업 모집', amount: '1인실 · 4인실 최대 2년, 관리비 50% 감면', target: '창업 3년 이내', seats: 18, start: '2026-11-20', end: '2026-12-10' },
-    { id: 3, field: '사업화', title: '초기창업 시제품 제작비 지원', amount: '팀당 최대 1,500만 원', target: '창업 1년 미만', seats: 12, start: '2026-11-25', end: '2026-12-15' },
-    { id: 4, field: '상담', title: '창업 법률 · 세무 전문가 1:1 상담 (12월)', amount: '무료 · 회당 60분', target: '예비 · 초기 창업자', seats: 20, start: '2026-11-10', end: '2026-11-30' },
-    { id: 5, field: '판로', title: '청년 창업가 온라인 입점 · 상세페이지 지원', amount: '입점 수수료 · 제작비 최대 300만 원', target: '창업 3년 이내', seats: 30, start: '2026-12-01', end: '2026-12-22' },
-    { id: 6, field: '지식재산', title: '지식재산(IP) 출원 비용 지원', amount: '특허 · 상표 최대 200만 원', target: '예비 · 초기 창업자', seats: 40, start: '2026-12-08', end: '2027-01-09' },
-    { id: 7, field: '사업화', title: '한빛 청년 창업 경진대회 스타트한빛', amount: '총상금 6,000만 원', target: '만 39세 이하', seats: 15, start: '2026-10-15', end: '2026-11-25' },
-    { id: 8, field: '상담', title: '투자 유치 멘토링 (1기)', amount: '투자사 심사역 4회 멘토링', target: '창업 1~3년', seats: 10, start: '2026-11-02', end: '2026-12-06' }
+  // shape: case | gear | figure | building | drone | bottle
+  cases: [
+    { id: 1, cat: '전자기기', shape: 'case', title: 'IoT 센서 하우징', process: 'SLA', material: '고인성 레진', qty: 40, days: 3, tone: 'blue' },
+    { id: 2, cat: '기구 부품', shape: 'gear', title: '컨베이어 감속 기어', process: 'CNC', material: 'POM', qty: 12, days: 5, tone: 'orange' },
+    { id: 3, cat: '피규어 · 모형', shape: 'figure', title: '게임 캐릭터 원형', process: 'SLA', material: '스탠다드 레진', qty: 3, days: 2, tone: 'violet' },
+    { id: 4, cat: '건축 모형', shape: 'building', title: '주상복합 1:200 모형', process: '레이저', material: '아크릴 3T', qty: 1, days: 4, tone: 'green' },
+    { id: 5, cat: '기구 부품', shape: 'drone', title: '드론 프레임 경량화', process: 'FDM', material: 'CF 나일론', qty: 8, days: 2, tone: 'gray' },
+    { id: 6, cat: '전자기기', shape: 'bottle', title: '휴대용 공기청정기 목업', process: 'SLA', material: '투명 레진', qty: 5, days: 3, tone: 'sky' }
   ],
 
-  /* 교육과정 — cat: 분야, left: 남은 자리 */
-  courseCats: ['창업 기초', '사업계획', '투자 · IR', '마케팅'],
-  courses: [
-    { id: 1, cat: '창업 기초', title: '창업 기초 8주 과정 12기', period: '12.07 – 01.25 · 매주 월 19시', place: '4층 교육장', cap: 30, left: 6, img: 'news/workshop.jpg' },
-    { id: 2, cat: '사업계획', title: '사업계획서 작성 실전 워크숍', period: '12.12 (토) 10–17시', place: '3층 세미나실', cap: 40, left: 12, img: 'news/office.jpg' },
-    { id: 3, cat: '투자 · IR', title: '투자 유치 IR 피칭 클리닉', period: '12.16 – 12.18 · 3일', place: '5층 회의실 B', cap: 12, left: 2, img: 'news/forum.jpg' },
-    { id: 4, cat: '마케팅', title: '스마트스토어 · 상세페이지 마케팅', period: '12.09 – 12.23 · 매주 수 19시', place: '4층 교육장', cap: 25, left: 0, img: 'news/making.jpg' },
-    { id: 5, cat: '사업계획', title: '정부지원사업 신청서 작성법', period: '12.05 (토) 14–17시 · 온라인', place: '실시간 화상', cap: 100, left: 37, img: 'news/meeting.jpg' },
-    { id: 6, cat: '창업 기초', title: '창업자를 위한 세무 · 노무 기초', period: '12.19 (토) 10–13시', place: '3층 세미나실', cap: 30, left: 18, img: 'facility/seminar-room.jpg' }
+  flow: [
+    { title: '도면 업로드', desc: 'STL · STEP · OBJ 파일을 올리면 크기와 부피를 자동으로 읽어요.', time: '1분' },
+    { title: '즉시 견적', desc: '공정 · 소재 · 수량을 고르면 금액과 출고일이 바로 나와요.', time: '즉시' },
+    { title: '엔지니어 검토', desc: '출력 가능 여부와 두께 · 공차를 엔지니어가 한 번 더 확인해요.', time: '2시간 이내' },
+    { title: '제작', desc: '24대 장비가 돌아가요. 진행 상황은 문자로 알려 드려요.', time: '1–5일' },
+    { title: '검수 · 출고', desc: '치수 검사 후 포장해 택배 또는 방문 수령으로 보내요.', time: '당일 출고' }
   ],
 
-  /* 공간 예약 현황 — booked: [날짜 0(오늘)·1·2] 마다 예약된 시작 시각 */
-  hours: [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
-  spaces: [
-    { id: 1, name: '회의실 A', floor: '5층', cap: '6인', booked: [[10, 11, 14, 15, 16], [9, 10, 13], [15, 16, 17, 18]] },
-    { id: 2, name: '회의실 B', floor: '5층', cap: '10인', booked: [[9, 10, 11, 13, 14, 15, 16, 17], [14, 15], [10, 11]] },
-    { id: 3, name: '세미나실', floor: '3층', cap: '30인', booked: [[13, 14, 15, 16, 17, 18, 19, 20], [10, 11, 12, 13, 14, 15, 16], []] },
-    { id: 4, name: '영상 스튜디오', floor: '2층', cap: '4인', booked: [[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], [11, 12, 16, 17], [9, 10, 11, 12]] },
-    { id: 5, name: '녹음 부스', floor: '2층', cap: '2인', booked: [[19, 20], [], [13, 14, 19]] }
-  ],
-
-  notices: [
-    { id: 1, pin: true, title: '12월 센터 휴관일 안내 (12. 25 · 12. 31 · 1. 1)', date: '2026-11-27' },
-    { id: 2, title: '2027 상반기 입주기업 모집 설명회 — 12월 4일 14시, 1층 라운지', date: '2026-11-26' },
-    { id: 3, title: '예비창업패키지 한빛 특화분야 자주 묻는 질문 정리 (11. 24 갱신)', date: '2026-11-24' },
-    { id: 4, title: '공간 예약 노쇼 제한 기준 변경 — 12월부터 월 2회', date: '2026-11-20' },
-    { id: 5, title: '스타트한빛 경진대회 서류 심사 결과 발표', date: '2026-11-18' }
-  ],
-  files: [
-    { id: 1, title: '2027 예비창업패키지 사업계획서 양식', file: '사업계획서_양식.hwp', size: '186KB', date: '2026-11-16' },
-    { id: 2, title: '청년창업타운 공간 이용 안내서', file: '공간이용안내.pdf', size: '2.4MB', date: '2026-11-10' },
-    { id: 3, title: '창업 기초 8주 과정 11기 강의 자료', file: '창업기초_11기.zip', size: '18.7MB', date: '2026-11-05' },
-    { id: 4, title: '지식재산 출원 비용 지원 신청서', file: 'IP지원_신청서.hwp', size: '94KB', date: '2026-11-03' },
-    { id: 5, title: '입주기업 월간 성과 보고 양식', file: '월간성과보고.xlsx', size: '41KB', date: '2026-10-30' }
-  ],
-
-  /* 행사 (달력에도 표시) */
-  events: [
-    { id: 1, date: '2026-12-04', time: '14:00', title: '2027 상반기 입주기업 모집 설명회', place: '1층 라운지', seats: '선착순 80명' },
-    { id: 2, date: '2026-12-10', time: '12:00', title: '창업가 점심 네트워킹 한빛 런치', place: '2층 카페테리아', seats: '선착순 40명' },
-    { id: 3, date: '2026-12-17', time: '15:00', title: '투자사 오픈 오피스아워', place: '5층 회의실 B', seats: '사전 신청 12팀' },
-    { id: 4, date: '2026-12-22', time: '16:00', title: '2026 입주기업 성과 공유회', place: '3층 세미나실', seats: '누구나' }
-  ],
-
-  /* 관련기관 (가상) — 두 줄로 나눠 흐름 */
-  orgs: [
-    '한빛시 경제일자리과', '한빛창업진흥원', '한빛테크노파크', '한빛신용보증재단', '한빛대학교 창업지원단',
-    '한빛 소상공인지원센터', '한빛 지식재산센터', '한빛시 청년정책관', '한빛 콘텐츠기업지원센터', '한빛 사회적경제지원센터'
+  store: [
+    { id: 1, name: 'PL Forge 400', type: 'FDM', size: '400×400×450mm', precision: '±0.1mm', price: 7700000, art: 'printer-dark' },
+    { id: 2, name: 'PL Forge 260', type: 'FDM', size: '260×260×260mm', precision: '±0.1mm', price: 2980000, art: 'printer-light' },
+    { id: 3, name: 'PL Lumen 8K', type: 'SLA', size: '220×130×250mm', precision: '±0.03mm', price: 1890000, art: 'printer-resin' },
+    { id: 4, name: 'PL Mini Edu', type: 'FDM', size: '180×180×180mm', precision: '±0.15mm', price: 690000, art: 'printer-mini' }
   ]
 };

@@ -1,0 +1,207 @@
+@charset "utf-8";
+/* 시안 3 메인 : 두 톤 지도 비주얼 · 칸 나눈 바로가기 · 지원사업 현황표 · 정책자금 목록 + 미리보기 · 골목 지그재그 · 교육 타임라인(진한 띠) · 성공 가게 모자이크 · 상담 예약 채운 판 · 알림 3단 */
+
+.main_biz, .main_fund, .main_alley, .main_edu, .main_story, .main_consult, .main_board {padding: var(--section_gap) 0;}
+.main_consult {padding-top: 0;}
+
+/* ---------- 비주얼 : 위 진한 초록 + 지도 판 ---------- */
+.main_visual {position: relative; padding: var(--space_64) 0 var(--space_120); color: var(--txt_inv); background: linear-gradient(180deg, var(--ad-dark) 0, var(--ad-dark) calc(100% - var(--space_120) - var(--space_24)), var(--bg_color) calc(100% - var(--space_120) - var(--space_24)));}
+.main_visual::before {content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; /* ok */ background: var(--stripe);}
+.visual_board {display: flex; align-items: stretch; gap: var(--col_gap);}
+.visual_txt {flex: 0 0 38%; min-width: 0; padding-top: var(--space_24);}
+.visual_txt .sec_eyebrow {color: var(--sub_color);}
+.visual_tit {font-family: var(--tit_font); font-size: var(--fs_hero); font-weight: 700; line-height: 1.25; letter-spacing: -.03em; color: var(--txt_inv);}
+.visual_tit em {font-style: normal; box-shadow: inset 0 -.32em 0 rgba(var(--sub_color_rgb), .55);}
+.visual_exp {margin-top: var(--space_20); font-size: var(--fs_lg); color: var(--txt_inv_mute);}
+.visual_search {display: flex; margin-top: var(--space_40); background: var(--bg_color);}
+.visual_search input {flex: 1 1 auto; min-width: 0; height: var(--space_64); padding: 0 var(--space_20); font-size: var(--fs_md); color: var(--tit_color); background: transparent; border: 0; outline: 0;}
+.visual_search input::placeholder {color: var(--txt_mute);}
+.visual_search:focus-within {box-shadow: 0 0 0 3px var(--sub_color);} /* ok */
+.visual_search button {flex: none; display: inline-flex; align-items: center; gap: var(--space_8); padding: 0 var(--space_24); font-size: var(--fs_md); font-weight: 700; color: var(--tit_color); background: var(--sub_color); transition: background-color var(--dur_fast) var(--ease_out);}
+.visual_search button:hover {background: var(--bg_soft);}
+
+.visual_map {position: relative; flex: 1 1 auto; min-width: 0; min-height: 520px;} /* ok */
+.shop_card {position: absolute; left: calc(var(--space_48) * -1); bottom: calc(var(--space_48) * -1); z-index: 3; display: flex; width: min(460px, 80%); /* ok */ color: var(--txt_color); background: var(--bg_color); box-shadow: var(--shadow_md); transition: opacity var(--dur_base) var(--ease_out), transform var(--dur_base) var(--ease_out);}
+.shop_card[data-state="closed"] {opacity: 0; transform: translateY(8px); transition: none;} /* ok */
+.shop_img {flex: 0 0 42%; min-height: 168px;} /* ok */
+.shop_img img {width: 100%; height: 100%; object-fit: cover;}
+.shop_body {flex: 1 1 auto; min-width: 0; padding: var(--space_20) var(--space_24);}
+.shop_body strong {display: block; margin-top: var(--space_4); font-family: var(--tit_font); font-size: var(--fs_lg); font-weight: 700; color: var(--tit_color);}
+.shop_body p {margin: var(--space_8) 0 var(--space_16); font-size: var(--fs_sm); color: var(--txt_color);}
+.shop_body .link_more {font-size: var(--fs_sm);}
+
+/* ---------- 바로가기 : 칸 나눈 띠 ---------- */
+.main_quick {position: relative; z-index: 4; margin-top: calc(var(--space_48) * -1);}
+.quick_list {display: flex; background: var(--bg_color); border: 1px solid var(--line_color); box-shadow: var(--shadow_md);}
+.quick_list li {flex: 1 1 0; min-width: 0;}
+.quick_list li + li {border-left: 1px solid var(--line_color);}
+.quick_list a {display: flex; align-items: center; gap: var(--space_16); padding: var(--space_24); transition: background-color var(--dur_fast) var(--ease_out);}
+.quick_list b {flex: none; font-family: var(--tit_font); font-size: var(--fs_xl); font-weight: 700; color: var(--main_color); font-variant-numeric: tabular-nums;}
+.quick_list span {display: flex; flex-direction: column; gap: var(--space_4); min-width: 0;}
+.quick_list strong {font-size: var(--fs_md); font-weight: 700; color: var(--tit_color);}
+.quick_list small {font-size: var(--fs_xs); color: var(--txt_mute);}
+.quick_list a:hover {background: var(--bg_soft);}
+.quick_list a:hover strong {color: var(--main_color);}
+
+/* ---------- 지원사업 현황표 ---------- */
+.biz_wrap {overflow-x: auto;}
+.biz_tb {min-width: 860px; /* ok */ border-top: 3px solid var(--tit_color); font-variant-numeric: tabular-nums;} /* ok */
+.biz_tb thead th {padding: var(--space_16) var(--space_16); font-size: var(--fs_sm); font-weight: 700; color: var(--txt_strong); text-align: left; border-bottom: 1px solid var(--line_color);}
+.biz_tb td, .biz_tb tbody th {padding: var(--space_24) var(--space_16); font-size: var(--fs_sm); color: var(--txt_color); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line_soft);}
+.biz_tb tbody th a {font-size: var(--fs_lg); font-weight: 700; line-height: 1.45; color: var(--tit_color); transition: color var(--dur_fast) var(--ease_out);}
+.biz_tb tbody th a:hover {color: var(--main_color); text-decoration: underline; text-underline-offset: 4px;} /* ok */
+.biz_dday {text-align: right;}
+.biz_tb td.biz_dday {text-align: right;}
+.biz_dday b {display: block; font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 700; color: var(--main_color);}
+.biz_dday span {font-size: var(--fs_xs); color: var(--txt_mute);}
+.biz_tb tr:first-child .biz_dday b {color: var(--ad-danger);}
+.biz_tb tr.closed th a, .biz_tb tr.closed .biz_dday b {color: var(--txt_mute);}
+
+/* ---------- 정책자금 : 목록 + 미리보기 ---------- */
+.main_fund {background: var(--bg_soft);}
+.fund_con {display: flex; gap: var(--gap_card); align-items: stretch;}
+.fund_tabs {flex: 0 0 34%; display: flex; flex-direction: column; border-top: 3px solid var(--tit_color);} /* ok */
+.fund_tabs [role="tab"] {display: flex; align-items: center; gap: var(--space_16); padding: var(--space_24) var(--space_8); text-align: left; border-bottom: 1px solid var(--line_color); transition: background-color var(--dur_fast) var(--ease_out);}
+.fund_no {flex: none; font-family: var(--tit_font); font-size: var(--fs_md); font-weight: 700; color: var(--txt_mute);}
+.fund_name {flex: 1 1 auto; min-width: 0;}
+.fund_name strong {display: block; font-family: var(--tit_font); font-size: var(--fs_xl); font-weight: 700; color: var(--txt_strong);}
+.fund_name small {display: block; margin-top: var(--space_4); font-size: var(--fs_sm); color: var(--txt_mute);}
+.fund_tabs [role="tab"] > i {font-size: var(--icon_md); color: var(--line_form); transition: transform var(--dur_fast) var(--ease_out), color var(--dur_fast) var(--ease_out);}
+.fund_tabs [role="tab"]:hover {background: var(--bg_color);}
+.fund_tabs [role="tab"][aria-selected="true"] {background: var(--bg_color); box-shadow: inset 4px 0 0 var(--main_color);} /* ok */
+.fund_tabs [role="tab"][aria-selected="true"] .fund_no, .fund_tabs [role="tab"][aria-selected="true"] strong {color: var(--main_color);}
+.fund_tabs [role="tab"][aria-selected="true"] > i {color: var(--main_color); transform: translateX(4px);} /* ok */
+.fund_panels {flex: 1 1 auto; min-width: 0;}
+.fund_panel {display: flex; height: 100%; background: var(--bg_color);}
+.fund_img {flex: 0 0 46%; min-height: 400px;} /* ok */
+.fund_img img {width: 100%; height: 100%; object-fit: cover;}
+.fund_info {flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; padding: var(--space_40);}
+.fund_info h3 {font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 700;}
+.fund_info > p {margin-top: var(--space_16); color: var(--txt_color); line-height: 1.75;}
+.fund_info dl {display: flex; flex-direction: column; gap: var(--space_12); margin: var(--space_24) 0 var(--space_32); padding-top: var(--space_24); border-top: 1px solid var(--line_soft);}
+.fund_info dl > div {display: flex; gap: var(--space_16); font-size: var(--fs_sm);}
+.fund_info dt {flex: none; width: 5.5em; color: var(--txt_mute);}
+.fund_info dd {font-weight: 700; color: var(--txt_strong);}
+.fund_info .btn {align-self: flex-start; margin-top: auto;}
+
+/* ---------- 골목 이야기 : 지그재그 ---------- */
+
+/* ---------- 교육 · 컨설팅 : 타임라인 (진한 띠) ---------- */
+.main_edu {color: var(--txt_inv); background: var(--ad-dark);}
+.main_edu .sec_eyebrow {color: var(--sub_color);}
+.main_edu .main_tit, .main_edu .main_tit em {color: var(--txt_inv);}
+.main_edu .main_exp {color: var(--txt_inv_mute);}
+.main_edu .link_more {color: var(--txt_inv); border-color: var(--txt_inv);}
+.edu_line {position: relative; display: flex; gap: var(--gap_card);}
+.edu_line::before {content: ''; position: absolute; left: 0; right: 0; top: 7px; /* ok */ height: 2px; /* ok */ background: rgba(var(--ad-white-rgb), .2);}
+.edu_line > li {position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space_12);}
+.edu_dot {width: 16px; height: 16px; /* ok */ background: var(--sub_color); border: 4px solid var(--ad-dark);} /* ok */
+.edu_date {display: flex; align-items: baseline; gap: var(--space_8); margin-top: var(--space_8);}
+.edu_date b {font-family: var(--tit_font); font-size: var(--fs_big); font-weight: 700; line-height: 1; color: var(--txt_inv); font-variant-numeric: tabular-nums;}
+.edu_date span {font-size: var(--fs_sm); color: var(--txt_inv_mute);}
+.edu_line .badge {color: var(--tit_color); background: var(--txt_inv); box-shadow: inset 3px 0 0 var(--sub_color);} /* ok */
+.edu_line strong {font-size: var(--fs_lg); font-weight: 700; line-height: 1.45; color: var(--txt_inv);}
+.edu_who {font-size: var(--fs_sm); color: var(--txt_inv_mute);}
+.edu_line .btn {margin-top: auto;}
+
+/* ---------- 성공 가게 : 모자이크 ---------- */
+.story_mosaic {display: flex; gap: var(--gap_card); height: clamp(460px, 42vw, 620px);} /* ok */
+.story_big {flex: 0 0 calc(42% - var(--gap_card) / 2);}
+.story_side {flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--gap_card);}
+.story_side .story_tile {flex: 1 1 0;}
+.story_tile {position: relative; margin: 0; overflow: hidden; background: var(--ad-dark);}
+.story_tile img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
+.story_tile::after {content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--ad-dark-rgb), 0) 30%, rgba(var(--ad-dark-rgb), .88) 100%);}
+.story_tile figcaption {position: absolute; left: var(--pad_card); right: var(--pad_card); bottom: var(--pad_card); z-index: 1;}
+.story_tile .cate {display: inline-block; padding: var(--space_4) var(--space_8); color: var(--tit_color); background: var(--sub_color);}
+.story_tile blockquote p {margin-top: var(--space_12); font-size: var(--fs_lg); font-weight: 600; line-height: 1.6; color: var(--txt_inv);}
+.story_big blockquote p {font-family: var(--tit_font); font-size: var(--fs_xl); font-weight: 500;}
+.story_who {display: block; margin-top: var(--space_12); font-size: var(--fs_sm); color: var(--txt_inv_mute);}
+
+/* ---------- 상담 예약 : 채운 판 ---------- */
+.consult_board {display: flex; align-items: stretch; gap: var(--col_gap); padding: var(--space_56); color: var(--txt_inv); background: var(--main_color);}
+.consult_txt {flex: 1 1 auto; min-width: 0;}
+.consult_txt .sec_eyebrow {color: var(--txt_inv);}
+.consult_txt .main_tit {color: var(--txt_inv);}
+.consult_txt .main_exp {color: var(--txt_inv);}
+.consult_txt ul {display: flex; flex-wrap: wrap; gap: var(--space_8); margin-top: var(--space_24);}
+.consult_txt li {padding: var(--space_8) var(--space_12); font-size: var(--fs_sm); font-weight: 600; color: var(--txt_inv); border: 1px solid rgba(var(--ad-white-rgb), .4);}
+.consult_txt .btn {margin-top: var(--space_32);}
+.slot_card {flex: 0 0 40%; padding: var(--space_28); color: var(--txt_color); background: var(--bg_color);}
+.slot_card h3 {display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--space_16); margin-bottom: var(--space_8); font-size: var(--fs_md); font-weight: 800; border-bottom: 2px solid var(--tit_color);} /* ok */
+.slot_card h3 small {font-size: var(--fs_xs); font-weight: 500; color: var(--txt_mute);}
+.slot_list li {display: flex; align-items: center; gap: var(--space_8); padding: var(--space_8) 0; border-bottom: 1px solid var(--line_soft);}
+.slot_day {flex: 1 1 auto; font-size: var(--fs_sm); font-weight: 700; color: var(--txt_strong);}
+.slot_btn {flex: 0 0 5.5em; display: inline-flex; align-items: center; justify-content: center; height: var(--space_40); font-size: var(--fs_sm); font-weight: 700; color: var(--main_color); border: 1px solid var(--main_color); transition: background-color var(--dur_fast) var(--ease_out), color var(--dur_fast) var(--ease_out);}
+a.slot_btn:hover {color: var(--txt_inv); background: var(--main_color);}
+.slot_btn.off {color: var(--txt_mute); background: var(--bg_soft); border-color: var(--line_soft); text-decoration: line-through;}
+
+/* ---------- 알림 3단 ---------- */
+.main_board {background: var(--bg_soft);}
+.board_cols {display: flex; gap: var(--gap_card);}
+.board_cols > section {flex: 1 1 0; min-width: 0; padding: var(--pad_card); background: var(--bg_color); border-top: 3px solid var(--main_color);} /* ok */
+.board_cols h3 {display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space_12); font-family: var(--tit_font); font-size: var(--fs_xl); font-weight: 700;}
+.board_cols h3 a {display: inline-flex; color: var(--txt_mute); transition: color var(--dur_fast) var(--ease_out);}
+.board_cols h3 a:hover {color: var(--main_color);}
+.board_list li + li {border-top: 1px solid var(--line_soft);}
+.board_list a {display: flex; align-items: center; gap: var(--space_12); padding: var(--space_16) 0;}
+.board_list .badge {flex: none;}
+.board_list strong {flex: 1 1 auto; min-width: 0; overflow: hidden; font-size: var(--fs_md); font-weight: 600; color: var(--tit_color); white-space: nowrap; text-overflow: ellipsis; transition: color var(--dur_fast) var(--ease_out);}
+.board_list .date {flex: none; font-size: var(--fs_sm); color: var(--txt_mute); font-variant-numeric: tabular-nums;}
+.board_list a:hover strong {color: var(--main_color);}
+
+.js [data-reveal] {opacity: 0; transform: translateY(16px); /* ok */ transition: opacity var(--dur_slow) var(--ease_out), transform var(--dur_slow) var(--ease_out);}
+.js [data-reveal="shown"] {opacity: 1; transform: none;}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1280px) {
+	.shop_card {left: var(--space_16);}
+	.edu_line {flex-wrap: wrap; row-gap: var(--space_40);}
+	.edu_line > li {flex: 0 0 calc((100% - var(--gap_card) * 2) / 3);}
+	.edu_line::before {display: none;}
+}
+@media (max-width: 1024px) {
+	.main_visual {background: var(--ad-dark); padding-bottom: var(--space_80);}
+	.visual_board, .fund_con, .consult_board {flex-direction: column;}
+	.visual_txt, .fund_tabs, .slot_card {flex: none; width: 100%;}
+	.visual_map {min-height: 440px;} /* ok */
+	.shop_card {position: relative; left: auto; bottom: auto; width: 100%; margin-top: var(--space_16);}
+	.visual_map {display: flex; flex-direction: column;}
+	.map_board {position: relative; height: 360px;} /* ok */
+	.main_quick {margin-top: 0; padding-top: var(--space_32);}
+	.quick_list {flex-wrap: wrap;}
+	.quick_list li {flex: 0 0 50%;}
+	.quick_list li:nth-child(n+3) {border-top: 1px solid var(--line_color);}
+	.quick_list li:nth-child(odd) {border-left: 0;}
+	.story_mosaic {height: auto; flex-direction: column;}
+	.story_big {flex: none; aspect-ratio: 4 / 5;}
+	.story_side .story_tile {flex: none; aspect-ratio: 16 / 10;}
+	.story_tile::after {background: linear-gradient(180deg, rgba(var(--ad-dark-rgb), .35) 0, rgba(var(--ad-dark-rgb), .92) 55%);}
+	.board_cols {flex-direction: column;}
+}
+@media (max-width: 768px) {
+	.fund_panel {flex-direction: column;}
+	.fund_img {flex: none; min-height: 0; aspect-ratio: 16 / 10;}
+	.fund_info {padding: var(--space_24);}
+	.edu_line > li {flex-basis: 100%;}
+	.consult_board {padding: var(--space_28) var(--space_20);}
+	.slot_card {padding: var(--space_20);}
+	/* 공고 표 : 줄마다 카드처럼 쌓기 */
+	.biz_wrap {overflow: visible;}
+	.biz_tb, .biz_tb tbody {display: block; width: 100%; min-width: 0;}
+	.biz_tb thead {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;} /* ok */
+	.biz_tb tbody tr {display: flex; flex-wrap: wrap; align-items: center; gap: var(--space_8) var(--space_12); padding: var(--space_20) 0; border-bottom: 1px solid var(--line_soft);}
+	.biz_tb td, .biz_tb tbody th {display: block; padding: 0; border: 0;}
+	.biz_tb tbody th, .biz_tb td:nth-child(3), .biz_tb td:nth-child(4) {flex: 0 0 100%; order: 3;}
+	.biz_tb tbody th a {font-size: var(--fs_md);}
+	.biz_tb td:nth-child(3), .biz_tb td:nth-child(4) {color: var(--txt_mute);}
+	.biz_tb td.biz_dday {order: 2; margin-left: auto; display: flex; align-items: baseline; gap: var(--space_8);}
+	.biz_dday b {font-size: var(--fs_lg);}
+}
+@media (max-width: 576px) {
+	.quick_list li {flex-basis: 100%;}
+	.quick_list li + li {border-left: 0; border-top: 1px solid var(--line_color);}
+	.shop_card {flex-direction: column;}
+	.shop_img {flex: none; min-height: 0; aspect-ratio: 16 / 9;}
+	.story_big {aspect-ratio: 3 / 4;}
+}

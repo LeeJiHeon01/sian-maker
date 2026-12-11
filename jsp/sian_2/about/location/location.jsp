@@ -1,89 +1,71 @@
+<%-- 시안 2 오시는 길 : 버스 · 지하철 · 자가용으로 오는 길입니다. (tools/build_sian_2.py 가 만든다) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- 시안 2 서브 · 교육장 · 오시는 길 — 머리(.sub_hero) · 옆 메뉴(.snb) 틀은 모든 서브 화면이 같다. 틀을 바꾸면 전부 같이 바꾼다 --%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <%@ include file="/jsp/sian_2/include/head.jsp" %>
-  <title>교육장 · 오시는 길 | 한결 AI 교육센터</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/sub.css">
-  <script src="${pageContext.request.contextPath}/js/sian_2/about/location/location.js" defer></script>
+<%@ include file="/jsp/sian_2/include/head.jsp" %>
+<title>오시는 길 | 가람시 평생학습관</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/sub.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/board.css">
 </head>
 <body data-page="location" data-ctx="${pageContext.request.contextPath}">
-  <%@ include file="/jsp/sian_2/include/header.jsp" %>
-
-  <main id="main" class="sub">
-    <div class="sub_hero">
-      <div class="inner sub_hd">
-        <div class="sub_txt">
-          <nav class="crumb" aria-label="현재 위치"><ol><li><a href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13H10V9.5H6V13H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="blind">홈</span></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/intro/about.jsp">센터소개</a></li><li><span aria-current="page">교육장 · 오시는 길</span></li></ol></nav>
-          <h1 class="sub_tit" data-sub-tit>교육장 · 오시는 길</h1>
-          <p class="sub_desc">한결시 평생학습관 3–4층에 있어요. 엘리베이터는 정문 쪽에 있습니다.</p>
-        </div>
-        <div class="sub_util">
-          <button type="button" data-sub="print" aria-label="이 화면 인쇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17.5H4.5v-7A1.5 1.5 0 016 9h12a1.5 1.5 0 011.5 1.5v7H17M7 14.5h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
-          <button type="button" data-sub="copy" aria-label="이 화면 주소 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-        </div>
-      </div>
-    </div>
-
-    <div class="inner sub_wrap">
-      <div class="snb">
-        <nav class="snb_box" aria-label="센터소개 메뉴">
-          <p class="snb_tit" aria-hidden="true">센터소개</p>
-          <ul class="snb_list"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/intro/about.jsp">센터 소개 · 강사진<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/location/location.jsp" aria-current="page">교육장 · 오시는 길<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
-        </nav>
-        <div class="snb_help">
-          <p class="snb_htit">수강 상담</p>
-          <a class="snb_tel txt_num" href="tel:031-555-0240">031-555-0240</a>
-          <p>평일 09:00 – 21:00<br>토 09:00 – 13:00</p>
-        </div>
-      </div>
-      <div class="sub_main">
-        <section class="loc" aria-labelledby="map-tit">
-          <h2 class="blind" id="map-tit">약도</h2>
-          <figure class="map">
-            <svg viewBox="0 0 640 360" role="img" aria-labelledby="map-desc">
-              <desc id="map-desc">배움로와 한결대로가 만나는 사거리 북동쪽에 평생학습관이 있고, 한결시청역 2번 출구에서 걸어서 5분 거리입니다.</desc>
-              <rect class="map_land" width="640" height="360"/>
-              <rect class="map_park" x="420" y="210" width="180" height="120" rx="18"/>
-              <path class="map_road" d="M0 190h640M300 0v360"/>
-              <path class="map_road2" d="M0 80h300M300 300h340"/>
-              <path class="map_rail" d="M0 330L640 250"/>
-              <circle class="map_st" cx="210" cy="318" r="12"/>
-              <path class="map_walk" d="M214 306C240 260 280 220 330 160"/>
-              <rect class="map_pin" x="320" y="96" width="120" height="76" rx="14"/>
-              <text class="map_txt map_txt_b" x="380" y="132" text-anchor="middle">평생학습관</text>
-              <text class="map_txt" x="380" y="154" text-anchor="middle">3–4층 센터</text>
-              <text class="map_txt" x="24" y="178">배움로</text>
-              <text class="map_txt" x="310" y="24">한결대로</text>
-              <text class="map_txt" x="150" y="350">한결시청역 2번 출구</text>
-              <text class="map_txt" x="510" y="276" text-anchor="middle">배움공원</text>
-            </svg>
-          </figure>
-          <div class="loc_info">
-            <dl class="kv">
-              <div><dt>주소</dt><dd><span data-addr>(12345) 한결시 배움로 45, 한결시 평생학습관 3–4층</span> <button class="btn btn_sm btn_line" type="button" data-copy-addr>주소 복사</button></dd></div>
-              <div><dt>상담 전화</dt><dd><a class="txt_num" href="tel:031-555-0240">031-555-0240</a></dd></div>
-              <div><dt>운영 시간</dt><dd>평일 09:00 – 21:00 · 토 09:00 – 13:00 (일 · 공휴일 쉼)</dd></div>
-            </dl>
-          </div>
-        </section>
-        <section class="blk" aria-labelledby="way-tit">
-          <h2 class="blk_tit" id="way-tit">오는 방법</h2>
-          <ul class="ways">
-            <li><b class="way_ic way_sub">지하철</b><p>한결선 <strong>한결시청역</strong> 2번 출구, 배움공원 쪽으로 걸어서 5분</p></li>
-            <li><b class="way_ic way_bus">버스</b><p><strong>평생학습관 앞</strong> 정류장 — 간선 210 · 340, 마을 7</p></li>
-            <li><b class="way_ic way_car">자가용</b><p>배움로 지하 주차장 입구 이용, 수강생 2시간 무료 (안내 데스크에서 차량 등록)</p></li>
-          </ul>
-        </section>
-        <section class="blk" aria-labelledby="fl-tit">
-          <h2 class="blk_tit" id="fl-tit">층별 안내</h2>
-          <div class="tbl_wrap"><table class="tbl"><caption class="blind">층별 안내: 층, 시설</caption><thead><tr><th scope="col">층</th><th scope="col">시설</th></tr></thead><tbody><tr><th scope="row">4층</th><td class="ta_left">코딩랩 (30석) · 센터 사무실 · 상담실</td></tr><tr><th scope="row">3층</th><td class="ta_left">AI 실습실 (24석) · 세미나실 (16석) · 노트북 보관실</td></tr><tr><th scope="row">1층</th><td class="ta_left">평생학습관 안내 데스크 · 휠체어 대여 · 수유실</td></tr><tr><th scope="row">지하 1–2층</th><td class="ta_left">주차장 (수강생 2시간 무료)</td></tr></tbody></table></div>
-        </section>
-      </div>
-    </div>
-  </main>
-
-  <%@ include file="/jsp/sian_2/include/footer.jsp" %>
+<%@ include file="/jsp/sian_2/include/header.jsp" %>
+<main id="main_con">
+	<div class="sub_top">
+		<div class="inner sub_head">
+			<div class="sub_head_txt">
+				<nav class="location" aria-label="현재 위치"><ol><li><a href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp"><i class="icon-house" aria-hidden="true"></i><span class="sr_only">홈</span></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/greeting/greeting.jsp">학습관 소개</a></li><li aria-current="page">오시는 길</li></ol></nav>
+				<p class="sub_cate">학습관 소개</p>
+				<h1 class="sub_tit">오시는 길</h1>
+				<p class="sub_exp">버스 · 지하철 · 자가용으로 오는 길입니다.</p>
+			</div>
+			<div class="sub_photo"><img src="${pageContext.request.contextPath}/img/sian_2/banner-about.jpg" alt="" width="1600" height="900"></div>
+		</div>
+		<div class="inner">
+			<nav class="sub_bar" aria-label="학습관 소개 메뉴 이동">
+				<a href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp" class="sub_home" aria-label="홈으로"><i class="icon-house" aria-hidden="true"></i></a>
+				<div class="sub_drop"><button type="button" class="sub_drop_btn" aria-expanded="false" aria-controls="drop_g">학습관 소개<i class="icon-chevron-down" aria-hidden="true"></i></button><ul class="sub_drop_list" id="drop_g" hidden><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/greeting/greeting.jsp" aria-current="page">학습관 소개</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/regular/regularList.jsp">강좌 신청</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/space/space.jsp">학습 공간</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/club/clubList.jsp">학습 동아리</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/notice/noticeList.jsp">알림 마당</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/course/myCourse.jsp">마이페이지</a></li></ul></div>
+				<div class="sub_drop"><button type="button" class="sub_drop_btn" aria-expanded="false" aria-controls="drop_s">오시는 길<i class="icon-chevron-down" aria-hidden="true"></i></button><ul class="sub_drop_list" id="drop_s" hidden><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/greeting/greeting.jsp" data-menu="greeting">인사말</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/history/history.jsp" data-menu="history">연혁</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/facility/facility.jsp" data-menu="facility">시설 안내</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/location/location.jsp" data-menu="location">오시는 길</a></li></ul></div>
+				<div class="sub_tools">
+					<button type="button" class="btn btn-icon" data-print aria-label="이 화면 인쇄"><i class="icon-printer" aria-hidden="true"></i></button>
+					<button type="button" class="btn btn-icon" data-copy-url aria-label="이 화면 주소 복사"><i class="icon-link" aria-hidden="true"></i></button>
+				</div>
+			</nav>
+		</div>
+	</div>
+	<div class="sub_con">
+		<div class="inner">
+			<div class="map_box" role="img" aria-label="약도: 배움로와 가람천로가 만나는 곳 북쪽에 학습관이 있습니다">
+				<span class="map_road h1"></span><span class="map_road v1"></span><span class="map_road v2"></span>
+				<span class="map_label l1">배움로</span><span class="map_label l2">가람천로</span>
+				<span class="map_pin"><span>가람시 평생학습관</span><i class="icon-map-pin" aria-hidden="true"></i></span>
+			</div>
+			<div class="addr_bar">
+				<strong>(12345) 가람시 배움로 48</strong><span>대표 전화 031-555-2740</span>
+				<button type="button" class="btn btn-line-dark sm" data-copy-url="가람시 배움로 48 가람시 평생학습관" data-copy-msg="주소를 복사했습니다."><i class="icon-copy" aria-hidden="true"></i>주소 복사</button>
+			</div>
+			<div class="twin_con sub_sec">
+				<section aria-labelledby="bus_tit">
+					<h2 class="sm_tit" id="bus_tit">대중교통</h2>
+					<div class="tb_wrap"><table class="tb_normal"><caption class="sr_only">대중교통으로 오는 길</caption><colgroup><col class="width25"><col></colgroup><tbody>
+						<tr><th scope="row">시내버스</th><td>「평생학습관 · 가람천」 정류장 하차 — 12, 31, 31-1, 740번</td></tr>
+						<tr><th scope="row">마을버스</th><td>「배움로 입구」 정류장 하차 — 가람 3번</td></tr>
+						<tr><th scope="row">지하철</th><td>가람역 2번 출구에서 걸어서 9분 (680m)</td></tr>
+					</tbody></table></div>
+				</section>
+				<section aria-labelledby="park_tit">
+					<h2 class="sm_tit" id="park_tit">주차</h2>
+					<ul class="list_st_dot">
+						<li><strong>학습관 주차장 46면 (2층 공사 중, 12.18까지 1층 22면만)</strong>30분 500원, 수강생 · 대관자는 안내데스크 확인 뒤 3시간 무료</li>
+						<li><strong>가람공원 공영주차장 120면</strong>걸어서 4분, 1시간 1,000원</li>
+						<li><strong>장애인 주차</strong>1층 출입구 앞 4면</li>
+					</ul>
+				</section>
+			</div>
+		</div>
+	</div>
+</main>
+<%@ include file="/jsp/sian_2/include/confirm.jsp" %>
+<%@ include file="/jsp/sian_2/include/footer.jsp" %>
 </body>
 </html>

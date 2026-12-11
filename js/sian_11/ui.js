@@ -1,329 +1,191 @@
 /* ==========================================================
-   js/sian_11/ui.js — 시안 11(한빛시 생활문화재단 · 와인 막 문화 월보) 재사용 화면 조각 (window.UI)
+   js/sian_11/ui.js — 시안 11(온누리청년정책센터) 재사용 화면 조각 (window.UI)
+   메인뿐 아니라 정책 목록 · 지원사업 · 청년공간 화면에서도 그대로 불러 쓴다.
    스타일은 css/sian_11/components.css 의 같은 이름 블록.
 
-   UI.center(키)                       센터 { name, short, … }
-   UI.showState(공연)                  { cls: ok|few|end, label, text } 예매 중 · 마감 임박 · 매진/예매 마감
-   UI.showRow(공연)                    큰 날짜 숫자 줄 한 칸
-   UI.initChips(묶음, 항목, onChange)   거르기 칩 (aria-pressed, 칩 옆 개수)
-   UI.initCover(목록, 공연들)           표지 "이달의 무대" — 올리거나 포커스하면 표지 사진이 바뀜
-   UI.initCal(감싼 요소)                월 달력 + 고른 날 행사 (화살표 키로 날짜 이동)
-   UI.exhiMain · UI.exhiItem(전시)      대표 전시(사진 + 겹친 글 상자) · 작은 전시 줄
-   UI.courseRow(강좌) · UI.coursePv(강좌) · UI.initCourse(목록, 미리보기)
-   UI.magCard(글, 순서) · UI.renderMag(감싼 요소, 글들)   매거진 모자이크
-   UI.reviewSlide(후기)                 큰 인용 한 장 (슬라이드)
-   UI.rentRow(센터) · UI.noticeRow(공지)
-   UI.load(요소, 항목, 그리기, 스켈레톤, 빈문구)   스켈레톤 → 지연 → 순서대로 나타남 / 빈 · 오류
-   UI.LISTS                             슬라이드 설정 → Kit.initSliders(UI.LISTS)
-   (자동 실행) 헤더 날짜 · 전체 메뉴 닫기 · 통합검색
+   UI.state(마감일)              { cls, text } 마감 · D-n · 접수 중
+   UI.match(정책, 조건)          맞춤 찾기 조건(age · region · fields)에 맞는지
+   UI.policyRow(정책)            분야별 정책 표 한 줄 <tr>
+   UI.dueItem(정책)              이번 주 마감 목록 한 줄 <li>
+   UI.programCard(사업)          지원사업 카드 (슬라이드 한 칸)
+   UI.postItem(글)               게시판 한 줄 (공지 · 행사 · 자료)
+   UI.initSpaces(thead, tbody)   청년공간 시간대 예약 표 (UI.initSpaceBox(감싼 요소)도 같음)
+   UI.initCalendar(요소)         정책 달력 (한 달 표 + 표시한 날 목록)
+   UI.LISTS                      카드 슬라이드 설정 → Kit.initSliders(UI.LISTS)
+   (자동 실행) 전체 메뉴 닫기 버튼 · 통합검색 · 관련 사이트 이동
    ========================================================== */
 (function () {
   'use strict';
-  const { pad, esc, imgPath } = Kit;
+  const { pad, esc, ICON } = Kit;
   const DAY = 86400000;
-  const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-  const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const base = () => parse(MOCK.today);
-  const md = s => { const d = parse(s); return (d.getMonth() + 1) + '.' + pad(d.getDate()); };
-  const dayDiff = s => Math.round((parse(s) - base()) / DAY);
-  const ARW = '<i class="bx bx-right-arrow-alt" aria-hidden="true"></i>';
+  const md = s => { const d = parse(s); return pad(d.getMonth() + 1) + '.' + pad(d.getDate()); };
+  const FCLS = { job: 'job', house: 'hus', startup: 'biz', money: 'fin', culture: 'cul' };   // 분야 값 → 짧은 클래스 이름표
+  const fieldName = id => ((MOCK.fields || []).find(f => f.id === id) || {}).name || '';
+  const regionName = id => ((MOCK.regions || []).find(r => r.id === id) || {}).name || '';
 
-  const center = key => MOCK.centers.find(c => c.key === key) || MOCK.centers[0];
-  const fieldName = key => (MOCK.fields.find(f => f.key === key) || { name: '' }).name;
+  /* ---------- 상태: 마감 · D-n(7일 이내) · 접수 중 ---------- */
+  function state(end) {
+    const left = Math.round((parse(end) - base()) / DAY);
+    if (left < 0) return { cls: 'end', text: '마감', left };
+    if (left <= 7) return { cls: 'hot', text: left === 0 ? 'D-day' : 'D-' + left, left };
+    return { cls: 'open', text: '접수 중', left };
+  }
+  const badge = end => { const s = state(end); return '<span class="bdg bdg_' + s.cls + '">' + s.text + '</span>'; };
 
-  /* ---------- 목록 하나 불러오기 ---------- */
-  function load(el, items, render, skel, empty) {
-    if (!el) return;
-    const run = () => {
-      el.innerHTML = skel;
-      el.setAttribute('aria-busy', 'true');
-      el.classList.remove('is_ready', 'is_shown');
-      if (Kit.forcedState === 'loading') return;
-      App.fakeFetch(items, 400 + Math.random() * 300).then(list => {
-        el.setAttribute('aria-busy', 'false');
-        if (Kit.forcedState === 'error' || Kit.forcedState === 'empty' || !list.length) {
-          el.innerHTML = (el.tagName === 'UL' || el.tagName === 'OL' ? '<li class="st_li">' : '<div class="st_li">') +
-            Kit.stateMessage(Kit.forcedState === 'error', empty) + (el.tagName === 'UL' || el.tagName === 'OL' ? '</li>' : '</div>');
-          return;
-        }
-        el.innerHTML = typeof render === 'function' ? list.map(render).join('') : render.all(list);
-        el.classList.add('is_ready');
-        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is_shown')));
-        if (render.after) render.after(el, list);
-      });
-    };
-    if (!el._retry) {
-      el._retry = true;
-      el.addEventListener('click', e => { if (e.target.closest('[data-retry]')) run(); });
-    }
-    run();
+  /* ---------- 맞춤 조건 ---------- */
+  function match(p, cond) {
+    if (!cond) return true;
+    if (cond.age && (cond.age < p.ages[0] || cond.age > p.ages[1])) return false;
+    if (cond.region && p.region !== 'all' && p.region !== cond.region) return false;
+    if (!cond.region && p.region !== 'all') return false;
+    if (cond.fields && cond.fields.length && cond.fields.indexOf(p.field) < 0) return false;
+    return state(p.end).left >= 0;
   }
 
-  /* ---------- 공연 예매 상태 ---------- */
-  function showState(s) {
-    const close = dayDiff(s.close);
-    if (s.left === 0) return { cls: 'end', label: '매진', text: '매진' };
-    if (close < 0) return { cls: 'end', label: '예매 마감', text: '예매 마감' };
-    if (close <= 3 || s.left <= 15) {
-      return { cls: 'few', label: '마감 임박', text: close <= 3 ? (close === 0 ? '오늘 마감' : 'D-' + close) : '잔여 ' + s.left + '석' };
-    }
-    return { cls: 'ok', label: '예매 중', text: md(s.close) + '까지' };
-  }
-  const badge = st => '<p class="bdg bdg_' + st.cls + '"><span class="bdg_mk" aria-hidden="true"></span>' + st.label +
-    (st.text !== st.label ? '<span class="bdg_txt txt_num">' + st.text + '</span>' : '') + '</p>';
-
-  function showRow(s) {
-    const d = parse(s.date), st = showState(s), c = center(s.center);
-    const act = st.cls === 'end'
-      ? '<a class="btn btn_sm btn_line" href="#" data-soon>취소표 알림 받기</a>'
-      : '<a class="btn btn_sm btn_pri" href="#" data-soon>예매하기' + ARW + '</a>';
-    return '<li class="shw_row st_' + st.cls + '">' +
-      '<p class="shw_date"><b class="txt_num">' + pad(d.getDate()) + '</b><span class="shw_md"><span>' + (d.getMonth() + 1) + '월</span><span>' + WEEK[d.getDay()] + '요일</span></span></p>' +
-      '<div class="shw_body"><p class="shw_gen">' + esc(s.genre) + ' · ' + esc(c.name) + '</p>' +
-        '<h3 class="shw_tit"><a href="#" data-soon>' + esc(s.title) + '</a></h3>' +
-        '<p class="shw_meta">' + esc(s.time) + ' · ' + esc(s.place) + ' · ' + esc(s.price) + '</p></div>' +
-      '<div class="shw_act">' + badge(st) +
-        '<p class="shw_seat txt_num">' + (s.left ? '잔여 ' + s.left + '석 / ' + s.seats + '석' : '전 ' + s.seats + '석 매진') + '</p>' + act + '</div></li>';
+  /* ---------- 조각 ---------- */
+  function policyRow(p) {
+    const reg = p.region === 'all' ? '' : ' · ' + regionName(p.region) + ' 거주';
+    return '<tr>' +
+      '<td class="ptbl_tit"><span class="fdot fd_' + FCLS[p.field] + '">' + esc(fieldName(p.field)) + '</span>' +
+        '<a href="#" data-soon>' + esc(p.title) + '</a><small>' + esc(p.org) + '</small></td>' +
+      '<td class="txt_num">만 ' + p.ages[0] + '–' + p.ages[1] + '세' + esc(reg) + '</td>' +
+      '<td>' + esc(p.support) + '</td>' +
+      '<td class="txt_num">' + md(p.start) + ' – ' + md(p.end) + '</td>' +
+      '<td>' + badge(p.end) + '</td></tr>';
   }
 
-  /* ---------- 거르기 칩 ---------- */
-  function initChips(box, items, onChange) {
-    if (!box) return;
-    box.innerHTML = items.map((it, i) => '<button class="chip" type="button" aria-pressed="' + (i === 0) + '" data-key="' + it.key + '">' +
-      esc(it.label) + '<span class="chip_cnt txt_num">' + it.count + '</span></button>').join('');
-    box.addEventListener('click', e => {
-      const b = e.target.closest('.chip');
-      if (!b || b.getAttribute('aria-pressed') === 'true') return;
-      box.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      onChange(b.dataset.key);
-    });
+  function dueItem(p) {
+    const s = state(p.end);
+    return '<li class="due_item"><a href="#" data-soon>' +
+      '<span class="due_dd txt_num">' + s.text + '</span>' +
+      '<span class="due_txt"><b>' + esc(p.title) + '</b><small>' + esc(fieldName(p.field)) + ' · ' + md(p.end) + ' 18:00 마감</small></span></a></li>';
   }
 
-  /* ---------- 표지: 이달의 무대 ---------- */
-  function initCover(list, shows) {
-    if (!list) return;
-    const img = document.querySelector('[data-cover-img]');
-    const dateEl = document.querySelector('[data-cover-date]'), metaEl = document.querySelector('[data-cover-meta]');
-    list.innerHTML = shows.map((s, i) => '<li class="cov_item' + (i === 0 ? ' is_cur' : '') + '" data-i="' + i + '">' +
-      '<a class="cov_a" href="#shows"><span class="cov_no txt_num">' + pad(i + 1) + '</span>' +
-      '<span class="cov_txt"><b class="cov_tit">' + esc(s.title) + '</b><span class="cov_meta txt_num">' + md(s.date) + ' ' + WEEK[parse(s.date).getDay()] + ' · ' + esc(center(s.center).short) + ' · ' + showState(s).label + '</span></span></a></li>').join('');
-    list.setAttribute('aria-busy', 'false');
-    const pick = li => {
-      if (!li || li.classList.contains('is_cur')) return;
-      const s = shows[Number(li.dataset.i)];
-      list.querySelectorAll('.cov_item').forEach(x => x.classList.toggle('is_cur', x === li));
-      img.classList.add('is_swap');
-      setTimeout(() => {
-        img.src = imgPath(s.img);
-        dateEl.textContent = md(s.date);
-        metaEl.textContent = s.genre + ' · ' + center(s.center).name;
-        img.classList.remove('is_swap');
-      }, Kit.reduced ? 0 : 220);
-    };
-    list.addEventListener('mouseover', e => pick(e.target.closest('.cov_item')));
-    list.addEventListener('focusin', e => pick(e.target.closest('.cov_item')));
-    pick(list.firstElementChild);
+  function programCard(p) {
+    const s = state(p.end);
+    const rate = p.applied / p.seats;
+    const comp = rate >= 1 ? '경쟁 ' + rate.toFixed(1) + ' : 1' : '모집 ' + p.seats + '명 중 ' + p.applied + '명 신청';
+    return '<div class="swiper-slide"><article class="pcard">' +
+      '<div class="pcard_top"><span class="fdot fd_' + FCLS[p.field] + '">' + esc(fieldName(p.field)) + '</span>' + badge(p.end) + '</div>' +
+      '<h3 class="pcard_tit"><a href="#" data-soon>' + esc(p.title) + '</a></h3>' +
+      '<p class="pcard_amt">' + esc(p.amount) + '</p>' +
+      '<dl class="pcard_dl"><div><dt>대상</dt><dd>' + esc(p.target) + '</dd></div>' +
+        '<div><dt>마감</dt><dd class="txt_num">' + md(p.end) + ' 18:00' + (s.left >= 0 ? ' (' + s.left + '일 남음)' : '') + '</dd></div></dl>' +
+      '<p class="pcard_bar"><span data-w="' + Math.min(100, Math.round(rate * 100)) + '"></span></p>' +
+      '<p class="pcard_cmp txt_num">' + comp + '</p>' +
+    '</article></div>';
   }
 
-  /* ---------- 행사 달력 ---------- */
-  const TYPE = { show: '공연', exhi: '전시', class: '강좌', event: '행사' };
-  function initCal(box) {
-    if (!box) return;
-    const byDate = {};
-    MOCK.events.forEach(ev => { (byDate[ev.date] = byDate[ev.date] || []).push(ev); });
-    const MIN = new Date(2026, 10, 1), MAX = new Date(2027, 0, 1);
-    let month = new Date(2026, 11, 1), sel = '2026-12-06';
+  function postItem(it) {
+    let meta = '<span class="txt_num">' + Kit.formatDate(it.date) + '</span>';
+    let lead = it.pin ? '<span class="post_pin">고정</span>' : '';
+    if (it.place) { lead = '<span class="post_kind">' + esc(it.kind) + '</span>'; meta = '<span class="txt_num">' + Kit.formatDate(it.date) + '</span><span>' + esc(it.place) + '</span>'; }
+    if (it.file) meta += '<span class="post_file">' + esc(it.file) + '</span>';
+    return '<li class="post"><a href="#" data-soon>' + lead + '<span class="post_tit">' + esc(it.title) + '</span></a><p class="post_meta">' + meta + '</p></li>';
+  }
 
-    box.innerHTML = '<div class="cal_main"><div class="cal_top"><h3 class="cal_mon txt_num" aria-live="polite"></h3>' +
-      '<div class="cal_nav"><button class="sl_btn" type="button" data-cal-prev aria-label="이전 달"><i class="bx bx-chevron-left" aria-hidden="true"></i></button>' +
-      '<button class="sl_btn" type="button" data-cal-next aria-label="다음 달"><i class="bx bx-chevron-right" aria-hidden="true"></i></button></div></div>' +
-      '<table class="cal_tbl"><caption class="blind"></caption><thead><tr>' + WEEK.map(w => '<th scope="col" abbr="' + w + '요일">' + w + '</th>').join('') + '</tr></thead><tbody></tbody></table>' +
-      '<ul class="cal_lgd">' + Object.keys(TYPE).map(k => '<li><span class="cal_mk mk_' + k + '" aria-hidden="true"></span>' + TYPE[k] + '</li>').join('') + '</ul></div>' +
-      '<div class="cal_side"><p class="cal_date" aria-live="polite"></p><ul class="cal_list"></ul></div>';
-    const tbody = box.querySelector('tbody'), title = box.querySelector('.cal_mon'), cap = box.querySelector('caption');
-    const side = box.querySelector('.cal_list'), sideDate = box.querySelector('.cal_date');
-
-    const drawSide = () => {
-      const d = parse(sel), list = (byDate[sel] || []).slice().sort((a, b) => a.time.localeCompare(b.time));
-      sideDate.innerHTML = '<b class="txt_num">' + (d.getMonth() + 1) + '.' + pad(d.getDate()) + '</b>' + WEEK[d.getDay()] + '요일 · 행사 ' + list.length + '건';
-      side.innerHTML = list.length ? list.map(ev => '<li class="cal_item"><span class="cal_type"><span class="cal_mk mk_' + ev.type + '" aria-hidden="true"></span>' + TYPE[ev.type] + '</span>' +
-        '<a class="cal_tit" href="#" data-soon>' + esc(ev.title) + '</a><span class="cal_meta txt_num">' + esc(ev.time) + ' · ' + esc(center(ev.center).name) + '</span></li>').join('')
-        : '<li class="cal_none">이 날은 예정된 행사가 없습니다. 점이 있는 날짜를 골라 보세요.</li>';
-    };
-    const draw = focus => {
-      const y = month.getFullYear(), m = month.getMonth();
-      title.textContent = y + '. ' + pad(m + 1);
-      cap.textContent = y + '년 ' + (m + 1) + '월 행사 달력';
-      const first = new Date(y, m, 1).getDay(), last = new Date(y, m + 1, 0).getDate();
-      if (parse(sel).getMonth() !== m) sel = iso(new Date(y, m, 1));
-      let html = '<tr>', cell = 0;
-      for (let i = 0; i < first; i++, cell++) html += '<td></td>';
-      for (let d = 1; d <= last; d++, cell++) {
-        if (cell && cell % 7 === 0) html += '</tr><tr>';
-        const key = iso(new Date(y, m, d)), evs = byDate[key] || [], on = key === sel, today = key === MOCK.today;
-        const kinds = [...new Set(evs.map(ev => ev.type))];
-        html += '<td><button class="cal_day' + (today ? ' is_today' : '') + (evs.length ? ' is_has' : '') + '" type="button" data-date="' + key + '" aria-pressed="' + on + '" tabindex="' + (on ? 0 : -1) + '"' +
-          ' aria-label="' + (m + 1) + '월 ' + d + '일 ' + WEEK[(first + d - 1) % 7] + '요일' + (today ? ', 오늘' : '') + (evs.length ? ', 행사 ' + evs.length + '건' : '') + '">' +
-          '<span class="txt_num">' + d + '</span><span class="cal_mks" aria-hidden="true">' + kinds.map(k => '<span class="cal_mk mk_' + k + '"></span>').join('') + '</span></button></td>';
+  /* ---------- 청년공간 예약 표 ---------- */
+  const SLOT = { ok: '가능', few: '1자리', end: '마감' };
+  function initSpaces(head, body) {
+    if (!head || !body) return;
+    head.innerHTML = '<tr><th scope="col">공간</th>' + MOCK.slotTimes.map(t => '<th scope="col" class="txt_num">' + t + '</th>').join('') + '</tr>';
+    body.innerHTML = MOCK.spaces.map(() => '<tr class="stbl_skel"><td colspan="' + (MOCK.slotTimes.length + 1) + '"><div class="skel skel_row"></div></td></tr>').slice(0, 4).join('');
+    if (Kit.forcedState === 'loading') return;
+    App.fakeFetch(MOCK.spaces, 500).then(list => {
+      body.setAttribute('aria-busy', 'false');
+      if (Kit.forcedState === 'error' || Kit.forcedState === 'empty' || !list.length) {
+        body.innerHTML = '<tr><td colspan="' + (MOCK.slotTimes.length + 1) + '">' + Kit.stateMessage(Kit.forcedState === 'error', '오늘 운영하는 공간이 없습니다.') + '</td></tr>';
+        return;
       }
-      while (cell % 7) { html += '<td></td>'; cell++; }
-      tbody.innerHTML = html + '</tr>';
-      box.querySelector('[data-cal-prev]').disabled = month <= MIN;
-      box.querySelector('[data-cal-next]').disabled = month >= MAX;
-      drawSide();
-      if (focus) tbody.querySelector('[aria-pressed="true"]').focus();
-    };
-    const select = (key, focus) => {
-      const d = parse(key);
-      if (d < MIN || d >= new Date(2027, 1, 1)) return;
-      sel = key;
-      if (d.getMonth() !== month.getMonth() || d.getFullYear() !== month.getFullYear()) { month = new Date(d.getFullYear(), d.getMonth(), 1); draw(focus); return; }
-      tbody.querySelectorAll('.cal_day').forEach(b => { const on = b.dataset.date === key; b.setAttribute('aria-pressed', String(on)); b.tabIndex = on ? 0 : -1; });
-      if (focus) tbody.querySelector('[aria-pressed="true"]').focus();
-      drawSide();
-    };
-    box.addEventListener('click', e => {
-      const day = e.target.closest('.cal_day');
-      if (day) { select(day.dataset.date); return; }
-      if (e.target.closest('[data-cal-prev]')) { month = new Date(month.getFullYear(), month.getMonth() - 1, 1); draw(); }
-      if (e.target.closest('[data-cal-next]')) { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); draw(); }
+      body.innerHTML = list.map(s => '<tr><th scope="row"><b>' + esc(s.name) + '</b><small>' + esc(s.floor) + ' · ' + esc(s.cap) + '</small></th>' +
+        s.slots.map((st, i) => '<td>' + (st === 'end'
+          ? '<span class="slot slot_end">마감</span>'
+          : '<a class="slot slot_' + st + '" href="#" data-soon aria-label="' + esc(s.name) + ' ' + MOCK.slotTimes[i] + ' ' + SLOT[st] + ', 예약하기">' + SLOT[st] + '</a>') + '</td>').join('') + '</tr>').join('');
     });
-    tbody.addEventListener('keydown', e => {
-      const day = e.target.closest('.cal_day');
-      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
-      if (!day || !step) return;
-      e.preventDefault();
-      const d = parse(day.dataset.date);
-      select(iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() + step)), true);
-    });
-    draw();
   }
 
-  /* ---------- 전시 ---------- */
-  function exhiState(e) {
-    const s = dayDiff(e.start), end = dayDiff(e.end);
-    if (s > 0) return { cls: 'soon', text: md(e.start) + ' 개막' };
-    if (end < 0) return { cls: 'end', text: '전시 종료' };
-    return { cls: 'on', text: '전시 중 · ' + (end === 0 ? '오늘까지' : md(e.end) + '까지') };
-  }
-  function exhiMain(e) {
-    const st = exhiState(e), c = center(e.center);
-    return '<article class="exh_main">' +
-      '<div class="exh_pic"><img src="' + imgPath(e.img) + '" alt="" width="1400" height="934" loading="lazy"></div>' +
-      '<div class="exh_box"><p class="exh_st st_' + st.cls + ' txt_num">' + st.text + '</p>' +
-        '<h3 class="exh_tit">' + esc(e.title) + '</h3>' +
-        '<p class="exh_desc">' + esc(e.desc) + '</p>' +
-        '<dl class="exh_dl"><div><dt>기간</dt><dd class="txt_num">' + Kit.formatDate(e.start) + ' – ' + md(e.end) + '</dd></div>' +
-        '<div><dt>장소</dt><dd>' + esc(c.name) + ' ' + esc(e.place) + '</dd></div><div><dt>관람</dt><dd>무료 · 월요일 휴관</dd></div></dl>' +
-        '<a class="btn btn_pri" href="#" data-soon>전시 자세히 보기' + ARW + '</a></div></article>';
-  }
-  function exhiItem(e) {
-    const st = exhiState(e);
-    return '<li class="exh_item"><a class="exh_a" href="#" data-soon>' +
-      '<span class="exh_thumb"><img src="' + imgPath(e.img) + '" alt="" width="400" height="300" loading="lazy"></span>' +
-      '<span class="exh_txt"><span class="exh_st st_' + st.cls + ' txt_num">' + st.text + '</span>' +
-      '<b class="exh_tit">' + esc(e.title) + '</b><span class="exh_meta">' + esc(center(e.center).short) + ' · ' + esc(e.place) + ' · ' + esc(e.desc) + '</span></span></a></li>';
-  }
-  const exhiAll = { all: list => exhiMain(list[0]) + '<ul class="exh_more">' + list.slice(1).map(exhiItem).join('') + '</ul>' };
+  // 표 하나를 감싼 요소로 부르기 (컴포넌트 모음 data-ui-init)
+  const initSpaceBox = box => initSpaces(box.querySelector('thead'), box.querySelector('tbody'));
 
-  /* ---------- 문화강좌: 줄 목록 + 미리보기 ---------- */
-  const seatText = c => c.left === 0 ? '정원 마감' : c.left + '석 남음';
-  function courseRow(c) {
-    return '<li class="crs_row"><a class="crs_a" href="#" data-soon data-crs-id="' + c.id + '">' +
-      '<span class="crs_fld">' + esc(fieldName(c.field)) + '</span>' +
-      '<b class="crs_tit">' + esc(c.title) + '</b>' +
-      '<span class="crs_when txt_num">' + esc(c.day) + ' ' + esc(c.time.split('–')[0]) + ' · ' + esc(center(c.center).short) + '</span>' +
-      '<span class="crs_seat txt_num' + (c.left === 0 ? ' is_end' : c.left <= 5 ? ' is_few' : '') + '">' + seatText(c) + '</span></a></li>';
+  /* ---------- 정책 달력 ---------- */
+  function initCalendar(box) {
+    if (!box) return;
+    const c = MOCK.calendar, today = base();
+    const first = new Date(c.year, c.month - 1, 1), days = new Date(c.year, c.month, 0).getDate();
+    let cells = [], html = '';
+    for (let i = 0; i < first.getDay(); i++) cells.push('<td></td>');
+    for (let d = 1; d <= days; d++) {
+      const mark = c.marks[d], isToday = d === today.getDate() && c.month === today.getMonth() + 1;
+      cells.push('<td' + (isToday ? ' class="is_today" aria-current="date"' : '') + '><span class="txt_num' + (mark ? ' is_mark' : '') + '">' + d + '</span>' +
+        (mark ? '<span class="blind"> ' + esc(mark) + '</span>' : '') + '</td>');
+    }
+    while (cells.length % 7) cells.push('<td></td>');
+    for (let i = 0; i < cells.length; i += 7) html += '<tr>' + cells.slice(i, i + 7).join('') + '</tr>';
+    const week = ['일', '월', '화', '수', '목', '금', '토'];
+    box.innerHTML = '<p class="cal_mon txt_num">' + c.year + '. ' + pad(c.month) + '</p>' +
+      '<table class="cal_tbl"><caption class="blind">' + c.year + '년 ' + c.month + '월 정책 달력. 점이 있는 날은 마감 또는 행사가 있습니다.</caption>' +
+      '<thead><tr>' + week.map(w => '<th scope="col">' + w + '</th>').join('') + '</tr></thead><tbody>' + html + '</tbody></table>' +
+      '<ul class="cal_list">' + Object.keys(c.marks).map(d => '<li><b class="txt_num">' + pad(c.month) + '.' + pad(d) + '</b><span>' + esc(c.marks[d]) + '</span></li>').join('') + '</ul>';
   }
-  function coursePv(c) {
-    const act = c.left === 0
-      ? '<a class="btn btn_line" href="#" data-soon>대기자로 신청하기</a>'
-      : '<a class="btn btn_pri" href="#" data-soon>수강 신청하기' + ARW + '</a>';
-    return '<div class="crs_pvimg rt_16x9"><img src="' + imgPath(c.img) + '" alt="" width="800" height="600" loading="lazy"></div>' +
-      '<p class="crs_pvfld">' + esc(fieldName(c.field)) + ' · ' + esc(center(c.center).name) + '</p>' +
-      '<h3 class="crs_pvtit">' + esc(c.title) + '</h3>' +
-      '<dl class="crs_dl"><div><dt>강사</dt><dd>' + esc(c.teacher) + '</dd></div>' +
-      '<div><dt>일정</dt><dd class="txt_num">매주 ' + esc(c.day) + ' ' + esc(c.time) + ' · ' + c.weeks + '주</dd></div>' +
-      '<div><dt>개강</dt><dd class="txt_num">' + Kit.formatDate(c.start) + '</dd></div>' +
-      '<div><dt>수강료</dt><dd>' + esc(c.fee) + '</dd></div>' +
-      '<div><dt>정원</dt><dd class="txt_num">' + c.cap + '명 · ' + seatText(c) + '</dd></div></dl>' + act;
-  }
-  function initCourse(list, pv) {
-    if (!list || !pv || list._bound) return;
-    list._bound = true;
-    const show = a => {
-      if (!a || a.parentNode.classList.contains('is_cur')) return;
-      const c = MOCK.courses.find(x => x.id === Number(a.dataset.crsId));
-      list.querySelectorAll('.crs_row').forEach(r => r.classList.toggle('is_cur', r === a.parentNode));
-      pv.innerHTML = coursePv(c);
-      pv.classList.remove('tab_in'); void pv.offsetWidth; pv.classList.add('tab_in');
+
+  /* ---------- 분야 세로 탭 (탭 여러 개가 표 하나를 바꿈) ----------
+     tabs: [{ id, name, count }] · onChange(id) */
+  function initFieldTabs(list, tabs, onChange) {
+    list.innerHTML = tabs.map((t, i) =>
+      '<button class="ftab" type="button" role="tab" id="ftab-' + t.id + '" aria-controls="pol-panel" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : '') + ' data-id="' + t.id + '">' +
+      '<span>' + esc(t.name) + '</span><b class="txt_num" data-fcnt>' + t.count + '</b></button>').join('');
+    const btns = [...list.querySelectorAll('.ftab')];
+    const panel = document.getElementById('pol-panel');
+    const select = (b, focus) => {
+      btns.forEach(x => { const on = x === b; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; });
+      if (panel) panel.setAttribute('aria-labelledby', b.id);
+      if (focus) b.focus();
+      onChange(b.dataset.id);
     };
-    list.addEventListener('mouseover', e => show(e.target.closest('.crs_a')));
-    list.addEventListener('focusin', e => show(e.target.closest('.crs_a')));
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => select(b, false));
+      b.addEventListener('keydown', e => {
+        const dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (e.key === 'Home') { e.preventDefault(); select(btns[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); select(btns[btns.length - 1], true); }
+        else if (dir) { e.preventDefault(); select(btns[(i + dir + btns.length) % btns.length], true); }
+      });
+    });
+    if (panel && btns[0]) panel.setAttribute('aria-labelledby', btns[0].id);
   }
 
-  /* ---------- 매거진 모자이크 ---------- */
-  function magCard(m, i) {
-    const img = m.img ? '<span class="mag_img"><img src="' + imgPath(m.img) + '" alt="" width="1000" height="667" loading="lazy"></span>' : '';
-    return '<article class="mag_card' + (i === 0 ? ' is_big' : '') + (m.img ? '' : ' is_txt') + '">' +
-      '<a class="mag_a" href="#" data-soon>' + img +
-      '<span class="mag_txt"><span class="mag_kind">' + esc(m.kind) + '</span><b class="mag_tit">' + esc(m.title) + '</b>' +
-      '<span class="mag_sub">' + esc(m.sub) + '</span><span class="mag_date txt_num">' + Kit.formatDate(m.date) + '</span></span></a></article>';
-  }
-  const magAll = { all: list => magCard(list[0], 0) + '<div class="mag_col">' + list.slice(1).map((m, i) => magCard(m, i + 1)).join('') + '</div>' };
-
-  /* ---------- 시민 후기 (슬라이드 한 장) ---------- */
-  function reviewSlide(r) {
-    return '<div class="swiper-slide"><figure class="rvw"><blockquote class="rvw_q"><p>' + esc(r.quote) + '</p></blockquote>' +
-      '<figcaption class="rvw_by"><b>' + esc(r.by) + '</b><span>' + esc(r.where) + '</span></figcaption></figure></div>';
-  }
-
-  /* ---------- 대관 · 공지 ---------- */
-  function rentRow(c) {
-    return '<li class="rent_row"><a class="rent_a" href="#" data-soon>' +
-      '<span class="rent_name"><b>' + esc(c.name) + '</b><small>' + esc(c.area) + ' · 대관 공간 ' + c.spaces + '곳</small></span>' +
-      '<span class="rent_free"><b class="txt_num">' + c.free + '</b>곳 비어 있음</span>' + ARW + '</a></li>';
-  }
-  function noticeRow(n) {
-    return '<li class="ntc_row' + (n.pin ? ' is_pin' : '') + '"><a class="ntc_a" href="#" data-soon>' +
-      '<span class="ntc_cat">' + (n.pin ? '<span class="blind">중요 공지, </span>' : '') + esc(n.cat) + '</span>' +
-      '<span class="ntc_txt">' + esc(n.title) + '</span><span class="ntc_date txt_num">' + md(n.date) + '</span></a></li>';
-  }
-
-  const initTabBox = el => Kit.initTabs(el);   // 컴포넌트 모음 data-ui-init
-
+  /* ---------- 카드 슬라이드 ---------- */
   const LISTS = {
-    reviews: { render: reviewSlide, empty: '등록된 후기가 없습니다.', view: { 0: 1 } }
+    programs: { render: programCard, empty: '지금 모집 중인 지원사업이 없습니다.', view: { 0: 1, 640: 2, 1025: 3 } }
   };
 
   /* ---------- 자동 실행 ---------- */
   document.addEventListener('DOMContentLoaded', () => {
-    const t = base();
-    document.querySelectorAll('[data-today]').forEach(el => {
-      el.textContent = t.getFullYear() + '. ' + (t.getMonth() + 1) + '. ' + t.getDate() + '. ' + WEEK[t.getDay()] + '요일';
-    });
-    const live = MOCK.shows.filter(s => showState(s).cls !== 'end').length;
-    document.querySelectorAll('[data-today-cnt]').forEach(el => { el.textContent = '예매 중인 공연 ' + live + '편'; });
-
+    // 전체 메뉴: 서랍 안 닫기 버튼 · 어두운 바깥 누르면 닫기
     const menuBtn = document.querySelector('.hd_menu'), nav = document.querySelector('.nav');
     if (menuBtn && nav) {
       nav.addEventListener('click', e => {
-        if (e.target === nav || e.target.closest('[data-nav-close]')) { menuBtn.click(); menuBtn.focus(); return; }
-        // 메인의 같은 화면 칸으로 가는 링크(…/index.jsp#shows)면 메뉴를 닫고 그 칸으로 스크롤
-        const a = e.target.closest('a[href*="#"]:not([data-soon])');
-        if (a && a.pathname === location.pathname && nav.classList.contains('is_open')) menuBtn.click();
+        if (e.target === nav || e.target.closest('[data-nav-close]')) { menuBtn.click(); menuBtn.focus(); }
       });
     }
+    // 통합검색: 결과 화면 준비 전이라 안내만
     document.querySelectorAll('[data-srch]').forEach(f => f.addEventListener('submit', e => {
       e.preventDefault();
       const q = f.querySelector('input').value.trim();
-      App.toast(q ? '"' + q + '" 검색 결과 화면은 준비 중이에요' : '찾을 말을 입력해 주세요');
+      App.toast(q ? '"' + q + '" 검색 결과 화면은 준비 중이에요' : '검색어를 입력해 주세요');
     }));
+    // 관련 사이트 이동
+    document.querySelectorAll('[data-site-go]').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault();
+      const sel = f.querySelector('select');
+      App.toast(sel.value ? sel.value + '(으)로 이동합니다 (시안)' : '이동할 사이트를 골라 주세요');
+    }));
+    // 카드 막대 길이 (data-w → --w)
+    new MutationObserver(() => document.querySelectorAll('[data-w]').forEach(b => b.style.setProperty('--w', b.dataset.w + '%')))
+      .observe(document.body, { childList: true, subtree: true });
   });
 
-  window.UI = {
-    center, showState, showRow, initChips, initCover, initCal, exhiMain, exhiItem, exhiAll,
-    courseRow, coursePv, initCourse, magCard, magAll, reviewSlide, rentRow, noticeRow, load, initTabBox, LISTS
-  };
+  window.UI = { state, match, fieldName, policyRow, dueItem, programCard, postItem, initSpaces, initSpaceBox, initCalendar, initFieldTabs, LISTS, ARROW: ICON.arrow16 };
 })();

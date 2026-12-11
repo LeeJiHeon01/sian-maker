@@ -1,48 +1,114 @@
+<%-- 시안 2 사이트맵 : 누리집의 모든 화면입니다. (tools/build_sian_2.py 가 만든다) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- 시안 2 서브 · 사이트맵 — 머리(.sub_hero) · 옆 메뉴(.snb) 틀은 모든 서브 화면이 같다. 틀을 바꾸면 전부 같이 바꾼다 --%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <%@ include file="/jsp/sian_2/include/head.jsp" %>
-  <title>사이트맵 | 한결 AI 교육센터</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/sub.css">
+<%@ include file="/jsp/sian_2/include/head.jsp" %>
+<title>사이트맵 | 가람시 평생학습관</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/sub.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/board.css">
 </head>
 <body data-page="sitemap" data-ctx="${pageContext.request.contextPath}">
-  <%@ include file="/jsp/sian_2/include/header.jsp" %>
-
-  <main id="main" class="sub">
-    <div class="sub_hero">
-      <div class="inner sub_hd">
-        <div class="sub_txt">
-          <nav class="crumb" aria-label="현재 위치"><ol><li><a href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13H10V9.5H6V13H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="blind">홈</span></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/search/searchList.jsp">이용 도움</a></li><li><span aria-current="page">사이트맵</span></li></ol></nav>
-          <h1 class="sub_tit" data-sub-tit>사이트맵</h1>
-          <p class="sub_desc">한결 AI 교육센터 누리집의 모든 메뉴입니다.</p>
-        </div>
-        <div class="sub_util">
-          <button type="button" data-sub="print" aria-label="이 화면 인쇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17.5H4.5v-7A1.5 1.5 0 016 9h12a1.5 1.5 0 011.5 1.5v7H17M7 14.5h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
-          <button type="button" data-sub="copy" aria-label="이 화면 주소 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-        </div>
-      </div>
-    </div>
-
-    <div class="inner sub_wrap">
-      <div class="snb">
-        <nav class="snb_box" aria-label="이용 도움 메뉴">
-          <p class="snb_tit" aria-hidden="true">이용 도움</p>
-          <ul class="snb_list"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/search/searchList.jsp">통합검색<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/sitemap/sitemap.jsp" aria-current="page">사이트맵<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/policy/policy.jsp">이용약관 · 정책<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
-        </nav>
-        <div class="snb_help">
-          <p class="snb_htit">수강 상담</p>
-          <a class="snb_tel txt_num" href="tel:031-555-0240">031-555-0240</a>
-          <p>평일 09:00 – 21:00<br>토 09:00 – 13:00</p>
-        </div>
-      </div>
-      <div class="sub_main">
-        <ul class="smap"><li><h2>센터소개</h2><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/intro/about.jsp">센터 소개 · 강사진<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/location/location.jsp">교육장 · 오시는 길<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li><li><h2>교육과정</h2><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/course/courseList.jsp">전체 과정<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/visit/visitForm.jsp">찾아가는 교육<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li><li><h2>수강신청</h2><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_2/apply/apply/applyForm.jsp">온라인 신청<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/apply/check/applyList.jsp">신청 확인 · 취소<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/apply/guide/guide.jsp">수강 자격 · 선정 기준<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li><li><h2>학습지원</h2><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_2/learn/schedule/scheduleList.jsp">교육 일정<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/learn/cert/certList.jsp">수료증 발급<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/learn/laptop/laptopForm.jsp">노트북 대여<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li><li><h2>커뮤니티</h2><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/notice/noticeList.jsp">공지사항<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/review/reviewList.jsp">수료생 후기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/faq/faqList.jsp">자주 묻는 질문<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/qna/qnaList.jsp">Q&amp;A<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li><li><h2>회원</h2><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/login/login.jsp">로그인<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/join/joinForm.jsp">회원가입<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/find/find.jsp">아이디 · 비밀번호 찾기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li><li><h2>이용 도움</h2><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/search/searchList.jsp">통합검색<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/sitemap/sitemap.jsp">사이트맵<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/policy/policy.jsp">이용약관 · 정책<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li><li><h2>내 강의실</h2><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/course/myCourseList.jsp">수강 현황<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/info/myInfoForm.jsp">내 정보 수정<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li></ul>
-      </div>
-    </div>
-  </main>
-
-  <%@ include file="/jsp/sian_2/include/footer.jsp" %>
+<%@ include file="/jsp/sian_2/include/header.jsp" %>
+<main id="main_con">
+	<div class="sub_top">
+		<div class="inner sub_head">
+			<div class="sub_head_txt">
+				<nav class="location" aria-label="현재 위치"><ol><li><a href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp"><i class="icon-house" aria-hidden="true"></i><span class="sr_only">홈</span></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/search/search.jsp">이용 도움</a></li><li aria-current="page">사이트맵</li></ol></nav>
+				<p class="sub_cate">이용 도움</p>
+				<h1 class="sub_tit">사이트맵</h1>
+				<p class="sub_exp">누리집의 모든 화면입니다.</p>
+			</div>
+			
+		</div>
+		<div class="inner">
+			<nav class="sub_bar" aria-label="이용 도움 메뉴 이동">
+				<a href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp" class="sub_home" aria-label="홈으로"><i class="icon-house" aria-hidden="true"></i></a>
+				<div class="sub_drop"><button type="button" class="sub_drop_btn" aria-expanded="false" aria-controls="drop_g">이용 도움<i class="icon-chevron-down" aria-hidden="true"></i></button><ul class="sub_drop_list" id="drop_g" hidden><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/greeting/greeting.jsp">학습관 소개</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/regular/regularList.jsp">강좌 신청</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/space/space.jsp">학습 공간</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/club/clubList.jsp">학습 동아리</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/notice/noticeList.jsp">알림 마당</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/course/myCourse.jsp">마이페이지</a></li></ul></div>
+				<div class="sub_drop"><button type="button" class="sub_drop_btn" aria-expanded="false" aria-controls="drop_s">사이트맵<i class="icon-chevron-down" aria-hidden="true"></i></button><ul class="sub_drop_list" id="drop_s" hidden><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/search/search.jsp" data-menu="search">통합검색</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/sitemap/sitemap.jsp" data-menu="sitemap">사이트맵</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/policy/policy.jsp" data-menu="policy">개인정보처리방침</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/terms/terms.jsp" data-menu="terms">이용약관</a></li></ul></div>
+				<div class="sub_tools">
+					<button type="button" class="btn btn-icon" data-print aria-label="이 화면 인쇄"><i class="icon-printer" aria-hidden="true"></i></button>
+					<button type="button" class="btn btn-icon" data-copy-url aria-label="이 화면 주소 복사"><i class="icon-link" aria-hidden="true"></i></button>
+				</div>
+			</nav>
+		</div>
+	</div>
+	<div class="sub_con">
+		<div class="inner">
+			<div class="sitemap_list">
+				<section aria-labelledby="sm_about">
+					<h2 id="sm_about">학습관 소개</h2>
+					<ul>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/greeting/greeting.jsp">인사말<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/history/history.jsp">연혁<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/facility/facility.jsp">시설 안내<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/location/location.jsp">오시는 길<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+					</ul>
+				</section>
+				<section aria-labelledby="sm_course">
+					<h2 id="sm_course">강좌 신청</h2>
+					<ul>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/regular/regularList.jsp">정규 강좌<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/oneday/onedayList.jsp">원데이 특강<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/online/onlineList.jsp">온라인 강좌<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/guide/guide.jsp">수강 신청 안내<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+					</ul>
+				</section>
+				<section aria-labelledby="sm_space">
+					<h2 id="sm_space">학습 공간</h2>
+					<ul>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/space/space.jsp">공간 안내<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/rental/rentalForm.jsp">대관 신청<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/status/rentalStatus.jsp">대관 현황<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+					</ul>
+				</section>
+				<section aria-labelledby="sm_club">
+					<h2 id="sm_club">학습 동아리</h2>
+					<ul>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/club/clubList.jsp">동아리 찾기<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/register/clubForm.jsp">동아리 등록<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/news/clubNewsList.jsp">활동 소식<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+					</ul>
+				</section>
+				<section aria-labelledby="sm_community">
+					<h2 id="sm_community">알림 마당</h2>
+					<ul>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/notice/noticeList.jsp">공지사항<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/archive/archiveList.jsp">학습 자료실<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/faq/faq.jsp">자주 묻는 질문<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/qna/qnaList.jsp">묻고 답하기<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+					</ul>
+				</section>
+				<section aria-labelledby="sm_mypage">
+					<h2 id="sm_mypage">마이페이지</h2>
+					<ul>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/course/myCourse.jsp">수강 내역<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/rental/myRental.jsp">대관 내역<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/info/myInfo.jsp">회원정보 수정<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+					</ul>
+				</section>
+				<section aria-labelledby="sm_member">
+					<h2 id="sm_member">회원</h2>
+					<ul>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/login/login.jsp">로그인<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/join/join.jsp">회원가입<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/find/find.jsp">아이디 · 비밀번호 찾기<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+					</ul>
+				</section>
+				<section aria-labelledby="sm_help">
+					<h2 id="sm_help">이용 도움</h2>
+					<ul>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/search/search.jsp">통합검색<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/sitemap/sitemap.jsp">사이트맵<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/policy/policy.jsp">개인정보처리방침<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+						<li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/terms/terms.jsp">이용약관<i class="icon-arrow-right" aria-hidden="true"></i></a></li>
+					</ul>
+				</section>
+			</div>
+		</div>
+	</div>
+</main>
+<%@ include file="/jsp/sian_2/include/confirm.jsp" %>
+<%@ include file="/jsp/sian_2/include/footer.jsp" %>
 </body>
 </html>

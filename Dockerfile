@@ -9,6 +9,7 @@ COPY jsp /usr/local/tomcat/webapps/sian/jsp
 COPY css /usr/local/tomcat/webapps/sian/css
 COPY js /usr/local/tomcat/webapps/sian/js
 COPY img /usr/local/tomcat/webapps/sian/img
+COPY WEB-INF /usr/local/tomcat/webapps/sian/WEB-INF
 COPY deploy/ROOT /usr/local/tomcat/webapps/ROOT
 
 # Render passes the port in $PORT; Tomcat listens on 8080 by default

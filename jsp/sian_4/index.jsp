@@ -1,167 +1,151 @@
+<%-- 시안 4 메인 : 전면 사진 비주얼(큰 제목 · 진행 막대) → 핵심 사업영역(엇갈린 세로 사진) → 기업 경쟁력(세로 머리 + 큰 숫자 · 진한 띠) → 주요 프로젝트(크기 대비) → 고객사(선 칸 로고) → 문의하기(파랑 판 + 걸친 폼) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <%@ include file="/jsp/sian_4/include/head.jsp" %>
-  <title>새봄창업타운 | 아이디어를 제품으로 만드는 동네</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_4/home.css">
-  <script src="${pageContext.request.contextPath}/js/sian_4/home.js" defer></script>
+<%@ include file="/jsp/sian_4/include/head.jsp" %>
+<title>오르빗웍스 ORBIT WORKS | 스마트팩토리 · 산업 자동화 솔루션</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_4/main.css">
+<script defer src="${pageContext.request.contextPath}/js/sian_4/main.js"></script>
 </head>
-<body data-page="home" data-ctx="${pageContext.request.contextPath}">
-  <%@ include file="/jsp/sian_4/include/header.jsp" %>
+<body data-page="main" data-ctx="${pageContext.request.contextPath}">
+<%@ include file="/jsp/sian_4/include/header.jsp" %>
+<main id="main_con">
 
-  <main id="main">
-    <%-- 1. 히어로: 아치형 사진 + 동그란 사진 + 회전 배지 --%>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="inner hero_grid">
-        <div class="hero_copy">
-          <p class="hero_pill" data-reveal><span class="hero_live" aria-hidden="true"></span>2027년 10월 오픈 · 지금 입주 상담 중</p>
-          <h1 class="hero_tit" id="hero-title" data-reveal data-reveal-delay="1">아이디어를 제품으로<br>만드는 사람들의 <span>동네</span></h1>
-          <p class="hero_desc" data-reveal data-reveal-delay="2">책상 하나부터 팀 사무실, 시제품 장비실까지. 제조 창업에 필요한 걸 한 건물에 모았어요.</p>
-          <div class="hero_cta" data-reveal data-reveal-delay="3">
-            <button class="btn_lf btn_lf_wm" type="button" data-open-consult>입주 상담 신청 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <a class="btn_lf btn_lf_gh" href="#floors">공간 둘러보기</a>
-          </div>
-          <dl class="hero_fact" data-reveal data-reveal-delay="4">
-            <div><dt>규모</dt><dd>지상 5층</dd></div>
-            <div><dt>입주 정원</dt><dd>40개사</dd></div>
-            <div><dt>메이커 랩</dt><dd>장비 18종</dd></div>
-            <div><dt>출입</dt><dd>24시간</dd></div>
-          </dl>
-        </div>
-        <div class="hero_vis" data-reveal data-reveal-delay="1">
-          <figure class="arch"><img src="${pageContext.request.contextPath}/img/facility/coworking.jpg" alt="창이 큰 3층 코워킹 공간" width="900" height="1100" fetchpriority="high"></figure>
-          <figure class="bubble"><img src="${pageContext.request.contextPath}/img/facility/seminar-room.jpg" alt="" width="400" height="400"></figure>
-          <div class="spin" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><defs><path id="spin-path" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs>
-              <text><textPath href="#spin-path">OPEN 24 HOURS · SAEBOM TOWN · </textPath></text></svg>
-            <span>24h</span>
-          </div>
-          <p class="sticker" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M13.5 2.5a4 4 0 00-4.9 5.1L3 13.2 6.8 17l5.6-5.6a4 4 0 005.1-4.9l-2.6 2.6-2.6-.6-.6-2.6z" fill="currentColor"/></svg>시제품 장비 18종</p>
-        </div>
-      </div>
-    </section>
+	<section class="main_visual" aria-labelledby="visual_tit" id="visual">
+		<div class="visual_slides">
+			<figure class="visual_slide on"><img class="visual_img" src="${pageContext.request.contextPath}/img/sian_4/visual-robot-arm.jpg" alt="푸른 조명 아래 검사 셀 안에서 움직이는 로봇 팔" width="1920" height="1280" fetchpriority="high"></figure>
+			<figure class="visual_slide" aria-hidden="true"><img class="visual_img" src="${pageContext.request.contextPath}/img/sian_4/visual-robot-line.jpg" alt="주황색 산업용 로봇이 늘어선 조립 라인" width="1920" height="1280" loading="lazy"></figure>
+			<figure class="visual_slide" aria-hidden="true"><img class="visual_img" src="${pageContext.request.contextPath}/img/sian_4/visual-car-body.jpg" alt="로봇 사이로 지나가는 자동차 차체" width="1920" height="967" loading="lazy"></figure>
+		</div>
+		<span class="visual_orbit" aria-hidden="true"></span>
+		<div class="inner visual_txt">
+			<p class="visual_eyebrow">ORBIT WORKS · 스마트팩토리 및 산업 자동화 솔루션</p>
+			<h1 id="visual_tit" class="visual_tit">기술의 혁신으로<br>산업의 내일을<br><em>설계합니다.</em></h1>
+			<p class="visual_exp">데이터와 자동화 기술을 연결하여 더 효율적이고 지속 가능한 산업 환경을 만들어갑니다.</p>
+			<div class="visual_btns">
+				<a href="#business" class="btn btn-primary">솔루션 알아보기<i class="icon-arrow-right" aria-hidden="true"></i></a>
+				<a href="#contact" class="btn btn-line-light">프로젝트 문의</a>
+			</div>
+		</div>
+		<div class="inner visual_ctrl" role="group" aria-label="비주얼 사진 넘기기">
+			<p class="visual_count"><b id="visual_cur">01</b><span aria-hidden="true">/</span><span class="sr_only">전체</span>03</p>
+			<ul class="visual_segs">
+				<li><button type="button" class="visual_seg on" aria-current="true" data-go="0" aria-label="비전 검사 로봇 셀"><span class="seg_bar"><span></span></span><span class="seg_txt">비전 검사 로봇 셀</span></button></li>
+				<li><button type="button" class="visual_seg" data-go="1" aria-label="용접 · 이송 로봇 라인"><span class="seg_bar"><span></span></span><span class="seg_txt">용접 · 이송 로봇 라인</span></button></li>
+				<li><button type="button" class="visual_seg" data-go="2" aria-label="차체 조립 자동화 라인"><span class="seg_bar"><span></span></span><span class="seg_txt">차체 조립 자동화 라인</span></button></li>
+			</ul>
+			<button type="button" class="visual_stop" id="visual_stop" aria-pressed="false" aria-label="자동 넘김 멈춤"><i class="icon-pause" aria-hidden="true"></i></button>
+		</div>
+	</section>
 
-    <%-- 2. 층별 안내 (건물 그림의 층을 누르거나 탭을 눌러 전환) --%>
-    <section class="sec flr" id="floors" aria-labelledby="floors-title">
-      <div class="inner">
-        <div class="sec_head" data-reveal>
-          <p class="sec_eye">층별 안내</p>
-          <h2 class="sec_tit" id="floors-title">층마다 하는 일이 달라요</h2>
-        </div>
-        <div class="flr_body">
-          <div class="flr_bldg" data-reveal>
-            <svg class="bld" viewBox="0 0 520 560" role="img" aria-label="새봄창업타운 5층 건물. 층을 누르면 층별 안내가 바뀝니다.">
-              <ellipse cx="260" cy="510" rx="230" ry="40" fill="#e9dcc6"/>
-              <g class="bld_floor" data-floor="1" tabindex="-1">
-                <polygon class="bld_left" points="90,385 260,470 260,516 90,431"/>
-                <polygon class="bld_right" points="260,470 430,385 430,431 260,516"/>
-                <g class="bld_win"><path d="M104 404l16 8v18l-16-8z"/><path d="M274 467l16 -8v18l-16 8z"/><path d="M130 417l16 8v18l-16-8z"/><path d="M300 454l16 -8v18l-16 8z"/><path d="M156 430l16 8v18l-16-8z"/><path d="M326 441l16 -8v18l-16 8z"/><path d="M182 443l16 8v18l-16-8z"/><path d="M352 428l16 -8v18l-16 8z"/><path d="M208 456l16 8v18l-16-8z"/><path d="M378 415l16 -8v18l-16 8z"/><path d="M234 469l16 8v18l-16-8z"/><path d="M404 402l16 -8v18l-16 8z"/></g>
-                <polygon class="bld_top" points="260,300 430,385 260,470 90,385"/>
-                <text class="bld_lbl" x="260" y="391" text-anchor="middle">1F</text>
-              </g>
-              <g class="bld_floor" data-floor="2" tabindex="-1">
-                <polygon class="bld_left" points="90,329 260,414 260,460 90,375"/>
-                <polygon class="bld_right" points="260,414 430,329 430,375 260,460"/>
-                <g class="bld_win"><path d="M104 348l16 8v18l-16-8z"/><path d="M274 411l16 -8v18l-16 8z"/><path d="M130 361l16 8v18l-16-8z"/><path d="M300 398l16 -8v18l-16 8z"/><path d="M156 374l16 8v18l-16-8z"/><path d="M326 385l16 -8v18l-16 8z"/><path d="M182 387l16 8v18l-16-8z"/><path d="M352 372l16 -8v18l-16 8z"/><path d="M208 400l16 8v18l-16-8z"/><path d="M378 359l16 -8v18l-16 8z"/><path d="M234 413l16 8v18l-16-8z"/><path d="M404 346l16 -8v18l-16 8z"/></g>
-                <polygon class="bld_top" points="260,244 430,329 260,414 90,329"/>
-                <text class="bld_lbl" x="260" y="335" text-anchor="middle">2F</text>
-              </g>
-              <g class="bld_floor" data-floor="3" tabindex="-1">
-                <polygon class="bld_left" points="90,273 260,358 260,404 90,319"/>
-                <polygon class="bld_right" points="260,358 430,273 430,319 260,404"/>
-                <g class="bld_win"><path d="M104 292l16 8v18l-16-8z"/><path d="M274 355l16 -8v18l-16 8z"/><path d="M130 305l16 8v18l-16-8z"/><path d="M300 342l16 -8v18l-16 8z"/><path d="M156 318l16 8v18l-16-8z"/><path d="M326 329l16 -8v18l-16 8z"/><path d="M182 331l16 8v18l-16-8z"/><path d="M352 316l16 -8v18l-16 8z"/><path d="M208 344l16 8v18l-16-8z"/><path d="M378 303l16 -8v18l-16 8z"/><path d="M234 357l16 8v18l-16-8z"/><path d="M404 290l16 -8v18l-16 8z"/></g>
-                <polygon class="bld_top" points="260,188 430,273 260,358 90,273"/>
-                <text class="bld_lbl" x="260" y="279" text-anchor="middle">3F</text>
-              </g>
-              <g class="bld_floor" data-floor="4" tabindex="-1">
-                <polygon class="bld_left" points="90,217 260,302 260,348 90,263"/>
-                <polygon class="bld_right" points="260,302 430,217 430,263 260,348"/>
-                <g class="bld_win"><path d="M104 236l16 8v18l-16-8z"/><path d="M274 299l16 -8v18l-16 8z"/><path d="M130 249l16 8v18l-16-8z"/><path d="M300 286l16 -8v18l-16 8z"/><path d="M156 262l16 8v18l-16-8z"/><path d="M326 273l16 -8v18l-16 8z"/><path d="M182 275l16 8v18l-16-8z"/><path d="M352 260l16 -8v18l-16 8z"/><path d="M208 288l16 8v18l-16-8z"/><path d="M378 247l16 -8v18l-16 8z"/><path d="M234 301l16 8v18l-16-8z"/><path d="M404 234l16 -8v18l-16 8z"/></g>
-                <polygon class="bld_top" points="260,132 430,217 260,302 90,217"/>
-                <text class="bld_lbl" x="260" y="223" text-anchor="middle">4F</text>
-              </g>
-              <g class="bld_floor" data-floor="5" tabindex="-1">
-                <polygon class="bld_left" points="90,161 260,246 260,292 90,207"/>
-                <polygon class="bld_right" points="260,246 430,161 430,207 260,292"/>
-                <g class="bld_win"><path d="M104 180l16 8v18l-16-8z"/><path d="M274 243l16 -8v18l-16 8z"/><path d="M130 193l16 8v18l-16-8z"/><path d="M300 230l16 -8v18l-16 8z"/><path d="M156 206l16 8v18l-16-8z"/><path d="M326 217l16 -8v18l-16 8z"/><path d="M182 219l16 8v18l-16-8z"/><path d="M352 204l16 -8v18l-16 8z"/><path d="M208 232l16 8v18l-16-8z"/><path d="M378 191l16 -8v18l-16 8z"/><path d="M234 245l16 8v18l-16-8z"/><path d="M404 178l16 -8v18l-16 8z"/></g>
-                <polygon class="bld_top" points="260,76 430,161 260,246 90,161"/>
-                <text class="bld_lbl" x="260" y="167" text-anchor="middle">5F</text>
-              </g>
-              <g class="bld_deco"><circle cx="200" cy="146" r="18" fill="#2c7560"/><rect x="198" y="160" width="4" height="10" fill="#6b4a2a"/><circle cx="330" cy="156" r="14" fill="#2c7560"/><path d="M250 116l40 20-40 20-40-20z" fill="#9cc7e0" opacity=".8"/></g>
-            </svg>
-          </div>
-          <div class="flr_info" data-reveal data-reveal-delay="1">
-            <ul class="ftabs" role="tablist" aria-label="층 선택">
-              <li role="presentation"><button class="ftab" type="button" role="tab" id="ftab-5" aria-controls="floor-panel" aria-selected="false" tabindex="-1" data-floor-tab="5"><b>5F</b><span data-floor-name="5"></span></button></li>
-              <li role="presentation"><button class="ftab" type="button" role="tab" id="ftab-4" aria-controls="floor-panel" aria-selected="false" tabindex="-1" data-floor-tab="4"><b>4F</b><span data-floor-name="4"></span></button></li>
-              <li role="presentation"><button class="ftab" type="button" role="tab" id="ftab-3" aria-controls="floor-panel" aria-selected="true" data-floor-tab="3"><b>3F</b><span data-floor-name="3"></span></button></li>
-              <li role="presentation"><button class="ftab" type="button" role="tab" id="ftab-2" aria-controls="floor-panel" aria-selected="false" tabindex="-1" data-floor-tab="2"><b>2F</b><span data-floor-name="2"></span></button></li>
-              <li role="presentation"><button class="ftab" type="button" role="tab" id="ftab-1" aria-controls="floor-panel" aria-selected="false" tabindex="-1" data-floor-tab="1"><b>1F</b><span data-floor-name="1"></span></button></li>
-            </ul>
-            <div class="fp" id="floor-panel" role="tabpanel" aria-labelledby="ftab-3" aria-live="polite" data-floor-panel></div>
-          </div>
-        </div>
-      </div>
-    </section>
+	<section class="main_biz" id="business" aria-labelledby="biz_tit">
+		<div class="inner">
+			<div class="sec_head">
+				<div>
+					<p class="sec_eyebrow">BUSINESS AREA</p>
+					<h2 id="biz_tit" class="sec_tit">핵심 사업영역</h2>
+					<p class="sec_exp">라인 설계부터 검사 · 로봇 · 데이터까지 한 팀이 맡아 구축합니다.</p>
+				</div>
+				<a href="#" data-soon class="more_link">사업영역 전체 보기<i class="icon-arrow-right" aria-hidden="true"></i></a>
+			</div>
+			<ul class="biz_cols" id="biz_cols"></ul>
+		</div>
+	</section>
 
-    <%-- 3. 입주 요금 (월 / 1년 약정 전환) --%>
-    <section class="sec plans" id="plans" aria-labelledby="plans-title">
-      <div class="inner">
-        <div class="sec_head sec_ctr" data-reveal>
-          <p class="sec_eye">입주 요금</p>
-          <h2 class="sec_tit" id="plans-title">팀 크기에 맞게 고르세요</h2>
-          <div class="bill" role="group" aria-label="결제 방식">
-            <button type="button" data-billing="month" aria-pressed="true">월 결제</button>
-            <button type="button" data-billing="year" aria-pressed="false">1년 약정 <em>-15%</em></button>
-          </div>
-        </div>
-        <ul class="plan_grid" data-plans></ul>
-        <p class="plan_note" data-reveal>부가세 별도 · 관리비 · 인터넷 · 전기료 포함 · 사전 등록 기업은 첫 달 무료</p>
-      </div>
-    </section>
+	<section class="main_power dark_sec" aria-labelledby="power_tit">
+		<div class="inner power_board">
+			<div class="power_head">
+				<p class="sec_eyebrow">WHY ORBIT WORKS</p>
+				<h2 id="power_tit" class="sec_tit">기업 경쟁력</h2>
+				<p class="sec_exp">숫자는 모두 실제로 구축한 라인에서 잰 값이며, 기준 시점을 같이 적었습니다.</p>
+				<a href="#" data-soon class="btn btn-line-light sm">구축사례 보기<i class="icon-arrow-right" aria-hidden="true"></i></a>
+			</div>
+			<ol class="power_list" id="power_list" data-reveal></ol>
+		</div>
+	</section>
 
-    <%-- 4. 입주 혜택 --%>
-    <section class="sec perks" id="perks" aria-labelledby="perks-title">
-      <div class="inner perk_in">
-        <div class="sec_head" data-reveal>
-          <p class="sec_eye">입주 혜택</p>
-          <h2 class="sec_tit" id="perks-title">책상 말고도<br>이런 걸 드려요</h2>
-          <p class="sec_desc">입주사는 별도 신청 없이 모든 혜택을 쓸 수 있어요.</p>
-        </div>
-        <ul class="perk_grid" data-perks></ul>
-      </div>
-    </section>
+	<section class="main_pj" aria-labelledby="pj_tit">
+		<div class="inner">
+			<div class="sec_head">
+				<div>
+					<p class="sec_eyebrow">PROJECTS</p>
+					<h2 id="pj_tit" class="sec_tit">주요 프로젝트</h2>
+					<p class="sec_exp">업종별로 구축한 라인과 도입 뒤 달라진 수치를 확인합니다.</p>
+				</div>
+				<a href="#" data-soon class="more_link">구축사례 전체 보기<i class="icon-arrow-right" aria-hidden="true"></i></a>
+			</div>
+			<div class="pj_board" id="pj_board"></div>
+		</div>
+	</section>
 
-    <%-- 5. 이번 달 모임 --%>
-    <section class="sec evs" id="events" aria-labelledby="events-title">
-      <div class="inner">
-        <div class="sec_head sec_row" data-reveal>
-          <div>
-            <p class="sec_eye">커뮤니티</p>
-            <h2 class="sec_tit" id="events-title">이번 달 모임</h2>
-          </div>
-          <a class="link_more" href="#" data-soon>전체 일정 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-        <ul class="evs_list" data-events aria-busy="true"></ul>
-      </div>
-    </section>
+	<section class="main_client" aria-labelledby="client_tit">
+		<div class="inner client_wrap">
+			<div class="client_head">
+				<p class="sec_eyebrow">CLIENTS</p>
+				<h2 id="client_tit" class="sec_tit">고객사</h2>
+				<p class="sec_exp">자동차 · 2차전지 · 반도체 · 식품 등 제조기업 140여 곳이 오르빗웍스가 구축한 라인을 운영합니다.</p>
+				<p class="client_note">2025년 12월 기준 · 일부 고객사</p>
+			</div>
+			<ul class="client_list" id="client_list" aria-label="고객사 로고"></ul>
+		</div>
+	</section>
 
-    <%-- 6. 자주 묻는 질문 --%>
-    <section class="sec faq" id="faq" aria-labelledby="faq-title">
-      <div class="inner faq_in">
-        <div class="sec_head" data-reveal>
-          <p class="sec_eye">FAQ</p>
-          <h2 class="sec_tit" id="faq-title">자주 묻는 질문</h2>
-          <p class="sec_desc">더 궁금한 점은 입주 상담에서 편하게 물어보세요.</p>
-          <button class="btn_lf mt_24" type="button" data-open-consult>입주 상담 신청</button>
-        </div>
-        <div class="faq_list" data-faq data-reveal data-reveal-delay="1"></div>
-      </div>
-    </section>
-  </main>
+	<section class="main_contact" id="contact" aria-labelledby="contact_tit">
+		<div class="inner">
+			<div class="contact_board">
+				<div class="contact_info">
+					<p class="sec_eyebrow">CONTACT</p>
+					<h2 id="contact_tit" class="sec_tit">프로젝트 문의</h2>
+					<p class="sec_exp">생산 품목과 라인 현황을 남기면 담당 엔지니어가 2영업일 안에 연락드립니다.</p>
+					<ol class="contact_steps">
+						<li><b>01</b>문의 접수</li>
+						<li><b>02</b>현장 진단 (무료)</li>
+						<li><b>03</b>구축 제안 · 견적</li>
+					</ol>
+					<dl class="contact_dl">
+						<div><dt>대표 전화</dt><dd><a href="tel:03180402700">031-8040-2700</a></dd></div>
+						<div><dt>이메일</dt><dd><a href="mailto:sales@orbitworks.example">sales@orbitworks.example</a></dd></div>
+						<div><dt>상담 시간</dt><dd>평일 08:30 ~ 18:00</dd></div>
+					</dl>
+					<a href="#" data-soon class="file_btn"><i class="icon-download" aria-hidden="true"></i>회사소개서 내려받기 <small>PDF · 4.2MB</small></a>
+				</div>
+				<div class="contact_card">
+					<form class="contact_form" id="contact_form" novalidate>
+						<h3>문의 남기기</h3>
+						<p class="form_exp"><em>*</em> 표시는 꼭 입력할 칸입니다.</p>
+						<div class="form_row">
+							<div class="form_group"><label class="form_label" for="cf_company">회사명<em aria-hidden="true">*</em><span class="sr_only">필수</span></label><input type="text" id="cf_company" name="company" class="form_control" required maxlength="50" autocomplete="organization"></div>
+							<div class="form_group"><label class="form_label" for="cf_name">담당자명<em aria-hidden="true">*</em><span class="sr_only">필수</span></label><input type="text" id="cf_name" name="name" class="form_control" required maxlength="20" autocomplete="name"></div>
+						</div>
+						<div class="form_row">
+							<div class="form_group"><label class="form_label" for="cf_tel">연락처<em aria-hidden="true">*</em><span class="sr_only">필수</span></label><input type="tel" id="cf_tel" name="tel" class="form_control" required data-check="tel" placeholder="031-123-4567" autocomplete="tel"></div>
+							<div class="form_group"><label class="form_label" for="cf_email">이메일<em aria-hidden="true">*</em><span class="sr_only">필수</span></label><input type="email" id="cf_email" name="email" class="form_control" required data-check="email" placeholder="name@company.co.kr" autocomplete="email"></div>
+						</div>
+						<fieldset class="form_group">
+							<legend class="form_label">관심 분야<em aria-hidden="true">*</em><span class="sr_only">필수</span></legend>
+							<div class="pick_group" id="cf_interest"></div>
+						</fieldset>
+						<div class="form_group"><label class="form_label" for="cf_msg">문의 내용</label><textarea id="cf_msg" name="msg" class="form_control" maxlength="1000" placeholder="생산 품목, 라인 수, 원하는 구축 시기를 적어 주시면 더 빠르게 안내합니다."></textarea></div>
+						<div class="form_group agree_row">
+							<label class="designChk"><input type="checkbox" id="cf_agree" name="agree" required data-label="개인정보 수집 · 이용"><span class="chk_box"><i class="icon-check" aria-hidden="true"></i></span><span>개인정보 수집 · 이용에 동의합니다. <em>(필수)</em></span></label>
+							<details class="agree_more"><summary>내용 보기</summary><p>수집 항목: 회사명 · 담당자명 · 연락처 · 이메일 / 목적: 프로젝트 문의 답변 / 보관: 답변 완료 후 1년</p></details>
+						</div>
+						<button type="submit" class="btn btn-primary btn_submit">문의 보내기<i class="icon-arrow-right" aria-hidden="true"></i></button>
+					</form>
+					<div class="contact_done" id="contact_done" tabindex="-1" hidden>
+						<span class="done_icon"><i class="icon-circle-check" aria-hidden="true"></i></span>
+						<h3>문의가 접수되었습니다</h3>
+						<p>접수번호 <b id="done_no">OW-2612-0418</b></p>
+						<p>담당 엔지니어가 2영업일 안에 남겨 주신 연락처로 연락드립니다.</p>
+						<button type="button" class="btn btn-dark sm" id="done_again">새 문의 작성</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-  <%@ include file="/jsp/sian_4/include/footer.jsp" %>
-
+</main>
+<%@ include file="/jsp/sian_4/include/footer.jsp" %>
 </body>
 </html>

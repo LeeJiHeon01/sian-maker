@@ -1,3 +1,88 @@
+# SOURCES
+
+| 종류 | 파일 · 이름 | 받은 곳 | 라이선스 | 받은 날 |
+|---|---|---|---|---|
+| 글꼴 | Pretendard 1.3.9 (본문) | jsDelivr CDN | SIL OFL 1.1 | 2026-12-10 |
+| 글꼴 | Noto Serif KR 600 · 700 (시안 1 제목) | Google Fonts CDN | SIL OFL 1.1 | 2026-12-10 |
+| 아이콘 | Lucide (lucide-static 1.80.0) | unpkg CDN | ISC | 2026-12-10 |
+| 라이브러리 | Swiper 11.1.14 | jsDelivr CDN | MIT | 2026-12-10 |
+| 그림 | img/sian_1/logo_mark.svg · motif_grid.svg · motif_grid_inv.svg | 직접 그림 (원고지 칸 모티프) | 시안 전용 | 2026-12-10 |
+| 사진 | img/sian_2/club-book.jpg | https://unsplash.com/photos/hIbdbaQWJ1s (Sincerely Media) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/club-camera.jpg | https://unsplash.com/photos/QpkvxElLJ78 (Tuaans) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/club-choir.jpg | https://unsplash.com/photos/rU4kvQKjG2o (David Beale) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/club-garden.jpg | https://unsplash.com/photos/_iPwG1R984o (Elias Morr) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/club-repair.jpg | https://unsplash.com/photos/2PMdixMFvvU (Yasamine June) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-coffee.jpg | https://unsplash.com/photos/aw6UewokOIo (Crew) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-hanok.jpg | https://unsplash.com/photos/11vO9YijOgc (MakoMakt) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-laptop.jpg | https://unsplash.com/photos/cckf4TsHAuw (Andrew Neel) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-sewing.jpg | https://unsplash.com/photos/hzdgFPz1V24 (Annie Spratt) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-wood.jpg | https://unsplash.com/photos/t5YUoHW6zRo (Barn Images) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-yoga.jpg | https://unsplash.com/photos/PktK6GuC3U4 (David Whipple) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/hero-class.jpg | https://unsplash.com/photos/H-O7gUaKMow (ANYA RICHTER) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/hero-library.jpg | https://unsplash.com/photos/n4y3eiQSIoc (Drahomír Hugo Posteby-Mach) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/hero-pottery.jpg | https://unsplash.com/photos/ZSgWcW70cTs (Taylor Heery) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/news-exhibit.jpg | https://unsplash.com/photos/b-ILnNp8N8c (Cristian Pineda) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/news-market.jpg | https://unsplash.com/photos/GQrRyB4LJZ4 (Luba Glazunova) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/news-senior.jpg | https://unsplash.com/photos/UJHhWwCuuAs (Centre for Ageing Better) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/space-hall.jpg | https://unsplash.com/photos/G16kFHYvCoQ (Paolo Chiabrando) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/space-kitchen.jpg | https://unsplash.com/photos/ANY9TweFHNI (Sweet Life) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/space-seminar.jpg | https://unsplash.com/photos/DknG_UtWXyA (Allen Y) | Unsplash License | 2026-12-10 |
+| 그림 | img/sian_2/logo_mark.svg | 직접 그림 (아치형 문) | 시안 전용 | 2026-12-10 |
+| 사진 | img/sian_2/banner-about.jpg | https://unsplash.com/photos/bJczRrbDfy0 (jesse orrico) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/banner-club.jpg | https://unsplash.com/photos/slHj-A9HQp0 (Emily Webster) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/banner-community.jpg | https://unsplash.com/photos/DNDHjMoxO8Q (Immo Wegmann) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/banner-course.jpg | https://unsplash.com/photos/KR84RpMCb0w (Khara Woods) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/banner-space.jpg | https://unsplash.com/photos/gMsnXqILjp4 (Campaign Creators) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/club-brush.jpg | https://unsplash.com/photos/9Ev3ctTEaWA (Raychan) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/club-helper.jpg | https://unsplash.com/photos/caxmtPvM0QE (Sweet Life) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/club-picturebook.jpg | https://unsplash.com/photos/mFqAeaZgWO8 (Mark Zamora) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-ai.jpg | https://unsplash.com/photos/vZJdYl5JVXY (Kaitlyn Baker) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-books.jpg | https://unsplash.com/photos/_YzGQvASeMk (Prateek Katyal) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-card.jpg | https://unsplash.com/photos/ZeTlWEBzHHo (Annie Spratt) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-home.jpg | https://unsplash.com/photos/EUk6LRg9alk (Vitaly Gariev) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-kiosk.jpg | https://unsplash.com/photos/yKAimws433Y (SpotOn) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-letter.jpg | https://unsplash.com/photos/y02jEX_B0O0 (Aaron Burden) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-resume.jpg | https://unsplash.com/photos/xG8IQMqMITM (Aaron Burden) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-roof.jpg | https://unsplash.com/photos/MELgB-grQD0 (KS KYUNG) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-stretch.jpg | https://unsplash.com/photos/Vz0RbclzG_w (Anupam Mahapatra) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/course-wreath.jpg | https://unsplash.com/photos/3pP1QdHnRIc (McFollis) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/space-lab.jpg | https://unsplash.com/photos/Y6hwl3U1oiU (RUT MIIT) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/space-meeting.jpg | https://unsplash.com/photos/RNsKphkdBTk (Michael Fousert) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_2/space-workshop.jpg | https://unsplash.com/photos/u4o-FT4P9zo (Brecht Corbeel) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/alley-food.jpg | https://unsplash.com/photos/6DsMsaoFmqY (Somi Jaiswal) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/alley-market.jpg | https://unsplash.com/photos/LeWJh6bcK6A (Photos of Korea) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/alley-shops.jpg | https://unsplash.com/photos/GWpZt1yEJdI (Chinh Le Duc) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/fund-facility.jpg | https://unsplash.com/photos/P3pI6xzovu0 (Clark Street Mercantile) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/fund-retry.jpg | https://unsplash.com/photos/LiemRwKUtS0 (Vitaly Gariev) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/fund-stable.jpg | https://unsplash.com/photos/X_bbCAYzlTs (Nathan Dumlao) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/fund-startup.jpg | https://unsplash.com/photos/_MF_yZRZfMQ (Nick Fewings) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/story-florist.jpg | https://unsplash.com/photos/pdZzA5UUM4o (Ester Avanesyan) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/story-roaster.jpg | https://unsplash.com/photos/6HR8vpjYUHo (Yanapi Senaud) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/story-tailor.jpg | https://unsplash.com/photos/hl8EFKDlbKw (Luba Glazunova) | Unsplash License | 2026-12-10 |
+| 사진 | img/sian_3/visual-shop.jpg | https://unsplash.com/photos/IYjXGUpJH74 (Elisha Terada) | Unsplash License | 2026-12-10 |
+| 그림 | img/sian_3/logo_mark.svg | 직접 그림 (가게 차양) | 시안 전용 | 2026-12-10 |
+| 그림 | img/sian_3/org/*.svg (가상 기관 로고 6개) | 직접 그림 (가로형 · 세로 쌓기형 · 원형 인장 · 글자만) | 시안 전용 | 2026-12-11 |
+| 글꼴 | G마켓 산스 Bold · Medium (시안 3 제목) | jsDelivr (눈누 배포) | G마켓 산스 라이선스 (무료 · 상업 이용 가능) | 2026-12-10 |
+| 사진 | img/sian_4/visual-robot-arm.jpg | https://unsplash.com/photos/9xHsWmh3m_4 (Testalize.me) | Unsplash License | 2026-12-11 |
+| 사진 | img/sian_4/visual-robot-line.jpg | https://unsplash.com/photos/8gr6bObQLOI (Simon Kadula) | Unsplash License | 2026-12-11 |
+| 사진 | img/sian_4/visual-car-body.jpg | https://unsplash.com/photos/RWwaf60fw0w (Lilian Do Khac) | Unsplash License | 2026-12-11 |
+| 사진 | img/sian_4/biz-smart-factory.jpg | https://unsplash.com/photos/5hPe-Tr2wog (Homa Appliances) | Unsplash License | 2026-12-11 |
+| 사진 | img/sian_4/biz-ai-vision.jpg | https://unsplash.com/photos/IhcSHrZXFs4 (Bernard Hermant) | Unsplash License | 2026-12-11 |
+| 사진 | img/sian_4/biz-robot.jpg | https://unsplash.com/photos/sz1CHL7Pky0 (Homa Appliances) | Unsplash License | 2026-12-11 |
+| 사진 | img/sian_4/biz-data.jpg | https://unsplash.com/photos/FYToaJdSTWA (Toon Lambrechts) | Unsplash License | 2026-12-11 |
+| 사진 | img/sian_4/pj-auto-body.jpg | https://unsplash.com/photos/jHZ70nRk7Ns (Lenny Kuhne) — 로봇 로고가 보이는 왼쪽을 잘라내고 남은 작은 로고 한 곳을 흐리게 처리 | Unsplash License | 2026-12-11 |
+| 사진 | img/sian_4/pj-agv-logistics.jpg | https://unsplash.com/photos/KntF2PVAf1o (Homa Appliances) | Unsplash License | 2026-12-11 |
+| 사진 | img/sian_4/pj-sorter.jpg | https://unsplash.com/photos/3iZ5u1rEEr8 (Homa Appliances) | Unsplash License | 2026-12-11 |
+| 사진 | img/sian_4/pj-cleanroom.jpg | https://unsplash.com/photos/r2tVRjxzFM8 (L N) | Unsplash License | 2026-12-11 |
+| 그림 | img/sian_4/logo_mark.svg · motif_orbit.svg · motif_orbit_soft.svg | 직접 그림 (궤도 모티프) | 시안 전용 | 2026-12-11 |
+| 그림 | img/sian_4/client/*.svg (가상 고객사 로고 12개) | 직접 그림 (가로형 · 쌓기형 · 인장 · 글자만) | 시안 전용 | 2026-12-11 |
+| 글꼴 | Wanted Sans Variable 1.0.3 | jsDelivr CDN (github.com/wanteddev/wanted-sans) | SIL OFL 1.1 | 2026-12-11 |
+| 라이브러리 | Chart.js 4.4.7 (차트 화면만, `js/common/chart-kit.js`로 감쌈) | jsDelivr CDN | MIT | 2026-12-11 |
+
+---
+
+## 옮겨 온 시안 5~17 (`C:\DEV\sian` 1~13)
+
 # 이미지 출처
 
 시안용 무료 스톡 사진 (Unsplash License — 상업적 이용 가능, 출처 표기 선택).
@@ -33,7 +118,7 @@
 
 다운로드 URL 형식: `https://images.unsplash.com/photo-<ID>?w=...&fit=crop`
 
-## 시안 13 상권닥터 매물 사진 (Unsplash License)
+## 시안 17 상권닥터 매물 사진 (Unsplash License)
 
 | 파일 | 원본 |
 |---|---|
@@ -60,20 +145,20 @@
 
 | 파일 | 내용 |
 |---|---|
-| sian_9/grid.svg | 시안 9 모티프 — 달력 · 공고판 칸 |
-| sian_10/steps.svg | 시안 10 모티프 — 창업 단계 계단 |
-| sian_12/route.svg | 시안 12 모티프 — 동네 길 선 + 센터 핀 (푸터) |
-| sian_13/pulse.svg | 시안 13 모티프 — 맥박 선 (심전도 → 매출 그래프) |
-| sian_13/map-city.svg · map-region.svg | 시안 13 지도 대신 쓰는 그림 (대구 시내 · 대구 · 경북) — 실제 지도 서비스 아님 |
-| sian_13/logo-symbol.png | 상권닥터 심볼 — 화면설계서 doc/sangkwon/img 에서 가져옴 (고객 제공 로고, 시안 확인용) |
+| sian_13/grid.svg | 시안 13 모티프 — 달력 · 공고판 칸 |
+| sian_14/steps.svg | 시안 14 모티프 — 창업 단계 계단 |
+| sian_16/route.svg | 시안 16 모티프 — 동네 길 선 + 센터 핀 (푸터) |
+| sian_17/pulse.svg | 시안 17 모티프 — 맥박 선 (심전도 → 매출 그래프) |
+| sian_17/map-city.svg · map-region.svg | 시안 17 지도 대신 쓰는 그림 (대구 시내 · 대구 · 경북) — 실제 지도 서비스 아님 |
+| sian_17/logo-symbol.png | 상권닥터 심볼 — 화면설계서 doc/sangkwon/img 에서 가져옴 (고객 제공 로고, 시안 확인용) |
 | common/icon_check.svg · icon_radio.svg · icon_down.png | 회사 기준 CSS(sian-maker base-css/images) 복사 |
 
 ## 글꼴 · 아이콘
 
 | 종류 | 이름 | 받은 곳 | 라이선스 | 받은 날 |
 |---|---|---|---|---|
-| 글꼴 | Noto Serif KR (시안 11 제목) | Google Fonts CDN | SIL OFL 1.1 | 2026-11-29 |
-| 글꼴 | G마켓 산스 Medium · Bold (시안 12 제목) | jsDelivr (projectnoonnu) | G마켓 무료 글꼴 — 상업 이용 허용 | 2026-11-29 |
-| 아이콘 | boxicons 2.1.4 (시안 11 · 12) | unpkg CDN | MIT | 2026-11-29 |
-| 글꼴 | IBM Plex Sans KR (시안 13 제목 · 숫자) | Google Fonts CDN | SIL OFL 1.1 | 2026-12-09 |
-| 아이콘 | boxicons 2.1.4 (시안 13) | unpkg CDN | MIT | 2026-12-09 |
+| 글꼴 | Noto Serif KR (시안 15 제목) | Google Fonts CDN | SIL OFL 1.1 | 2026-11-29 |
+| 글꼴 | G마켓 산스 Medium · Bold (시안 16 제목) | jsDelivr (projectnoonnu) | G마켓 무료 글꼴 — 상업 이용 허용 | 2026-11-29 |
+| 아이콘 | boxicons 2.1.4 (시안 15 · 12) | unpkg CDN | MIT | 2026-11-29 |
+| 글꼴 | IBM Plex Sans KR (시안 17 제목 · 숫자) | Google Fonts CDN | SIL OFL 1.1 | 2026-12-09 |
+| 아이콘 | boxicons 2.1.4 (시안 17) | unpkg CDN | MIT | 2026-12-09 |

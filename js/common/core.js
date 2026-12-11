@@ -1,333 +1,294 @@
-/* ==========================================================
-   js/common/core.js — 모든 시안 공통 동작 (window.App)
-   - 헤더: GNB 드롭다운, 모바일 전체 메뉴, 스크롤 그림자, 현재 메뉴 표시
-   - 등장 애니메이션 [data-reveal] → App.reveal(부모)로 나중에 그린 요소도 등록
-   - 토스트 App.toast(), 모달 App.openModal()/closeModal(), "준비 중" 링크 [data-soon]
-   - 관련기관 롤링 배너, 맨 위로 버튼, localStorage 안전 래퍼 App.store
-   시안마다 다른 값은 tokens.css의 --bp-gnb(데스크톱 메뉴가 시작되는 너비)로만 받는다.
-   ========================================================== */
+/* 공통 동작 window.App : 여닫기(show/hide) · 창 · 전체 메뉴 · 헤더 하위 메뉴 · 토스트 · 저장소 · 스크롤 상태. 상태는 속성으로만 바꾼다. */
 (function () {
-  'use strict';
+	'use strict';
 
-  /* ---------- localStorage (실패해도 화면은 동작) ---------- */
-  const store = {
-    get(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw === null ? fallback : JSON.parse(raw);
-      } catch (e) { return fallback; }
-    },
-    set(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 무시 */ }
-    }
-  };
+	var root = document.documentElement;
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------- 토스트 ---------- */
-  function toast(message, duration) {
-    let region = document.querySelector('.toast_box');
-    if (!region) {
-      region = document.createElement('div');
-      region.className = 'toast_box';
-      region.setAttribute('role', 'status');
-      region.setAttribute('aria-live', 'polite');
-      document.body.appendChild(region);
-    }
-    const el = document.createElement('div');
-    el.className = 'toast';
-    el.textContent = message;
-    region.appendChild(el);
-    setTimeout(() => el.remove(), duration || 2400);
-  }
+	function q(sel, el) { return (el || document).querySelector(sel); }
+	function qa(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
 
-  /* ---------- 열린 창 밖 막기 (포커스 가두기) ----------
-     창(모달 · 전체 메뉴)이 열리면, 창과 남겨 둘 버튼(메뉴 열기/닫기 등)이 들어 있는 줄기만 남기고
-     나머지 형제 요소에 inert를 건다 → Tab · 스크린리더가 창 밖(가려진 본문)으로 나가지 않는다. 닫으면 푼다. */
-  let shut = [];
-  function release() {
-    shut.forEach(el => { el.inert = false; });
-    shut = [];
-  }
-  function isolate(keeps) {
-    release();
-    const keep = keeps.filter(Boolean);
-    const onPath = n => keep.some(k => n.contains(k));
-    (function walk(parent) {
-      [...parent.children].forEach(ch => {
-        if (keep.includes(ch) || ch.tagName === 'SCRIPT' || ch.classList.contains('toast_box')) return;
-        if (onPath(ch)) walk(ch);
-        else if (!ch.inert) { ch.inert = true; shut.push(ch); }
-      });
-    })(document.body);
-  }
-  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
-  const firstFocusable = box => [...box.querySelectorAll(FOCUSABLE)].find(el => el.offsetParent !== null || el.getClientRects().length);
+	function msOf(v) {
+		v = String(v || '').trim();
+		if (!v) return 0;
+		return v.indexOf('ms') > -1 ? parseFloat(v) : parseFloat(v) * 1000;
+	}
+	function token(name) { return msOf(getComputedStyle(root).getPropertyValue(name)); }
+	function transitionTime(el) {
+		var cs = getComputedStyle(el);
+		var d = cs.transitionDuration.split(','), dl = cs.transitionDelay.split(','), max = 0;
+		d.forEach(function (x, i) { max = Math.max(max, msOf(x) + msOf(dl[i] || dl[0])); });
+		return max;
+	}
 
-  /* ---------- 모달 ---------- */
-  let lastFocus = null;
-  function openModal(id) {
-    const modal = document.getElementById(id);
-    if (!modal) return;
-    lastFocus = document.activeElement;
-    modal.classList.add('is_open');
-    isolate([modal]);
-    const focusable = firstFocusable(modal);
-    if (focusable) focusable.focus();
-  }
-  function closeModal(modal) {
-    if (!modal) return;
-    modal.classList.remove('is_open');
-    release();
-    if (lastFocus) lastFocus.focus();
-  }
+	/* 여닫기 : hidden 없앰 → 한 프레임 뒤 data-state="open" / data-state="closed" → 움직임 끝 → hidden (SKILL 8-6-2) */
+	function show(el) {
+		return new Promise(function (resolve) {
+			if (!el) return resolve();
+			el._closeId = (el._closeId || 0) + 1;
+			if (el.getAttribute('data-state') === 'open' && !el.hidden) return resolve();
+			if (el.hidden) {
+				el.setAttribute('data-state', 'closed');
+				el.hidden = false;
+				void el.offsetWidth;
+			}
+			requestAnimationFrame(function () {
+				el.setAttribute('data-state', 'open');
+				var t = transitionTime(el);
+				setTimeout(resolve, t);
+			});
+		});
+	}
+	function hide(el) {
+		return new Promise(function (resolve) {
+			if (!el || el.hidden) return resolve();
+			var id = (el._closeId = (el._closeId || 0) + 1);
+			el.setAttribute('data-state', 'closed');
+			var t = transitionTime(el);
+			if (!t) { el.hidden = true; return resolve(); }
+			var done = false;
+			function finish(e) {
+				if (e && e.target !== el) return;
+				if (done) return;
+				done = true;
+				el.removeEventListener('transitionend', finish);
+				if (el._closeId === id && el.getAttribute('data-state') === 'closed') el.hidden = true;
+				resolve();
+			}
+			el.addEventListener('transitionend', finish);
+			setTimeout(finish, t + 50);
+		});
+	}
 
-  /* ---------- 쿼리스트링 ---------- */
-  function getParam(name) {
-    return new URLSearchParams(location.search).get(name);
-  }
+	/* 포커스 가두기 : 창 밖 body 자식에 inert */
+	var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+	var layers = [];
+	function lockOutside(el) {
+		var keep = el;
+		while (keep.parentElement && keep.parentElement !== document.body) keep = keep.parentElement;
+		var touched = [];
+		Array.prototype.forEach.call(document.body.children, function (c) {
+			if (c === keep || c.id === 'toast_box' || c.tagName === 'SCRIPT' || c.inert) return;
+			c.inert = true; touched.push(c);
+		});
+		return touched;
+	}
+	function focusFirst(el, tries) {
+		var f = q('[data-autofocus]', el) || q(FOCUSABLE, el);
+		if (f) f.focus({ preventScroll: true });
+		if ((!f || document.activeElement !== f) && (tries || 0) < 5) {
+			setTimeout(function () { focusFirst(el, (tries || 0) + 1); }, 60);
+		}
+	}
+	function openLayer(el, opener) {
+		if (!el) return;
+		var touched = lockOutside(el);
+		layers.push({ el: el, opener: opener || document.activeElement, touched: touched });
+		document.body.setAttribute('data-lock', 'true');
+		show(el);
+		focusFirst(el);
+	}
+	function closeLayer(el) {
+		var i = -1;
+		layers.forEach(function (l, n) { if (l.el === el) i = n; });
+		if (i < 0) return Promise.resolve();
+		var l = layers.splice(i, 1)[0];
+		l.touched.forEach(function (c) { c.inert = false; });
+		if (!layers.length) document.body.removeAttribute('data-lock');
+		if (el.id) qa('[aria-controls="' + el.id + '"][aria-expanded]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+		if (l.opener && l.opener.focus) l.opener.focus({ preventScroll: true });
+		return hide(el);
+	}
+	function openModal(id, opener) {
+		var el = typeof id === 'string' ? document.getElementById(id) : id;
+		openLayer(el, opener);
+		return el;
+	}
+	function closeModal(el) {
+		while (el && !el.hasAttribute('data-layer')) el = el.parentElement;
+		return closeLayer(el);
+	}
+	document.addEventListener('keydown', function (e) {
+		if (e.key !== 'Tab' || !layers.length) return;
+		var top = layers[layers.length - 1].el;
+		var list = qa(FOCUSABLE, top).filter(function (x) { return x.offsetParent !== null || x === document.activeElement; });
+		if (!list.length) return;
+		var first = list[0], last = list[list.length - 1];
+		if (e.shiftKey && (document.activeElement === first || !top.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+		else if (!e.shiftKey && (document.activeElement === last || !top.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape' || !layers.length) return;
+		var top = layers[layers.length - 1].el;
+		var btn = top.id ? q('[aria-controls="' + top.id + '"][aria-expanded]') : null;
+		if (btn) btn.setAttribute('aria-expanded', 'false');
+		closeLayer(top);
+	});
+	document.addEventListener('click', function (e) {
+		var c = e.target.closest('[data-close]');
+		if (c) { closeModal(c); return; }
+		var dim = e.target.closest('[data-layer]');
+		if (dim && e.target === dim && dim.hasAttribute('data-dim-close')) closeModal(dim);
+		var o = e.target.closest('[data-open]');
+		if (o) { e.preventDefault(); openModal(o.getAttribute('data-open'), o); }
+	});
 
-  /* ---------- 가짜 로딩 (mock 데이터용) ---------- */
-  function fakeFetch(data, delay) {
-    return new Promise(resolve => setTimeout(() => resolve(data), delay || 500));
-  }
+	/* 전체 메뉴 */
+	function initAllMenu() {
+		var btn = q('[data-all-menu-btn]');
+		var menu = btn && document.getElementById(btn.getAttribute('aria-controls'));
+		if (!menu) return;
+		btn.addEventListener('click', function () {
+			btn.setAttribute('aria-expanded', 'true');
+			openLayer(menu, btn);
+		});
+		qa('[data-all-menu-close]', menu).forEach(function (b) {
+			b.addEventListener('click', function () {
+				btn.setAttribute('aria-expanded', 'false');
+				closeLayer(menu);
+			});
+		});
+	}
 
-  /* 데스크톱 메뉴 시작 너비: tokens.css의 --bp-gnb (예: 861). 없으면 769 */
-  const gnbBp = () => parseInt(getComputedStyle(document.documentElement).getPropertyValue('--bp-gnb'), 10) || 769;
-  const isDesktop = () => window.matchMedia('(min-width: ' + gnbBp() + 'px)').matches;
+	/* 헤더 하위 메뉴 : 마우스 · 키보드 · ESC. 하나만 열린다 */
+	function initGnb() {
+		var nav = q('[data-gnb]');
+		if (!nav) return;
+		var btns = qa('[data-gnb-btn]', nav), timer = null, current = null;
+		function panelOf(b) { return document.getElementById(b.getAttribute('aria-controls')); }
+		function open(b) {
+			clearTimeout(timer);
+			if (current === b) return;
+			if (current) close(current);
+			current = b;
+			b.setAttribute('aria-expanded', 'true');
+			nav.setAttribute('data-state', 'open');
+			show(panelOf(b));
+		}
+		function close(b) {
+			b.setAttribute('aria-expanded', 'false');
+			hide(panelOf(b));
+			if (current === b) { current = null; nav.removeAttribute('data-state'); }
+		}
+		btns.forEach(function (b) {
+			var item = b.parentElement;
+			b.addEventListener('click', function () { current === b ? close(b) : open(b); });
+			item.addEventListener('mouseenter', function () { clearTimeout(timer); timer = setTimeout(function () { open(b); }, 80); });
+			item.addEventListener('mouseleave', function () { clearTimeout(timer); timer = setTimeout(function () { if (current === b) close(b); }, 160); });
+			item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget) && current === b) close(b); });
+			item.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape' && current === b) { e.stopPropagation(); close(b); b.focus(); }
+			});
+		});
+	}
 
-  /* ---------- GNB 드롭다운 (클릭·호버·키보드) ---------- */
-  function initGnb() {
-    const items = document.querySelectorAll('.gnb_item');
-    const setOpen = (item, open) => {
-      item.classList.toggle('is_open', open);
-      item.querySelector('.gnb_trg').setAttribute('aria-expanded', String(open));
-    };
-    const closeAll = except => items.forEach(i => { if (i !== except) setOpen(i, false); });
+	/* 현재 메뉴 표시 : body[data-page] 와 같은 data-menu 링크에 aria-current */
+	function markCurrent() {
+		var page = document.body.getAttribute('data-page');
+		if (!page) return;
+		qa('[data-menu="' + page + '"]').forEach(function (a) { a.setAttribute('aria-current', 'page'); });
+	}
 
-    items.forEach(item => {
-      const trigger = item.querySelector('.gnb_trg');
-      trigger.addEventListener('click', () => {
-        const open = !item.classList.contains('is_open');
-        closeAll(item);
-        setOpen(item, open);
-      });
-      item.addEventListener('mouseenter', () => { if (isDesktop()) { closeAll(item); setOpen(item, true); } });
-      item.addEventListener('mouseleave', () => { if (isDesktop()) setOpen(item, false); });
-      item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) setOpen(item, false); });
-    });
+	/* 스크롤 방향 */
+	function initScroll() {
+		var last = window.scrollY, ticking = false;
+		function update() {
+			var y = window.scrollY;
+			var st = y < 80 ? 'top' : (y > last + 4 ? 'down' : (y < last - 4 ? 'up' : root.getAttribute('data-scroll')));
+			if (document.body.hasAttribute('data-lock')) st = root.getAttribute('data-scroll') || 'top';
+			root.setAttribute('data-scroll', st || 'top');
+			last = y; ticking = false;
+		}
+		window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+		update();
+	}
 
-    document.addEventListener('keydown', e => {
-      if (e.key !== 'Escape') return;
-      const open = document.querySelector('.gnb_item.is_open');
-      if (open) { setOpen(open, false); open.querySelector('.gnb_trg').focus(); }
-    });
-  }
+	/* 스크롤 등장 : data-reveal → "shown" (한 번만) */
+	function initReveal() {
+		var els = qa('[data-reveal]');
+		if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.setAttribute('data-reveal', 'shown'); }); return; }
+		var io = new IntersectionObserver(function (list) {
+			list.forEach(function (en) {
+				if (en.isIntersecting) { en.target.setAttribute('data-reveal', 'shown'); io.unobserve(en.target); }
+			});
+		}, { rootMargin: '0px 0px -12% 0px' });
+		els.forEach(function (el) { if (el.getAttribute('data-reveal') !== 'shown') io.observe(el); });
+	}
 
-  /* ---------- 모바일 전체 메뉴 ---------- */
-  function initMobileMenu() {
-    const menuBtn = document.querySelector('.hd_menu');
-    const nav = document.querySelector('.nav');
-    if (!menuBtn || !nav) return;
-    const setOpen = open => {
-      const was = nav.classList.contains('is_open');
-      nav.classList.toggle('is_open', open);
-      document.body.classList.toggle('nav_open', open);
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.setAttribute('aria-label', open ? '전체 메뉴 닫기' : '전체 메뉴 열기');
-      if (open && !was) {
-        // 메뉴와 메뉴 버튼만 남기고 나머지를 막은 뒤, 메뉴 안 첫 항목으로 포커스
-        isolate([nav, menuBtn]);
-        // 서랍이 나타나는 동안(visibility 전환)에는 포커스가 안 들어갈 수 있어 몇 번 다시 시도
-        let tries = 0;
-        const go = () => {
-          const f = firstFocusable(nav);
-          if (f) f.focus();
-          if ((!f || document.activeElement !== f) && ++tries < 12) setTimeout(go, 50);
-        };
-        setTimeout(go, 30);
-      } else if (!open && was) release();
-    };
-    // 같은 페이지 안 링크(#courses 등)로 이동하면 메뉴를 닫는다
-    nav.addEventListener('click', e => {
-      const a = e.target.closest('a[href^="#"]:not([data-soon])');
-      if (!a) return;
-      setOpen(false);
-      const open = nav.querySelector('.gnb_item.is_open');
-      if (open) { open.classList.remove('is_open'); open.querySelector('.gnb_trg').setAttribute('aria-expanded', 'false'); }
-    });
-    // data-sitemap 이 있으면 데스크톱에서도 전체 메뉴(사이트맵) 창으로 열림
-    const sitemap = menuBtn.hasAttribute('data-sitemap');
-    menuBtn.addEventListener('click', () => {
-      if (isDesktop() && !sitemap) { toast('전체 메뉴(사이트맵) 화면은 준비 중이에요'); return; }
-      setOpen(!nav.classList.contains('is_open'));
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && nav.classList.contains('is_open')) { setOpen(false); menuBtn.focus(); }
-    });
-    window.addEventListener('resize', () => { if (isDesktop() && !sitemap) setOpen(false); });
-  }
+	/* 토스트 */
+	function toast(msg) {
+		var box = document.getElementById('toast_box');
+		if (!box) {
+			box = document.createElement('div');
+			box.id = 'toast_box';
+			box.className = 'toast_box';
+			box.setAttribute('role', 'status');
+			box.setAttribute('aria-live', 'polite');
+			document.body.appendChild(box);
+		}
+		var item = document.createElement('p');
+		item.className = 'toast_item';
+		item.hidden = true;
+		item.textContent = msg;
+		box.appendChild(item);
+		show(item);
+		setTimeout(function () { hide(item).then(function () { item.remove(); }); }, 2600);
+	}
 
-  /* ---------- 관련기관 롤링 배너 ----------
-     끝없이 이어지는 방식: 한 칸 밀고 나면 맨 앞 항목을 맨 뒤로 옮긴다 → 왼쪽 끝이 항상 항목 시작에 맞춰짐
-     KWCAG: 정지 버튼 제공, 마우스·키보드 포커스가 있으면 멈춤 */
-  function initOrgBanner() {
-    const banner = document.querySelector('.org');
-    if (!banner || banner.hasAttribute('data-org-static')) return;   // data-org-static: 움직이지 않는 로고 묶음
-    const viewport = banner.querySelector('.org_vp');
-    const track = banner.querySelector('.org_track');
-    const toggle = banner.querySelector('[data-org="toggle"]');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const DURATION = reduced ? 0 : 700;
-    let paused = reduced;
-    let hovering = false;
-    let busy = false;
+	/* 페이지 이동 : 이어지는 요소(view-transition-name) 처리 */
+	function go(url) { window.location.href = url; }
+	function initPageTransition() {
+		document.addEventListener('click', function (e) {
+			var a = e.target.closest('a[href]');
+			if (!a || a.hasAttribute('data-soon')) return;
+			var src = q('[data-vt]', a);
+			if (src) {
+				var name = src.getAttribute('data-vt');
+				qa('[data-vt]').forEach(function (x) { x.style.removeProperty('view-transition-name'); });
+				src.style.setProperty('view-transition-name', name);
+				try { sessionStorage.setItem('vt_name', name); } catch (err) { /* 저장 불가 */ }
+			}
+		}, true);
+		window.addEventListener('pagereveal', function () {
+			var name = null;
+			try { name = sessionStorage.getItem('vt_name'); sessionStorage.removeItem('vt_name'); } catch (err) { /* 저장 불가 */ }
+			if (!name) return;
+			var dst = q('[data-vt-target="' + name + '"]');
+			if (dst) {
+				dst.style.setProperty('view-transition-name', name);
+				setTimeout(function () { dst.style.removeProperty('view-transition-name'); }, 1000);
+			}
+		});
+		window.addEventListener('pageshow', function () {
+			qa('[data-vt]').forEach(function (x) { x.style.removeProperty('view-transition-name'); });
+		});
+	}
 
-    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
-    const overflowing = () => track.scrollWidth > viewport.clientWidth + 1;
-    const setX = (x, animate) => {
-      track.style.transition = animate && DURATION ? 'transform ' + DURATION + 'ms var(--ease-out)' : 'none';
-      track.style.transform = 'translateX(' + x + 'px)';
-    };
-    const after = fn => DURATION ? setTimeout(fn, DURATION) : fn();
+	/* 준비 중 링크 */
+	document.addEventListener('click', function (e) {
+		var s = e.target.closest('a[data-soon], button[data-soon]');
+		if (s) { e.preventDefault(); toast('준비 중이에요. 전체 시안에서 열립니다.'); }
+	});
+	document.addEventListener('submit', function (e) {
+		if (e.target.hasAttribute('data-soon')) { e.preventDefault(); toast('준비 중이에요. 전체 시안에서 열립니다.'); }
+	});
 
-    function next() {
-      if (busy || !overflowing()) return;
-      busy = true;
-      const first = track.firstElementChild;
-      setX(-(first.offsetWidth + gap()), true);
-      after(() => { track.appendChild(first); setX(0, false); busy = false; });
-    }
-    function prev() {
-      if (busy || !overflowing()) return;
-      busy = true;
-      const last = track.lastElementChild;
-      track.insertBefore(last, track.firstElementChild);
-      setX(-(last.offsetWidth + gap()), false);
-      void track.offsetWidth;
-      setX(0, true);
-      after(() => { busy = false; });
-    }
-    const setPaused = value => {
-      paused = value;
-      banner.classList.toggle('is_pause', paused);
-      if (toggle) toggle.setAttribute('aria-label', paused ? '자동 넘김 시작' : '자동 넘김 정지');
-    };
+	var store = {
+		get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+		set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 */ } }
+	};
+	function fakeFetch(data, ms) {
+		return new Promise(function (res) { setTimeout(function () { res(data); }, ms || (300 + Math.random() * 500)); });
+	}
+	function getParam(n) { return new URLSearchParams(location.search).get(n); }
 
-    const pb = banner.querySelector('[data-org="prev"]'), nb = banner.querySelector('[data-org="next"]');
-    if (pb) pb.addEventListener('click', prev);
-    if (nb) nb.addEventListener('click', next);
-    if (toggle) toggle.addEventListener('click', () => setPaused(!paused));
-    viewport.addEventListener('mouseenter', () => { hovering = true; });
-    viewport.addEventListener('mouseleave', () => { hovering = false; });
-    viewport.addEventListener('focusin', () => { hovering = true; });
-    viewport.addEventListener('focusout', () => { hovering = false; });
+	window.App = {
+		show: show, hide: hide, openModal: openModal, closeModal: closeModal, toast: toast, go: go,
+		store: store, fakeFetch: fakeFetch, getParam: getParam, token: token, reduceMotion: reduce,
+		q: q, qa: qa
+	};
 
-    setPaused(paused);
-    setInterval(() => { if (!paused && !hovering && !document.hidden) next(); }, 3000);
-  }
-
-  /* ---------- 스크롤 등장 애니메이션 ([data-reveal]) ----------
-     나중에 JS로 그린 요소는 App.reveal(부모요소)로 다시 등록한다 */
-  let revealObserver = null;
-  function reveal(root) {
-    const scope = root || document;
-    const items = [...scope.querySelectorAll('[data-reveal]:not(.is_vis)')];
-    if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('is_vis')); return; }
-    if (!revealObserver) {
-      revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is_vis');
-          revealObserver.unobserve(entry.target);
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    }
-    items.forEach(el => revealObserver.observe(el));
-  }
-  function initReveal() { reveal(document); }
-
-  /* ---------- 헤더 스크롤 동작 (시안마다 다르게) ----------
-     <header class="hd" data-hd="static|sticky|smart|shrink" [data-hd-prog]>
-       static : 따라오지 않음 (CSS position: relative)
-       sticky : 항상 위에 붙음, 스크롤하면 is_scrl (그림자 등)
-       smart  : 내릴 땐 숨고(is_hide) 올릴 땐 다시 나옴
-       shrink : 위에 붙은 채 스크롤하면 is_scrl 로 낮아짐 (CSS가 높이 조절)
-       data-hd-prog : 읽은 만큼 --prog (0~1) 를 헤더에 넣어 줌 → 진행 막대 */
-  function initHeader() {
-    const header = document.querySelector('.hd');
-    if (!header) return;
-    const mode = header.dataset.hd || 'sticky';
-    const prog = header.hasAttribute('data-hd-prog');
-    let lastY = window.scrollY, ticking = false;
-    const update = () => {
-      const y = window.scrollY;
-      header.classList.toggle('is_scrl', y > 8);
-      if (mode === 'smart') {
-        const busy = document.body.classList.contains('nav_open') || header.contains(document.activeElement) || header.querySelector('.gnb_item.is_open');
-        if (y < 120 || y < lastY - 4 || busy) header.classList.remove('is_hide');
-        else if (y > lastY + 4) header.classList.add('is_hide');
-      }
-      if (prog) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        header.style.setProperty('--prog', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
-      }
-      lastY = y; ticking = false;
-    };
-    window.addEventListener('scroll', () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    header.addEventListener('focusin', () => header.classList.remove('is_hide'));
-    update();
-  }
-
-  /* ---------- 맨 위로 버튼 ---------- */
-  function initToTop() {
-    const btn = document.querySelector('.to_top');
-    if (!btn) return;
-    let ticking = false;
-    const update = () => { btn.classList.toggle('is_vis', window.scrollY > 600); ticking = false; };
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    btn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      const skip = document.querySelector('.skip');
-      if (skip) skip.focus({ preventScroll: true });
-    });
-    update();
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initReveal();
-    initHeader();
-    initToTop();
-
-    /* 현재 페이지 내비 활성 표시 (data-page와 body[data-page] 비교) */
-    const current = document.body.dataset.page;
-    document.querySelectorAll('.nav a[data-page]').forEach(a => {
-      if (a.dataset.page === current) a.setAttribute('aria-current', 'page');
-    });
-
-    initGnb();
-    initMobileMenu();
-    initOrgBanner();
-
-    /* 준비 중 링크: <a href="#" data-soon> */
-    document.addEventListener('click', e => {
-      const soon = e.target.closest('[data-soon]');
-      if (soon) { e.preventDefault(); toast('준비 중인 화면이에요'); }
-
-      const opener = e.target.closest('[data-modal-open]');
-      if (opener) { e.preventDefault(); openModal(opener.dataset.modalOpen); }
-
-      const closer = e.target.closest('[data-modal-close]');
-      if (closer) closeModal(closer.closest('.modal'));
-
-      if (e.target.classList && e.target.classList.contains('modal')) closeModal(e.target);
-    });
-
-    /* ESC로 모달 닫기 */
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModal(document.querySelector('.modal.is_open'));
-    });
-  });
-
-  window.App = { store, toast, openModal, closeModal, getParam, fakeFetch, reveal, isDesktop };
+	document.addEventListener('DOMContentLoaded', function () {
+		initGnb(); initAllMenu(); markCurrent(); initScroll(); initReveal(); initPageTransition();
+	});
 })();

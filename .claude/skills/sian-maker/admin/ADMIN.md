@@ -55,7 +55,7 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 
 ### 불러오는 순서
 
-1. 외부 CSS: Pretendard(CDN), boxicons. 제목 글꼴은 CDN이 있으면 CDN, 없으면 받아서 `css/cms/fonts/`에 두고 `common.css`의 `@font-face`로 건다 (`references/content.md` 4장)
+1. 외부 CSS: Pretendard(CDN), Lucide(boxicons는 쓸 때만 · `SKILL.md` 4-10). 제목 글꼴은 CDN이 있으면 CDN, 없으면 받아서 `css/cms/fonts/`에 두고 `common.css`의 `@font-face`로 건다 (`references/content.md` 4장)
 2. `css/cms/common.css` → `layout.css` → 화면 종류 CSS 하나 (`board.css` 또는 `dashboard.css`, 로그인은 `common.css` → `login.css`)
 3. JS: `js/common/boot.js`(defer 없음) → `js/cms/mock-data.js` → `js/common/core.js` → `kit.js` → `js/cms/common.js` → 화면 종류 JS(`board.js` · `dashboard.js`) → 화면 전용 JS (모두 defer)
 
@@ -149,7 +149,8 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 
 - 대표색을 바꾸면 흰 글자와의 대비(4.5:1 이상)를 다시 확인한다. 상태 태그 색(6-5)은 대표색과 상관없이 고정이다.
 - 글자 크기는 `clamp(좁은 화면 값, 비례값, 넓은 화면 값)`으로 쓴다 (기준 375 ~ 1600).
-- 아이콘은 boxicons로 통일한다 (`SKILL.md` 4-10). 기준 CSS도 마크업 아이콘은 `<i class="bx …">`(메뉴 `sm-ic` · 버튼 `btn-ic` · 위 막대 `au-ic`)로 맞춰 두었고, 색은 글자색을 따라간다. 엑셀 버튼은 `btn-ic`에 `bx-download` · `bx-upload`를 쓰면 초록 테두리가 된다.
+- 아이콘은 Lucide가 기본, boxicons는 Lucide에 없을 때만 쓴다 (`SKILL.md` 4-10). 마크업은 `<i class="sm-ic icon-users" aria-hidden="true"></i>`처럼 역할 클래스(메뉴 `sm-ic` · 버튼 `btn-ic` · 위 막대 `au-ic`) + 아이콘 클래스이고, 색은 글자색을 따라간다. 엑셀 버튼은 `btn-ic`에 `icon-download` · `icon-upload`를 쓰면 초록 테두리가 된다 (기준 CSS가 `bx-download` · `bx-upload`도 같이 받는다).
+- 글자색 위계는 `SKILL.md` 8-1-1과 같은 생각으로 기준 토큰에 맞춘다: 제목 · 값 `--navy-800` · `--ink`, 본문 보조 `--gray-700`, 날짜 · 건수 · 도움말 `--gray-500`. 한 카드 · 표 줄 안에서 3단계까지, 대표색 글자는 링크 · 현재 메뉴 · 건수 배지에만.
 
 ---
 
@@ -223,7 +224,7 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 
 - **로그인:** 화면 전체에 어두운 바탕 그림, 가운데 흰 상자. 위에 로고와 시스템 이름, 아이디 · 비밀번호(칸 앞에 아이콘, 비밀번호 보기 버튼), 아이디 저장, [로그인]. 실패하면 상자 안에 오류 문장. 움직이는 바탕을 쓰면 정지 버튼을 둔다. 아무 값이나 넣어도 대시보드로 이동한다.
 - **대시보드:** 위에서부터 ① 조회 기간(빠른 기간 버튼 오늘 · 1주 · 1개월 + 기간 달력 + [조회]) ② 요약 카드 4~6개 한 줄(아이콘 칸 · 이름 · 큰 숫자 + 단위 · 지난 기간 대비 증감, 첫 카드만 연한 대표색 바탕) ③ 그래프 카드 2~3개(선 = 기간별 추이, 막대 = 항목별 건수, 도넛 = 비율 + 가운데 합계 + 오른쪽 범례). 그래프마다 범례가 있고, 올리면 값 말풍선, 같은 값을 숨김 표나 `aria-label`로도 준다 ④ 처리 대기 표(신청 · 문의 중 대기 건, 줄마다 [처리] 버튼 → 해당 상세로).
-  - 그래프는 라이브러리 없이 CSS + SVG로 그린다. 색은 대표색 계열 3~4단계 + 회색.
+  - 그래프는 **Chart.js + `js/common/chart-kit.js`의 `Kit.chart`**로 그린다 (`SKILL.md` 4-4 · 6-3, 퍼블리싱 단계 기준). 그래프 카드(`db-card`) 안 `dbc-plot` 자리에 그리고, 범례는 Chart.js 범례를 쓴다. 색은 관리자 `common.css` 토큰에 `--chart_1` ~ `--chart_6`(대표색 계열 3~4단계 + 회색)을 두어 맞춘다. 기준 CSS의 CSS 그래프(`.is-chart .dbc-plot` 막대 칸)는 모양 참고용이고 그대로 옮기지 않는다.
   - 숫자는 사용자 시안의 MOCK과 맞춘다 (사용자 화면 과정이 12개면 관리자 과정 목록도 12건).
 - **목록:** 6-2 검색 양식 + 6-3 목록. 검색 · 정렬 · 개수 변경 · 쪽 이동 · 전체 선택 · 선택 삭제(확인 창 → 줄이 사라지고 건수가 준다)가 실제로 동작한다. 줄의 [수정]은 등록/수정 화면으로, 제목은 상세로.
 - **등록 · 수정:** 6-4. 필수 · 형식 · 길이 검사, 첫 오류 칸으로 포커스, [저장] → 확인 창 → 목록으로. `?id=`가 있으면 MOCK 값을 채운 수정 화면.

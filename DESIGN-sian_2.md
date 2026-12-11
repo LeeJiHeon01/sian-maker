@@ -1,128 +1,88 @@
----
-version: 2
-name: Hangyeol Sprout
-description: 시민 대상 AI·코딩 교육센터용 디자인 언어. 연한 민트 바탕과 맑은 그린 행동색으로 "처음이어도 괜찮다"는 인상을 주고, 수강 신청 띠만 깊은 숲색으로 무게를 싣는다. 둥근 모서리와 노란 햇살색 강조로 친근하게, 정보(일정·정원·마감)는 숫자로 분명하게.
+# DESIGN — 시안 2 「사진 학습관」
 
-colors:
-  brand-900: "#0b3b2a"      # 가장 어두운 숲색 — 토스트, 버튼 hover 반전
-  brand-800: "#0f4a35"      # 수강 신청 띠 배경
-  brand-700: "#1c6448"      # 숲색 위 구분선·입력 테두리
-  primary: "#12805c"        # 행동색 — 주요 버튼, 링크, 활성 상태, 포커스 (흰 배경 대비 4.9:1)
-  primary-active: "#0b6447"
-  primary-soft: "#e2f4ea"   # 활성 배경, 태그 바탕
-  mint: "#eef8f1"           # 히어로 바탕
-  accent: "#a7e3c4"         # 연한 민트 — 숲색 위 강조 글자 · 작은 번호 원만. 넓은 면 채우기 금지 (공공기관 사이트에 형광 라임 X)
-  sun: "#ffd65c"            # 노란 강조 — 마감 D-day 스티커, 히어로 정보 칩 (글자는 ink)
-  sun-soft: "#fff5d1"
-  sun-ink: "#7a5300"
-  info: "#2f5bd3"           # 달력 '접수 · 안내' 구분
-  info-soft: "#e9efff"
-  on-primary: "#ffffff"
-  canvas: "#ffffff"
-  canvas-soft: "#f4f8f5"    # 연한 그린그레이 섹션 배경
-  surface: "#ffffff"
-  ink: "#15211b"
-  ink-secondary: "#34433b"
-  ink-muted: "#586860"
-  ink-faint: "#8d9b93"      # 장식·비활성 전용
-  hairline: "#e0e9e3"
-  input-border: "#c7d4cc"
-  footer: "#101a15"
-  footer-ink: "#a8b7ae"
-  success: "#0f7a3f"
-  warning: "#c2410c"
-  danger: "#d92d20"
+## 콘셉트
 
-typography:
-  family: "Pretendard Variable, Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
-  display: { size: 58px, weight: 800, lineHeight: 1.16, letterSpacing: -1.8px }
-  heading-1: { size: 40px, weight: 800, lineHeight: 1.22, letterSpacing: -1.1px }
-  heading-2: { size: 30px, weight: 700, lineHeight: 1.28, letterSpacing: -0.7px }
-  heading-3: { size: 22px, weight: 700, lineHeight: 1.36, letterSpacing: -0.4px }
-  title: { size: 18px, weight: 700, lineHeight: 1.45, letterSpacing: -0.2px }
-  quote: { size: 20px, weight: 500, lineHeight: 1.65, letterSpacing: -0.3px }
-  body-lg: { size: 18px, weight: 400, lineHeight: 1.65 }
-  body-md: { size: 16px, weight: 400, lineHeight: 1.65 }
-  body-sm: { size: 15px, weight: 400, lineHeight: 1.6 }
-  caption: { size: 13px, weight: 500, lineHeight: 1.5 }
+- 유형: 생활 · 사진형. 첫 화면 주인공은 큰 사진 판(강좌 · 공간 · 동아리 탭으로 바뀜)과 사진 위에 걸친 캡션 카드.
+- 인상: 순백 바탕, 둥근 판(16~24px), 알약 버튼 + 오른쪽 화살표 원, 진한 남색 띠와 겨자색 강조 면.
+- 제목 글꼴: Pretendard 800 (자간 -0.035em). 본문 Pretendard.
+- 모티프: 아치형 문(로고 표지 `img/sian_2/logo_mark.svg`), 채운 판 모서리의 겨자색 원 테.
+- 사진: Unsplash 무료 사진 20장 (`img/SOURCES.md`). 유료(Unsplash+) 제외, 실제 간판 · 외국 건물이 크게 보이는 사진 2장은 받은 뒤 빼고 약도로 대신했다.
 
-rounded: { sm: 8px, md: 12px, lg: 18px, xl: 28px, full: 9999px }
+## 완성도 하한 대조 (SKILL 8-7)
 
-spacing: { 4: 4px, 8: 8px, 12: 12px, 16: 16px, 20: 20px, 24: 24px, 32: 32px, 40: 40px, 48: 48px, 64: 64px, 96: 96px, 120: 120px }
-
-layout:
-  container: 1280px
-  gutter: 24px (모바일 20px)
-  header: 유틸리티 바 36px + 메인 바 80px (모바일 64px)
-
-elevation:
-  card: "0 1px 2px rgba(15,74,53,.05), 0 8px 24px rgba(15,74,53,.07)"
-  lift: "0 2px 6px rgba(15,74,53,.07), 0 20px 44px rgba(15,74,53,.14)"
-
-motion:
-  ease-out: "cubic-bezier(0.22, 1, 0.36, 1)"
-  fast: 150ms
-  base: 240ms
-  slide: 700ms
-  reveal: 800ms
----
-
-## 개요
-
-공공 교육기관 사이트 골격(유틸리티 바 · GNB · 메인 비주얼 · 바로가기 · 과정 · 신청 · 일정/공지 · 후기 · 관련기관 · 어두운 푸터)은 시안 1과 같고, 인상은 정반대로 밝다.
-
-- **사용 장면**: 50~60대 시민, 퇴근한 직장인, 자녀 캠프를 알아보는 보호자가 낮이나 저녁에 집에서 휴대폰·노트북으로 과정을 고른다. 그래서 밝은 바탕, 큰 글자, 숫자로 된 일정·정원.
-- **바탕은 민트, 행동은 그린 하나**: 히어로는 `mint` 바탕에 사진을 둥근 카드로 올린다(어두운 오버레이 없음). 버튼·링크·활성 상태는 `primary`만.
-- **무게는 한 곳에**: 수강 신청 띠만 `brand-800` 숲색. 사이트에서 가장 중요한 행동이 가장 무겁게 보인다.
-- **햇살색은 스티커처럼 작게**: `sun`은 마감 D-day, 히어로 정보 칩에만. 넓은 면적에 쓰지 않는다.
-
-## 색
-
-| 역할 | 토큰 | 사용처 |
+| 기준 | 하한 | 시안 2 |
 |---|---|---|
-| 행동 | `primary` | 주요 버튼, 링크, 활성 필터·탭, 포커스 링, 진행 막대 |
-| 무게 띠 | `brand-800` | 수강 신청 섹션 |
-| 바탕 | `mint` · `canvas` · `canvas-soft` | 히어로 / 흰 섹션 / 일정·공지 섹션 |
-| 하이라이트 | `accent` | 숲색 띠 위 강조 단어·단계 번호만 |
-| 스티커 | `sun` | 마감 D-day, 히어로 정보 칩 |
-| 상태 | `success` · `warning` · `ink-muted` | 모집 중 · 마감 임박 · 대기 접수 (반드시 글자와 함께) |
+| 사진 칸 | 4곳 이상 | 비주얼 3 · 강좌 카드 6 · 공간 3 · 동아리 5 · 소식 3 = 20장 |
+| 진한 대표색 띠 | 1개 이상 | 원데이 특강 (#101C33 전체 폭) |
+| 채운 강조 판 | 1개 이상 | 수강 신청 D-27 판 (#1F3F7A) · 바로가기 첫 칸 |
+| 메인 섹션 | 7개 이상 | 8개 (비주얼 · 바로가기 · 관련기관 제외) |
+| 바탕 톤 | 2가지 이상 번갈아 | 흰 → 연한 회청(바로가기 · 강좌) → 흰 → 진한 띠 → 흰 → 연한(동아리) → 흰 → 연한(알림) → 흰 → 진한 푸터 |
 
-- 텍스트 대비 4.5:1 이상. `ink-faint`, `accent`, `sun`은 흰 배경 글자색으로 쓰지 않는다.
-- 그라데이션 금지(스켈레톤 반짝임 제외).
+## 토큰 (`css/sian_2/layout.css`)
 
-## 타이포그래피
+| 토큰 | 값 | 대비 (흰 바탕) |
+|---|---|---|
+| `--main_color` | #1F3F7A (남색, 219°) | 10.24:1 |
+| `--sub_color` | #E3A72F (겨자, 40°) — 면에만, 위 글자는 `--tit_color` 8.3:1 | 2.14:1 (글자 금지) |
+| `--tit_color` · `--txt_strong` · `--txt_color` · `--txt_mute` | #121826 · #2B3446 · #4A5466 · #626C7E | 17.73 · 12.48 · 7.63 · 5.30 |
+| `--txt_inv` · `--txt_inv_mute` | #F5F7FB · #A3AEC2 | #101C33 위 15.84 · 7.60 |
+| `--radius_sm/md/lg` | 8 · 16 · 24px | |
 
-- 서체 하나: **Pretendard**. 영문 eyebrow는 쓰지 않는다 — 제목이 스스로 시작을 알린다.
-- 제목 800/700, 본문 400, 후기 인용 500. 본문 줄간격 1.6 이상, `word-break: keep-all`.
-- 날짜·시간·정원은 `tabular-nums`.
+## 여백 · 균형 (SKILL 8-7-5)
 
-## 레이아웃
+| 자리 | 토큰 | 1440 값 |
+|---|---|---|
+| 카드 · 칸 사이 | `--gap_card` | 32px (좁은 화면 16px) |
+| 카드 안쪽 | `--pad_card` | 28px |
+| 섹션 머리 → 내용 | `--head_gap` | 46px |
+| 두 단 사이 | `--col_gap` | 72px |
+| 섹션 위아래 | `--section_gap` | 108px |
+| 목록 한 줄 위아래 | | 20 ~ 28px |
 
-- 컨테이너 1280px, 좌우 여백 24px. 모든 내용은 컨테이너 안, 배경 띠만 전체 폭.
-- 섹션 상하 여백 120px(PC) / 72px(모바일).
-- 섹션마다 구조가 다르다: 히어로 2단 → 바로가기 패널 → 과정 슬라이드 → 신청 2단(절차 + 폼) → 달력 + 공지/FAQ → 후기(왼쪽 제목, 오른쪽 슬라이드).
-- 브레이크포인트: 1280+ · 1024 · 768 · 600.
+- 비주얼 글 46% : 사진 54%, 사진 쪽에 캡션 카드를 걸쳐 무게를 나눔.
+- 원데이 띠: 왼쪽 머리 30%(따라 붙음) : 오른쪽 큰 날짜 줄.
+- 알림: 탭 목록(흰 판) : 채운 판 34%, 두 판의 위아래 선을 맞춤.
 
-## 컴포넌트
+## 틀
 
-- **히어로**: 왼쪽 문구·버튼, 오른쪽 `rounded.xl` 사진 + 노란 정보 칩. 페이드 슬라이드, 자동 넘김 + 정지 버튼, `01 / 03`.
-- **과정 카드**: 흰 바탕, `rounded.lg`, 테두리 없이 `elevation.card`. 사진 위 레벨 태그 + D-day 스티커, 일정 표, 정원 막대(숫자 병기), 찜 버튼. hover 시 4px 떠오르고 사진 1.05배.
-- **필터 칩**: 알약형, 선택 시 `primary` 채움. `aria-pressed`.
-- **신청 폼**: 숲색 띠 위 흰 카드. 오류는 입력 아래 빨간 글자 + 테두리, 성공하면 카드가 접수 완료 상태로 바뀐다.
-- **공지 목록**: 카드가 아니라 줄 목록(태그 · 제목 · 날짜). FAQ는 아코디언.
-- **후기 카드**: `canvas-soft` 바탕, 그림자 없음. 큰 따옴표 대신 인용 글자 크기로 위계.
-- **푸터**: `footer` 바탕, 대표전화 크게, 개인정보처리방침 강조.
+- 헤더: 진한 남색 유틸 줄(운영 시간 · 로그인) + 흰 주 메뉴 줄. 스크롤하면 유틸 줄은 올라가 사라지고 주 메뉴 줄만 붙어 따라오며 그림자가 생김.
+- 하위 메뉴: 메뉴 항목 아래 작은 카드(설명 한 줄 + 링크 목록), 위에서 살짝 커지며 나타남.
+- 전체 메뉴: 오른쪽 서랍(폭 440), 메뉴마다 알약 링크.
+- 관련기관: 알약 링크가 흐르는 띠 + 정지 버튼(`aria-pressed`), 마우스 · 포커스 때 멈춤.
+- 푸터: 진한 남색, 큰 대표 전화 + 문의 전화 3개 + 링크(개인정보처리방침 겨자색).
+- 맨 위로: 남색 원.
+- 호버 방식(통일): 화살표 원이 4px 옮겨 감, 사진은 1.03배.
 
-## 움직임
+## 서브 틀 (`css/sian_2/sub.css`, `tools/build_sian_2.py`)
 
-- 전부 `ease-out`. 슬라이드 700ms, 등장 800ms, hover 240ms.
-- 대표 순간 하나: 히어로 사진이 슬라이드마다 살짝 확대되며 바뀌고, 정보 칩이 늦게 떠오른다.
-- `prefers-reduced-motion`이면 움직임과 자동 넘김을 끈다.
+- `references/layouts.md` 3장 B형(왼쪽 제목 + 이동 띠)을 바탕으로: 연한 회청 면 위 왼쪽에 위치 줄 · 메뉴 이름(겨자 점) · 큰 제목 · 한 줄 설명, 오른쪽에 메뉴 사진 배너(위쪽만 둥근 판). 아래 남색 알약 띠에 홈 원 · 1단계 · 2단계 펼침 목록 · 인쇄 · 주소 복사.
+- 목록: 둥근 검색 판 + 알약 칩 → 강좌 · 동아리는 사진 카드 3열, 공지 · 자료 · 질문은 남색 윗선 표 · 줄 목록 → 원형 쪽 번호.
+- 폼: 이름-값 표(연한 면 이름 칸) · 둥근 입력 칸 · 알약 단계(지금 단계 남색, 지난 단계 연한 남색) · 고르기 칸(고르면 남색).
+- 회원: 흰 둥근 판 + 그림자, 찾기 탭은 미끄러지는 흰 알약.
 
-## 하지 말 것
+## 메인 섹션
 
-- 영문 eyebrow, 그라데이션 글자, 이모지 아이콘
-- 히어로에 어두운 오버레이
-- 카드를 화면 끝까지 흘리기, 다음 카드 반쯤 걸치기, 가로 스크롤바
-- 상태를 색으로만 표시
-- 자동 넘김을 정지 버튼 없이 쓰기
+| 순서 | 섹션 | 형식 | 장치 |
+|---|---|---|---|
+| 1 | 비주얼 | 왼쪽 글 + 오른쪽 사진 탭 판 | 사진 밖으로 걸친 캡션 카드 |
+| 2 | 바로가기 | 떠오른 판 6칸 (첫 칸 남색) | 흰 바탕 · 연한 면 경계에 걸침 |
+| 3 | 정규 강좌 | 사진 카드 슬라이드 (한 화면 3장) | |
+| 4 | 맞춤 강좌 찾기 | 질문 · 고르기 → 추천 3개 | 비대칭 나눔 |
+| 5 | 원데이 특강 | 큰 날짜 줄 (진한 띠) | 큰 숫자 |
+| 6 | 학습 공간 | 크기 섞인 사진 모자이크 (1 + 2) | 크기 대비 |
+| 7 | 학습 동아리 | 세로 탭 + 넓은 판 (사진 + 정보) | |
+| 8 | 현장 소식 | 같은 크기 사진 카드 3 | |
+| 9 | 알림 | 탭 목록 + 채운 강조 판 | 비대칭 나눔 |
+| 10 | 오시는 길 | 약도 + 정보 줄 | |
+
+- 카드 슬라이드 1개 · 균등 카드 묶음 1개.
+
+## 추가한 클래스 이름
+
+- 틀: `util_bar` · `header_main` · `sub_menu_head` · `sub_menu_list` · `util_menu` · `search_btn` · `all_menu_sheet` · `all_menu_top` · `all_menu_foot` · `link_head` · `roll_stop` · `roll_view` · `roll_track` · `foot_top` · `foot_call` · `foot_body` · `foot_addr` · `foot_copy`
+- 공통: `btn_arw` · `btn-light` · `on_photo` · `sec_head` · `sec_eyebrow` · `sec_tools` · `photo_card` · `card_img` · `card_body` · `card_info` · `card_date`
+- 메인: `visual_board` · `visual_badge` · `visual_btns` · `visual_tabs` · `visual_photo` · `visual_img` · `visual_cap` · `cap_num` · `course_slider` · `slider_bar` · `slider_dots` · `finder_box` · `finder_ask` · `finder_pick` · `finder_result` · `finder_list` · `row_num` · `oneday_con` · `oneday_head` · `oneday_list` · `oneday_date` · `oneday_body` · `oneday_end` · `closed` · `space_mosaic` · `space_big` · `space_side` · `space_tile` · `space_cap` · `club_con` · `club_tabs` · `club_panels` · `club_panel` · `club_img` · `club_info` · `news_cards` · `notice_con` · `notice_box` · `notice_top` · `notice_tabs` · `notice_list` · `apply_board` · `apply_dday` · `visit_con` · `visit_map` · `visit_road`(`r1` · `r2`) · `visit_park` · `visit_pin` · `visit_info`
+
+## boxicons로 쓴 아이콘
+
+- 없음 (모두 Lucide)

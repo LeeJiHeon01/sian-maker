@@ -1,71 +1,42 @@
-/* js/sian_8/mock-data.js — 시안 8(온누리청년정책센터 · 초록 청년살이) 가상 데이터 (window.MOCK). 기관 · 사람 · 연락처는 모두 가상 */
+/* ==========================================================
+   mock-data.js — 시안 8 (새봄창업타운) 가짜 데이터
+   기관 · 입주사 · 사람 이름은 모두 가상이다.
+   ========================================================== */
 window.MOCK = {
-  today: '2026-11-23',   // D-day · 요일 계산 기준일 (고정)
-
-  /* 메인 사진 슬라이드 */
-  slides: [
-    { img: 'main/hero-lounge.jpg', eye: '청년공간 예약', title: '온누리청년허브 3–5층,\n스터디룸 · 촬영실을 무료로 씁니다', desc: '만 19–39세 회원이면 하루 2타임까지. 이번 주 빈 시간 41타임.', link: '#spaces', btn: '빈 시간 보기' },
-    { img: 'facility/coworking.jpg', eye: '지원사업 · 11월 26일 마감', title: '청년 월세 한시 지원,\n월 20만 원씩 12개월', desc: '무주택 · 중위소득 60% 이하 만 19–34세. 서류 3종, 온라인 신청 10분.', link: '#programs', btn: '신청 조건 보기' },
-    { img: 'news/workshop.jpg', eye: '프로그램 · 12월 19일', title: '연말 청년 네트워킹 파티,\n선착순 60명 신청 중', desc: '창업 · 취업 · 동네 모임을 하는 청년들이 한자리에. 1층 라운지, 저녁 7시.', link: '#week', btn: '이번 주 프로그램' }
+  floors: [
+    { no: 5, name: '루프탑 · 라운지', title: '하늘정원과 네트워킹 라운지', desc: '입주사 모두가 쓰는 휴게 공간. 금요일 저녁엔 네트워킹 모임이 열려요.', img: 'facility/coworking.jpg', rooms: ['하늘정원', '네트워킹 라운지', '공유 주방'] },
+    { no: 4, name: '독립 오피스', title: '2~6인 독립 오피스 24실', desc: '문을 닫고 집중할 수 있는 팀 전용 사무실. 가구 · 인터넷 · 출입 카드가 준비돼 있어요.', img: 'facility/conference-room.jpg', rooms: ['독립 오피스 24실', '폰부스 6개', '프린트 존'] },
+    { no: 3, name: '코워킹 · 미팅룸', title: '오픈 데스크 128석과 미팅룸 8실', desc: '자유석과 고정석이 섞인 열린 업무 공간. 미팅룸은 앱으로 30분 단위 예약.', img: 'facility/seminar-room.jpg', rooms: ['오픈 데스크 96석', '고정 데스크 32석', '미팅룸 8실'] },
+    { no: 2, name: '메이커 랩', title: '시제품을 직접 만드는 공동 장비실', desc: '3D 프린터 · 레이저 커터 · CNC를 교육 이수 후 무료로 써요. 담당 매니저 상주.', img: 'facility/sound-studio.jpg', rooms: ['3D 프린팅 존', '레이저 · CNC 가공실', '촬영 스튜디오'] },
+    { no: 1, name: '로비 · 데모데이 홀', title: '160석 홀과 카페형 로비', desc: '투자 설명회 · 데모데이 · 제품 전시가 열리는 1층. 외부 손님도 자유롭게 드나들어요.', img: 'facility/auditorium.jpg', rooms: ['데모데이 홀 160석', '카페 로비', '제품 쇼케이스'] }
   ],
 
-  /* 자주 찾는 서비스 (글자 + 지금 상황 한 줄) */
-  quick: [
-    { label: '맞춤 정책 찾기', sub: '조건 3개 · 1분', href: '#' },
-    { label: '월세 지원 신청', sub: '11.26 마감 · D-3', href: '#programs' },
-    { label: '청년공간 예약', sub: '오늘 빈 시간 9타임', href: '#spaces' },
-    { label: '신청 내역 조회', sub: '로그인 후 확인', href: '#' },
-    { label: '취업 사진 촬영', sub: '11.28 · 무료', href: '#week' },
-    { label: '1:1 문의', sub: '평일 하루 안에 답변', href: '#' }
+  plans: [
+    { id: 'open', name: '오픈 데스크', who: '1인 창업 · 예비 창업자', monthly: 150000, features: ['자유석 이용', '미팅룸 월 8시간', '메이커 랩 이용', '우편물 수령'], hot: false },
+    { id: 'fixed', name: '고정 데스크', who: '1~2인 초기 팀', monthly: 280000, features: ['전용 책상 · 개인 사물함', '미팅룸 월 16시간', '메이커 랩 우선 예약', '사업자 주소 등록'], hot: true },
+    { id: 'office', name: '독립 오피스', who: '2~6인 팀', monthly: 720000, features: ['문 달린 팀 전용 사무실', '미팅룸 월 30시간', '메이커 랩 우선 예약', '투자 · 멘토링 연계'], hot: false }
   ],
 
-  spaces: [
-    { id: 1, name: '스터디룸 A', floor: '3층', cap: '4인', img: 'facility/conference-room.jpg', left: 2, use: '스터디 · 회의', hours: '09–22시' },
-    { id: 2, name: '세미나실', floor: '4층', cap: '20인', img: 'facility/seminar-room.jpg', left: 2, use: '강의 · 발표 연습', hours: '09–22시' },
-    { id: 3, name: '1인 촬영 스튜디오', floor: '5층', cap: '3인', img: 'facility/sound-studio.jpg', left: 1, use: '영상 · 녹음', hours: '10–22시' },
-    { id: 4, name: '다목적홀', floor: '2층', cap: '80인', img: 'facility/auditorium.jpg', left: 0, use: '행사 · 공연', hours: '09–21시' },
-    { id: 5, name: '코워킹 라운지', floor: '1층', cap: '40석', img: 'facility/coworking.jpg', left: 4, use: '자유석 · 노트북', hours: '09–22시' }
+  perks: [
+    { icon: 'tool', title: '장비 무료 사용', desc: '3D 프린터부터 CNC까지' },
+    { icon: 'coin', title: '투자 연계', desc: '분기마다 데모데이' },
+    { icon: 'scale', title: '법률 · 세무 상담', desc: '월 2회 전문가 상주' },
+    { icon: 'clock', title: '24시간 출입', desc: '야간 · 주말에도' },
+    { icon: 'people', title: '입주사 네트워크', desc: '40개사 · 200여 명' },
+    { icon: 'box', title: '판로 · 전시 지원', desc: '1층 쇼케이스 무료' }
   ],
 
-  /* 이번 주 프로그램 (day: 기준일부터 며칠 뒤) — st: ok 신청 가능 / few 마감 임박 / end 마감 */
-  week: [
-    { day: 0, time: '19:00', title: '사회초년생 연말정산 미리 보기', place: '4층 세미나실', host: '온누리 세무사회 재능기부', st: 'ok', seats: '12 / 30명' },
-    { day: 1, time: '14:00', title: '면접 자기소개 1분 스피치 연습', place: '4층 면접 연습실', host: '청년정책센터 취업팀', st: 'few', seats: '7 / 8명' },
-    { day: 1, time: '19:30', title: '동네 러닝 크루 — 온누리천 5km', place: '1층 로비 집결', host: '청년 동아리 지원', st: 'ok', seats: '18 / 40명' },
-    { day: 2, time: '19:00', title: '첫 독립 청년 전월세 계약 교실', place: '4층 세미나실', host: '온누리시 주택과', st: 'end', seats: '30 / 30명' },
-    { day: 3, time: '10:00', title: '스마트스토어 창업 첫걸음', place: '온라인 생중계', host: '온누리창업진흥원', st: 'ok', seats: '64 / 200명' },
-    { day: 5, time: '13:00', title: '취업 사진 무료 촬영의 날', place: '5층 촬영 스튜디오', host: '청년정책센터', st: 'few', seats: '28 / 30명' },
-    { day: 5, time: '15:00', title: '청년 마음건강 — 번아웃 이야기 모임', place: '3층 스터디룸 B', host: '온누리시 보건정책과', st: 'ok', seats: '5 / 12명' }
+  events: [
+    { id: 1, date: '2026-12-04', time: '19:00', title: '금요 네트워킹 · 하드웨어 창업자 모임', place: '5층 라운지', seats: 40, taken: 31, tag: '네트워킹' },
+    { id: 2, date: '2026-12-09', time: '14:00', title: '3D 프린터 안전 교육 (메이커 랩 이용 필수)', place: '2층 메이커 랩', seats: 12, taken: 11, tag: '교육' },
+    { id: 3, date: '2026-12-17', time: '15:00', title: '입주 설명회 · 공간 투어', place: '1층 데모데이 홀', seats: 120, taken: 64, tag: '설명회' },
+    { id: 4, date: '2026-12-22', time: '10:00', title: '시드 투자 1:1 오피스아워', place: '3층 미팅룸', seats: 8, taken: 8, tag: '투자' }
   ],
 
-  programs: [
-    { id: 1, field: '주거', title: '청년 월세 한시 지원 (하반기)', amount: '월 20만 원 × 12개월', target: '무주택 · 중위소득 60% 이하 만 19–34세', end: '2026-11-26', seats: 600 },
-    { id: 2, field: '금융', title: '청년 내일저축 계좌 2차', amount: '3년 만기 최대 720만 원', target: '일하는 만 19–34세', end: '2026-11-27', seats: 300 },
-    { id: 3, field: '창업', title: '청년 창업 첫걸음 사업화 자금', amount: '최대 1,500만 원', target: '창업 3년 이내 만 39세 이하', end: '2026-12-03', seats: 40 },
-    { id: 4, field: '일자리', title: '지역 기업 직무 체험 인턴', amount: '시급 11,200원 · 8주', target: '미취업 만 19–29세', end: '2026-12-08', seats: 80 },
-    { id: 5, field: '창업', title: '청년 창업 공간 2027 상반기 입주', amount: '사무실 1년 · 관리비 월 5만 원', target: '예비 · 초기 창업 만 39세 이하', end: '2026-12-11', seats: 12 }
-  ],
-
-  /* 카드뉴스 · 정책 소식 */
-  stories: [
-    { id: 1, img: 'news/meeting.jpg', kind: '카드뉴스', title: '월세 지원, 이 서류 3장이면 끝', date: '2026-11-19' },
-    { id: 2, img: 'news/forum.jpg', kind: '현장 소식', title: '청년정책 참여단 50명, 내년 정책 12건 제안', date: '2026-11-15' },
-    { id: 3, img: 'news/office.jpg', kind: '인터뷰', title: '창업 공간 1기 입주 기업, 1년 뒤 직원 7명이 되기까지', date: '2026-11-08' }
-  ],
-  notices: [
-    { id: 1, pin: true, title: '12월 청년공간 휴관일 안내 (12. 25 · 12. 31)', date: '2026-11-21' },
-    { id: 2, title: '청년 월세 한시 지원 서류 보완 요청 대상자 안내', date: '2026-11-20' },
-    { id: 3, title: '2027년 청년정책 참여단 모집 결과 발표', date: '2026-11-18' },
-    { id: 4, title: '정책 알림 문자 수신 동의 방법 변경 안내', date: '2026-11-10' },
-    { id: 5, title: '청년공간 노쇼 3회 시 예약 제한 시행 (12월부터)', date: '2026-11-06' }
-  ],
-
-  orgs: [
-    { name: '온누리시 일자리정책과', mark: 'job' },
-    { name: '온누리 중소기업지원단', mark: 'biz' },
-    { name: '청년고용정보원', mark: 'info' },
-    { name: '온누리장학재단', mark: 'edu' },
-    { name: '온누리창업진흥원', mark: 'start' },
-    { name: '온누리 서민금융상담센터', mark: 'fin' }
+  faq: [
+    { q: '사업자등록이 없어도 입주할 수 있나요?', a: '예비 창업자도 오픈 데스크로 입주할 수 있어요. 입주 후 6개월 안에 사업자등록을 하면 고정 데스크 · 독립 오피스로 옮길 수 있습니다.' },
+    { q: '최소 계약 기간이 있나요?', a: '월 단위로 계약하고 언제든 다음 달부터 해지할 수 있어요. 1년 약정을 선택하면 15% 할인됩니다.' },
+    { q: '메이커 랩 장비는 정말 무료인가요?', a: '네, 입주사는 장비 사용료가 없어요. 필라멘트 · 목재 같은 재료비만 실비로 정산하고, 첫 사용 전 1시간 안전 교육을 받아야 합니다.' },
+    { q: '주차가 되나요?', a: '입주사당 1대 무료 등록이 가능하고, 방문객은 2시간까지 무료예요.' }
   ]
 };

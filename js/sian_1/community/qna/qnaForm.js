@@ -1,16 +1,19 @@
-/* qnaForm.js — 질문하기: 글자 수 · 필수 검사 (UI.checkForm) → 등록 알림 후 목록으로 */
-(function () {
-  'use strict';
-  document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('w-form');
-    const body = document.getElementById('w-body');
-    UI.liveCheck(form);
-    body.addEventListener('input', () => { form.querySelector('[data-len]').textContent = body.value.length.toLocaleString('ko-KR'); });
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      if (!UI.checkForm(form)) return;
-      App.toast('질문을 등록했어요. 답이 달리면 문자로 알려 드릴게요');
-      setTimeout(() => { location.href = UI.url('qnaList'); }, 1400);
-    });
-  });
-})();
+/* 질문 남기기 : 로그인 확인 · 검사 · 글자 수 · 첨부(10MB) → App.store 에 저장하고 질문 보기로 */
+document.addEventListener('DOMContentLoaded', function () {
+	if (!UI.needLogin()) return;
+	var form = document.getElementById('qna_form'), len = document.getElementById('qa_len');
+	UI.initFiles(form);
+	UI.liveCheck(form);
+	form.body.addEventListener('input', function () { len.textContent = form.body.value.length.toLocaleString('ko-KR'); });
+	form.addEventListener('submit', function (ev) {
+		ev.preventDefault();
+		if (!UI.checkForm(form)) return;
+		var id = 'q' + Date.now();
+		var name = MOCK.user.name;
+		var list = App.store.get('sian1_qna', []);
+		list.unshift({ id: id, mine: true, cate: form.cate.value, tit: form.tit.value.trim(), body: form.body.value.trim(), secret: form.querySelector('[name="secret"]:checked').value === 'y', writer: name.charAt(0) + '○○', date: '2026.12.10', view: 0, done: false });
+		App.store.set('sian1_qna', list);
+		App.toast('질문을 남겼습니다.');
+		setTimeout(function () { location.href = UI.url('qnaDetail', { id: id }); }, 500);
+	});
+});

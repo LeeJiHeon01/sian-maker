@@ -1,62 +1,23 @@
+<%-- 시안 3 머리 : 본문 바로가기 · 양끝까지 한 줄 헤더(읽은 만큼 선) · 메가 메뉴 · 전체 화면 사이트맵 (tools/build_sian_3.py 가 만든다) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- 시안 3 헤더 — "떠 있는 캡슐": 화면 위에서 살짝 띄운 둥근 바. 내리면 숨고 올리면 다시 나타남(data-hd="smart").
-     가운데 메뉴는 알약 묶음, 오른쪽 "메뉴" 버튼 = 화면 전체를 덮는 검정 사이트맵(data-sitemap). --%>
-<% String ctx = request.getContextPath(); %>
-<a class="skip" href="#main">본문 바로가기</a>
-<header class="hd" data-hd="smart">
-  <div class="inner">
-    <div class="mbar_in">
-      <a class="logo" href="<%= ctx %>/jsp/sian_3/index.jsp" data-page="home">
-        <span class="logo_mark" aria-hidden="true">AX</span>
-        <span class="logo_name">한빛AX혁신센터<small>HBAX</small></span>
-      </a>
-      <nav class="nav" id="site-nav" aria-label="주 메뉴">
-        <p class="nav_head" aria-hidden="true">Menu</p>
-        <ul class="gnb">
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-d">센터</button>
-            <ul class="gnb_sub" id="gnb-d">
-              <li><a href="#" data-soon>센터 소개</a></li>
-              <li><a href="#" data-soon>오시는 길</a></li>
-            </ul>
-          </li>
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-a">지원사업</button>
-            <ul class="gnb_sub" id="gnb-a">
-              <li><a href="#finder">맞춤 사업 찾기</a></li>
-              <li><a href="#notice">사업공고</a></li>
-              <li><a href="#" data-soon>선정 결과</a></li>
-            </ul>
-          </li>
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-b">데이터</button>
-            <ul class="gnb_sub" id="gnb-b">
-              <li><a href="#datasets">데이터셋 카탈로그</a></li>
-              <li><a href="#" data-soon>데이터 신청</a></li>
-            </ul>
-          </li>
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-c">성과</button>
-            <ul class="gnb_sub" id="gnb-c">
-              <li><a href="#stories">도입 기업 이야기</a></li>
-              <li><a href="#" data-soon>참여기업 목록</a></li>
-            </ul>
-          </li>
-        </ul>
-        <div class="nav_acnt">
-          <a class="btn btn_line" href="#" data-soon>로그인</a>
-          <a class="btn btn_pri" href="#finder">사업 찾기</a>
-        </div>
-      </nav>
-      <div class="mbar_act">
-        <a class="icon_btn" href="#" data-soon aria-label="로그인"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-        <a class="btn_pill" href="#finder">맞춤 사업 찾기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <button class="hd_menu" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="site-nav" data-sitemap>
-          <span class="hd_mtxt" aria-hidden="true">메뉴</span>
-          <svg class="ic_open" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg class="ic_close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
+<a class="skip_link" href="#main_con">본문 바로가기</a>
+<header class="header_wrap" id="page_top">
+	<div class="header_row">
+		<a class="logo" href="${pageContext.request.contextPath}/jsp/sian_3/index.jsp"><img src="${pageContext.request.contextPath}/img/sian_3/logo_mark.svg" alt="" width="40" height="40"><span class="logo_txt"><strong>다온시 소상공인 · 상권지원센터</strong><span>가게와 골목을 같이 키웁니다</span></span></a>
+		<nav class="gnb_nav" aria-label="주 메뉴" data-mega><ul><li><button type="button" class="gnb_btn" aria-expanded="false" aria-controls="mega_menu">센터 소개</button></li><li><button type="button" class="gnb_btn" aria-expanded="false" aria-controls="mega_menu">지원사업</button></li><li><button type="button" class="gnb_btn" aria-expanded="false" aria-controls="mega_menu">상권 정보</button></li><li><button type="button" class="gnb_btn" aria-expanded="false" aria-controls="mega_menu">교육 · 컨설팅</button></li><li><button type="button" class="gnb_btn" aria-expanded="false" aria-controls="mega_menu">알림 마당</button></li><li><button type="button" class="gnb_btn" aria-expanded="false" aria-controls="mega_menu">마이페이지</button></li></ul></nav>
+		<div class="util_menu">
+			<ul class="top_menu"><li><a href="${pageContext.request.contextPath}/jsp/sian_3/member/login/login.jsp" data-login-link>로그인</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/member/join/join.jsp" data-join-link>회원가입</a></li></ul>
+			<a href="${pageContext.request.contextPath}/jsp/sian_3/market/map/shopMap.jsp" class="find_btn" aria-label="가게 찾기 지도"><i class="icon-map-pin" aria-hidden="true"></i><span>가게 찾기</span></a>
+			<button type="button" class="all_menu_btn" data-all-menu-btn aria-label="전체메뉴 열기" aria-expanded="false" aria-controls="all_menu"><i class="icon-menu" aria-hidden="true"></i></button>
+		</div>
+	</div>
+	<div class="mega_menu" id="mega_menu" hidden><div class="inner"><div class="mega_col"><strong>센터 소개</strong><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_3/about/greeting/greeting.jsp" data-menu="greeting">인사말<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/about/work/work.jsp" data-menu="work">하는 일<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/about/location/location.jsp" data-menu="location">오시는 길<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul></div><div class="mega_col"><strong>지원사업</strong><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_3/support/biz/bizList.jsp" data-menu="biz">지원사업 공고<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/support/fund/fund.jsp" data-menu="fund">정책자금 안내<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/support/finder/finder.jsp" data-menu="finder">맞춤 지원 찾기<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul></div><div class="mega_col"><strong>상권 정보</strong><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_3/market/map/shopMap.jsp" data-menu="shopMap">가게 찾기 지도<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/market/analysis/analysis.jsp" data-menu="analysis">상권 분석<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/market/alley/alley.jsp" data-menu="alley">골목상권 소개<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul></div><div class="mega_col"><strong>교육 · 컨설팅</strong><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_3/edu/edu/eduList.jsp" data-menu="edu">경영 교육<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/edu/consult/consultForm.jsp" data-menu="consult">1:1 컨설팅 예약<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/edu/guide/guide.jsp" data-menu="guide">교육 신청 안내<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul></div><div class="mega_col"><strong>알림 마당</strong><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_3/community/notice/noticeList.jsp" data-menu="notice">공지사항<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/community/archive/archiveList.jsp" data-menu="archive">자료실<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/community/faq/faq.jsp" data-menu="faq">자주 묻는 질문<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/community/qna/qnaList.jsp" data-menu="qna">묻고 답하기<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul></div><div class="mega_col"><strong>마이페이지</strong><ul><li><a href="${pageContext.request.contextPath}/jsp/sian_3/mypage/apply/myApply.jsp" data-menu="myApply">신청 내역<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/mypage/consult/myConsult.jsp" data-menu="myConsult">상담 예약 내역<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/mypage/info/myInfo.jsp" data-menu="myInfo">회원정보 수정<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul></div></div></div>
+	<span class="read_bar" aria-hidden="true"></span>
 </header>
+<div class="all_menu" id="all_menu" data-layer role="dialog" aria-modal="true" aria-label="전체 메뉴" hidden>
+	<div class="all_menu_top">
+		<a class="logo" href="${pageContext.request.contextPath}/jsp/sian_3/index.jsp"><img src="${pageContext.request.contextPath}/img/sian_3/logo_mark.svg" alt="" width="40" height="40"><span class="logo_txt"><strong>다온시 소상공인 · 상권지원센터</strong></span></a>
+		<button type="button" class="all_close_btn" data-all-menu-close><i class="icon-x" aria-hidden="true"></i>닫기</button>
+	</div>
+	<nav class="all_menu_body" aria-label="전체 메뉴 목록"><div class="inner"><section aria-labelledby="all_tit_1"><h2 id="all_tit_1"><span>01</span>센터 소개</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_3/about/greeting/greeting.jsp">인사말</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/about/work/work.jsp">하는 일</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/about/location/location.jsp">오시는 길</a></li></ul></section><section aria-labelledby="all_tit_2"><h2 id="all_tit_2"><span>02</span>지원사업</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_3/support/biz/bizList.jsp">지원사업 공고</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/support/fund/fund.jsp">정책자금 안내</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/support/finder/finder.jsp">맞춤 지원 찾기</a></li></ul></section><section aria-labelledby="all_tit_3"><h2 id="all_tit_3"><span>03</span>상권 정보</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_3/market/map/shopMap.jsp">가게 찾기 지도</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/market/analysis/analysis.jsp">상권 분석</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/market/alley/alley.jsp">골목상권 소개</a></li></ul></section><section aria-labelledby="all_tit_4"><h2 id="all_tit_4"><span>04</span>교육 · 컨설팅</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_3/edu/edu/eduList.jsp">경영 교육</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/edu/consult/consultForm.jsp">1:1 컨설팅 예약</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/edu/guide/guide.jsp">교육 신청 안내</a></li></ul></section><section aria-labelledby="all_tit_5"><h2 id="all_tit_5"><span>05</span>알림 마당</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_3/community/notice/noticeList.jsp">공지사항</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/community/archive/archiveList.jsp">자료실</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/community/faq/faq.jsp">자주 묻는 질문</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/community/qna/qnaList.jsp">묻고 답하기</a></li></ul></section><section aria-labelledby="all_tit_6"><h2 id="all_tit_6"><span>06</span>마이페이지</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_3/mypage/apply/myApply.jsp">신청 내역</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/mypage/consult/myConsult.jsp">상담 예약 내역</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_3/mypage/info/myInfo.jsp">회원정보 수정</a></li></ul></section></div></nav>
+</div>

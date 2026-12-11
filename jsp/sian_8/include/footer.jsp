@@ -1,78 +1,78 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- 시안 8 푸터 — 협력기관: 왼쪽 큰 제목 + 오른쪽 슬라이드(01 / 06 · 화살표, Kit.initSliders 'orgs'), 둥근 상자 로고.
-     (data-org-static: core.js 롤링을 쓰지 않음)
-     푸터: 짙은 초록. 왼쪽 큰 대표 전화 · 기관 정보, 오른쪽 SNS 알약 · 관련 사이트 펼침 목록(js/sian_8/ui.js), 아래 정책 링크 줄.
-     기관 · 연락처는 모두 가상. --%>
-<section class="org" data-org-static aria-labelledby="org-tit">
-  <div class="inner org_in">
+<%-- 시안 8 푸터 — 크림 바탕 협력기관 상자 카드(제목 옆 작은 ‹ ❚❚ ›) + 숲색 푸터(오른쪽 큰 새싹 장식, 소식 받기 폼).
+     맨 위로 버튼은 화면 오른쪽 가장자리에 붙은 세로 탭. 기관 · 정보는 모두 가상. --%>
+<section class="org" aria-labelledby="org-tit">
+  <div class="inner">
     <div class="org_head">
-      <h2 class="org_tit" id="org-tit">함께하는<br>협력기관</h2>
-      <div class="sl_ctrl" data-target="org-rail">
-        <button class="arw_btn" type="button" data-prev aria-label="이전 기관"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14 9H4M8 4.5L3.5 9 8 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <p class="sl_cnt" aria-hidden="true"><b data-current>01</b><span data-total>01</span></p>
-        <button class="arw_btn" type="button" data-next aria-label="다음 기관"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 class="org_tit" id="org-tit">함께 키우는 곳</h2>
+      <div class="org_ctrl">
+        <button type="button" data-org="prev" aria-label="이전 기관"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" data-org="toggle" aria-label="자동 넘김 정지">
+          <svg class="ic_pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 3v6M8 3v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="ic_play" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5l5 3.5-5 3.5z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" data-org="next" aria-label="다음 기관"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6 4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
-    <div class="slider org_sl" id="org-rail" data-list="orgs" data-pager="none" aria-label="협력기관 목록" aria-busy="true">
-      <div class="swiper"><div class="swiper-wrapper"></div></div>
+    <div class="org_vp">
+      <ul class="org_track">
+        <li><a href="#" data-soon><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 22C6 12 12 6 22 6c0 10-6 16-16 16z" fill="#1f5c4a"/><path d="M6 22L15 13" stroke="#fff" stroke-width="1.6"/></svg><b>새봄시청</b><span>지자체</span></a></li>
+        <li><a href="#" data-soon><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="#b8461b"/><path d="M14 3v3M14 22v3M3 14h3M22 14h3M6.2 6.2l2.1 2.1M19.7 19.7l2.1 2.1M6.2 21.8l2.1-2.1M19.7 8.3l2.1-2.1" stroke="#b8461b" stroke-width="2" stroke-linecap="round"/></svg><b>새봄청년재단</b><span>청년 지원</span></a></li>
+        <li><a href="#" data-soon><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 7c4-2 7-2 10 1 3-3 6-3 10-1v14c-4-2-7-2-10 1-3-3-6-3-10-1z" fill="#2c6e9b"/></svg><b>새봄대학교 창업지원단</b><span>대학</span></a></li>
+        <li><a href="#" data-soon><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#6b4f9e"/><circle cx="14" cy="14" r="5.5" fill="none" stroke="#fff" stroke-width="1.8"/></svg><b>새봄신용보증재단</b><span>금융 지원</span></a></li>
+        <li><a href="#" data-soon><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4L4 12v12h20V12z" fill="#9a6b12"/><rect x="11" y="16" width="6" height="8" fill="#fff"/></svg><b>새봄 공유오피스 협의회</b><span>공간</span></a></li>
+        <li><a href="#" data-soon><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 22C6 12 12 6 22 6c0 10-6 16-16 16z" fill="#1f7a4a"/><path d="M6 22L15 13" stroke="#fff" stroke-width="1.6"/></svg><b>새봄시 일자리센터</b><span>일자리</span></a></li>
+        <li><a href="#" data-soon><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="#b03a5b"/><path d="M14 3v3M14 22v3M3 14h3M22 14h3M6.2 6.2l2.1 2.1M19.7 19.7l2.1 2.1M6.2 21.8l2.1-2.1M19.7 8.3l2.1-2.1" stroke="#b03a5b" stroke-width="2" stroke-linecap="round"/></svg><b>새봄로컬크리에이터</b><span>지역 상권</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <footer class="ft">
+  <svg class="ft_deco" viewBox="0 0 240 240" aria-hidden="true">
+    <path d="M120 230V120" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+    <path d="M120 140c0-50 30-80 80-80 0 50-30 80-80 80zM120 170c0-40-30-60-70-60 0 40 30 60 70 60z" fill="currentColor"/>
+    <circle cx="200" cy="30" r="22" fill="currentColor"/>
+  </svg>
   <div class="inner">
     <div class="ft_top">
-      <div class="ft_call">
-        <p class="ft_name">온누리청년정책센터</p>
-        <a class="ft_tel txt_num" href="tel:1577-0000">1577-0000</a>
-        <p class="ft_hour">평일 09:00–18:00 · 점심 12–13시 · 청년공간 평일 22시, 토 18시까지</p>
+      <div class="ft_brand">
+        <p class="logo">
+          <svg class="logo_mark" viewBox="0 0 38 38" aria-hidden="true"><path d="M19 3L4 15v20h30V15z" fill="#fbf6ee"/><path d="M19 31V19" stroke="#1f5c4a" stroke-width="2.4" stroke-linecap="round"/><path d="M19 22c0-5 3-8 8-8 0 5-3 8-8 8zM19 25c0-4-3-6-7-6 0 4 3 6 7 6z" fill="#f5c04a"/><circle cx="29" cy="7" r="3.5" fill="#e0673a"/></svg>
+          <span class="logo_name">새봄창업타운</span>
+        </p>
+        <dl class="ft_dl">
+          <div><dt>주소</dt><dd>(41234) 새봄시 북구 노원로 262</dd></div>
+          <div><dt>문의</dt><dd><a class="txt_num" href="tel:053-000-4000">053-000-4000</a> · hello@saebom.example</dd></div>
+          <div><dt>운영</dt><dd>평일 09:00 – 18:00 상담 · 입주사 24시간 출입</dd></div>
+        </dl>
       </div>
-      <div class="ft_side">
-        <ul class="sns" aria-label="센터 SNS">
-          <li><a class="sns_pill" href="#" data-soon>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="7.2" r="1.1" fill="currentColor"/></svg>인스타그램</a></li>
-          <li><a class="sns_pill" href="#" data-soon>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 9.5v5l4.2-2.5z" fill="currentColor"/></svg>유튜브</a></li>
-          <li><a class="sns_pill" href="#" data-soon>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5L19 9v10.5H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>블로그</a></li>
-        </ul>
-        <div class="fsite">
-          <button class="fsite_btn" type="button" aria-expanded="false" aria-controls="fsite-list" data-fsite>
-            관련 사이트 바로가기
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="fsite_pn" id="fsite-list">
-            <ul>
-              <li><a href="#" data-soon>온누리시청</a></li>
-              <li><a href="#" data-soon>온누리 청년 일자리 포털</a></li>
-              <li><a href="#" data-soon>온누리 청년 주거 안내</a></li>
-              <li><a href="#" data-soon>온누리시 평생학습관</a></li>
-            </ul>
-          </div>
+      <form class="ft_news" id="news-form" novalidate>
+        <h2>오픈 소식 받기</h2>
+        <p>입주 설명회 · 모집 일정이 나오면 가장 먼저 알려 드려요.</p>
+        <div class="news_fm">
+          <label class="blind" for="news-email">이메일</label>
+          <input id="news-email" type="email" placeholder="이메일 주소" autocomplete="email">
+          <button type="submit">구독</button>
         </div>
-      </div>
+      </form>
     </div>
-    <dl class="ft_dl">
-      <div><dt>주소</dt><dd>(41920) 온누리시 중구 청년대로 120, 온누리청년허브 3층</dd></div>
-      <div><dt>팩스</dt><dd class="txt_num">053-000-1201</dd></div>
-      <div><dt>이메일</dt><dd>youth@onnuri.example</dd></div>
-      <div><dt>센터장</dt><dd>한도윤</dd></div>
-    </dl>
     <div class="ft_btm">
       <ul class="ft_links">
-        <li><a class="is_key" href="#" data-soon>개인정보처리방침</a></li>
         <li><a href="#" data-soon>이용약관</a></li>
-        <li><a href="#" data-soon>이메일무단수집거부</a></li>
+        <li><a class="is_bold" href="#" data-soon>개인정보처리방침</a></li>
         <li><a href="#" data-soon>오시는 길</a></li>
       </ul>
-      <p class="ft_copy">© 2026 Onnuri Youth Policy Center. 화면 시안이며 기관명과 정보는 모두 가상입니다.</p>
+      <p>© 2026 새봄창업타운 · 화면 시안이며 기관명과 정보는 모두 가상입니다.</p>
     </div>
   </div>
 </footer>
 
-<button class="to_top" type="button" aria-label="맨 위로">
-  <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14.5V3.5M4 8.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<button class="to_top" type="button">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>TOP</span><span class="blind"> 맨 위로</span>
 </button>
+<%@ include file="/jsp/sian_8/include/consult-modal.jsp" %>
 
 <%-- 시안 목록으로 돌아가기 (테스트용, 실제 사이트에는 넣지 않음 · 스타일 css/common/sian-tools.css) --%>
 <nav class="sian_tool" aria-label="시안 확인 도구">

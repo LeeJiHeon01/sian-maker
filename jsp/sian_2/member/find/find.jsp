@@ -1,70 +1,68 @@
+<%-- 시안 2 아이디 · 비밀번호 찾기 : 가입할 때 쓴 휴대전화 번호로 찾습니다. (tools/build_sian_2.py 가 만든다) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- 시안 2 서브 · 아이디 · 비밀번호 찾기 — 머리(.sub_hero) · 옆 메뉴(.snb) 틀은 모든 서브 화면이 같다. 틀을 바꾸면 전부 같이 바꾼다 --%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <%@ include file="/jsp/sian_2/include/head.jsp" %>
-  <title>아이디 · 비밀번호 찾기 | 한결 AI 교육센터</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/sub.css">
-  <script src="${pageContext.request.contextPath}/js/sian_2/member/find/find.js" defer></script>
+<%@ include file="/jsp/sian_2/include/head.jsp" %>
+<title>아이디 · 비밀번호 찾기 | 가람시 평생학습관</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/sub.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/board.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/member.css">
+<script defer src="${pageContext.request.contextPath}/js/sian_2/member/find/find.js"></script>
 </head>
 <body data-page="find" data-ctx="${pageContext.request.contextPath}">
-  <%@ include file="/jsp/sian_2/include/header.jsp" %>
-
-  <main id="main" class="sub">
-    <div class="sub_hero">
-      <div class="inner sub_hd">
-        <div class="sub_txt">
-          <nav class="crumb" aria-label="현재 위치"><ol><li><a href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13H10V9.5H6V13H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="blind">홈</span></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/login/login.jsp">회원</a></li><li><span aria-current="page">아이디 · 비밀번호 찾기</span></li></ol></nav>
-          <h1 class="sub_tit" data-sub-tit>아이디 · 비밀번호 찾기</h1>
-          <p class="sub_desc">가입할 때 쓴 휴대전화로 찾을 수 있어요.</p>
-        </div>
-        <div class="sub_util">
-          <button type="button" data-sub="print" aria-label="이 화면 인쇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17.5H4.5v-7A1.5 1.5 0 016 9h12a1.5 1.5 0 011.5 1.5v7H17M7 14.5h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
-          <button type="button" data-sub="copy" aria-label="이 화면 주소 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-        </div>
-      </div>
-    </div>
-
-    <div class="inner sub_wrap">
-      <div class="snb">
-        <nav class="snb_box" aria-label="회원 메뉴">
-          <p class="snb_tit" aria-hidden="true">회원</p>
-          <ul class="snb_list"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/login/login.jsp">로그인<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/join/joinForm.jsp">회원가입<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/find/find.jsp" aria-current="page">아이디 · 비밀번호 찾기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
-        </nav>
-        <div class="snb_help">
-          <p class="snb_htit">수강 상담</p>
-          <a class="snb_tel txt_num" href="tel:031-555-0240">031-555-0240</a>
-          <p>평일 09:00 – 21:00<br>토 09:00 – 13:00</p>
-        </div>
-      </div>
-      <div class="sub_main">
-        <div class="card_frm find">
-          <div class="tabs tabs_pill" role="tablist" aria-label="찾을 것">
-            <button class="tab" type="button" role="tab" id="tab-id" aria-controls="panel-id" aria-selected="true">아이디 찾기</button>
-            <button class="tab" type="button" role="tab" id="tab-pw" aria-controls="panel-pw" aria-selected="false" tabindex="-1">비밀번호 찾기</button>
-          </div>
-          <div role="tabpanel" id="panel-id" aria-labelledby="tab-id" tabindex="0">
-            <form class="frm" id="fi-form" novalidate>
-              <div class="frm_row"><label class="frm_lbl" for="fi-name">이름<span class="req" aria-hidden="true">*</span></label><input class="input" id="fi-name" required data-name="이름" autocomplete="name"><p class="frm_err" aria-live="polite"></p></div>
-              <div class="frm_row"><label class="frm_lbl" for="fi-phone">휴대전화<span class="req" aria-hidden="true">*</span></label><input class="input txt_num" id="fi-phone" type="tel" required data-name="휴대전화" data-check="phone" autocomplete="tel" placeholder="010-1234-5678"><p class="frm_err" aria-live="polite"></p></div>
-              <button class="btn btn_pri" type="submit">아이디 찾기</button>
-            </form>
-            <p class="find_res" data-fi-res aria-live="polite" hidden></p>
-          </div>
-          <div role="tabpanel" id="panel-pw" aria-labelledby="tab-pw" tabindex="0" hidden>
-            <form class="frm" id="fp-form" novalidate>
-              <div class="frm_row"><label class="frm_lbl" for="fp-id">아이디<span class="req" aria-hidden="true">*</span></label><input class="input" id="fp-id" required data-name="아이디" autocomplete="username"><p class="frm_err" aria-live="polite"></p></div>
-              <div class="frm_row"><label class="frm_lbl" for="fp-phone">휴대전화<span class="req" aria-hidden="true">*</span></label><input class="input txt_num" id="fp-phone" type="tel" required data-name="휴대전화" data-check="phone" autocomplete="tel" placeholder="010-1234-5678"><p class="frm_err" aria-live="polite"></p></div>
-              <button class="btn btn_pri" type="submit">임시 비밀번호 받기</button>
-            </form>
-            <p class="find_res" data-fp-res aria-live="polite" hidden></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <%@ include file="/jsp/sian_2/include/footer.jsp" %>
+<%@ include file="/jsp/sian_2/include/header.jsp" %>
+<main id="main_con">
+	<div class="sub_top">
+		<div class="inner sub_head">
+			<div class="sub_head_txt">
+				<nav class="location" aria-label="현재 위치"><ol><li><a href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp"><i class="icon-house" aria-hidden="true"></i><span class="sr_only">홈</span></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/login/login.jsp">회원</a></li><li aria-current="page">아이디 · 비밀번호 찾기</li></ol></nav>
+				<p class="sub_cate">회원</p>
+				<h1 class="sub_tit">아이디 · 비밀번호 찾기</h1>
+				<p class="sub_exp">가입할 때 쓴 휴대전화 번호로 찾습니다.</p>
+			</div>
+			
+		</div>
+		<div class="inner">
+			<nav class="sub_bar" aria-label="회원 메뉴 이동">
+				<a href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp" class="sub_home" aria-label="홈으로"><i class="icon-house" aria-hidden="true"></i></a>
+				<div class="sub_drop"><button type="button" class="sub_drop_btn" aria-expanded="false" aria-controls="drop_g">회원<i class="icon-chevron-down" aria-hidden="true"></i></button><ul class="sub_drop_list" id="drop_g" hidden><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/greeting/greeting.jsp">학습관 소개</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/regular/regularList.jsp">강좌 신청</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/space/space.jsp">학습 공간</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/club/clubList.jsp">학습 동아리</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/notice/noticeList.jsp">알림 마당</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/course/myCourse.jsp">마이페이지</a></li></ul></div>
+				<div class="sub_drop"><button type="button" class="sub_drop_btn" aria-expanded="false" aria-controls="drop_s">아이디 · 비밀번호 찾기<i class="icon-chevron-down" aria-hidden="true"></i></button><ul class="sub_drop_list" id="drop_s" hidden><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/login/login.jsp" data-menu="login">로그인</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/join/join.jsp" data-menu="join">회원가입</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/find/find.jsp" data-menu="find">아이디 · 비밀번호 찾기</a></li></ul></div>
+				<div class="sub_tools">
+					<button type="button" class="btn btn-icon" data-print aria-label="이 화면 인쇄"><i class="icon-printer" aria-hidden="true"></i></button>
+					<button type="button" class="btn btn-icon" data-copy-url aria-label="이 화면 주소 복사"><i class="icon-link" aria-hidden="true"></i></button>
+				</div>
+			</nav>
+		</div>
+	</div>
+	<div class="sub_con">
+		<div class="inner">
+			<div class="member_box">
+				<div class="find_tab" role="tablist" aria-label="찾을 것 고르기" id="find_tab">
+					<button type="button" role="tab" id="ft_id" aria-controls="fp_id" aria-selected="true" data-tab="id">아이디 찾기</button>
+					<button type="button" role="tab" id="ft_pw" aria-controls="fp_pw" aria-selected="false" tabindex="-1" data-tab="pw">비밀번호 찾기</button>
+				</div>
+				<div role="tabpanel" id="fp_id" aria-labelledby="ft_id">
+					<form id="find_id_form" class="member_form" novalidate>
+						<div class="form_group"><label for="fi_name" class="form_label">이름</label><input type="text" id="fi_name" class="form_control" required></div>
+						<div class="form_group"><label for="fi_phone" class="form_label">휴대전화</label><input type="tel" id="fi_phone" class="form_control" required data-check="phone" placeholder="010-0000-0000"></div>
+						<button type="submit" class="btn btn-primary btn_submit">아이디 찾기</button>
+					</form>
+					<div class="find_result" id="id_result" hidden aria-live="polite"><p>가입한 아이디</p><strong>lear*****01</strong><p>2024.03.02 가입</p><a href="${pageContext.request.contextPath}/jsp/sian_2/member/login/login.jsp" class="btn btn-primary sm">로그인</a></div>
+				</div>
+				<div role="tabpanel" id="fp_pw" aria-labelledby="ft_pw" hidden>
+					<form id="find_pw_form" class="member_form" novalidate>
+						<div class="form_group"><label for="fp_uid" class="form_label">아이디</label><input type="text" id="fp_uid" class="form_control" required></div>
+						<div class="form_group"><label for="fp_phone" class="form_label">휴대전화</label><input type="tel" id="fp_phone" class="form_control" required data-check="phone" placeholder="010-0000-0000"></div>
+						<button type="submit" class="btn btn-primary btn_submit">임시 비밀번호 받기</button>
+					</form>
+					<div class="find_result" id="pw_result" hidden aria-live="polite"><p>입력한 번호로 임시 비밀번호를 보냈습니다.</p><strong>010-****-7730</strong><p>로그인한 뒤 바로 바꿔 주세요.</p><a href="${pageContext.request.contextPath}/jsp/sian_2/member/login/login.jsp" class="btn btn-primary sm">로그인</a></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</main>
+<%@ include file="/jsp/sian_2/include/confirm.jsp" %>
+<%@ include file="/jsp/sian_2/include/footer.jsp" %>
 </body>
 </html>

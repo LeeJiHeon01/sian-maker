@@ -1,292 +1,212 @@
+<%-- 시안 2 메인 : 사진 탭 비주얼 → 떠오른 바로가기 → 강좌 카드 → 맞춤 찾기 → 원데이(진한 띠) → 공간 사진 → 동아리 → 현장 소식 → 알림 + 채운 판 → 오시는 길 --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <%@ include file="/jsp/sian_2/include/head.jsp" %>
-  <title>한결 AI 교육센터 | 시민 AI · 코딩 교육</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/home.css">
-  <script src="${pageContext.request.contextPath}/js/sian_2/home.js" defer></script>
+<%@ include file="/jsp/sian_2/include/head.jsp" %>
+<title>가람시 평생학습관</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_2/main.css">
+<script defer src="${pageContext.request.contextPath}/js/sian_2/main.js"></script>
 </head>
-<body data-page="home" data-ctx="${pageContext.request.contextPath}">
-  <%@ include file="/jsp/sian_2/include/header.jsp" %>
+<body data-page="main" data-ctx="${pageContext.request.contextPath}">
+<%@ include file="/jsp/sian_2/include/header.jsp" %>
+<main id="main_con">
 
-  <main id="main">
-    <h1 class="blind">한결 AI 교육센터 — 시민 누구나 듣는 AI · 코딩 교육</h1>
+	<section class="main_visual" aria-labelledby="visual_tit">
+		<div class="inner visual_board">
+			<div class="visual_txt">
+				<p class="visual_badge"><b>D-27</b>2027년 1학기 수강 신청 1월 6일(수) 10시</p>
+				<h1 id="visual_tit" class="visual_tit">가람시민이 저녁과 주말에<br><em>배우러 오는</em> 동네 학습관</h1>
+				<p class="visual_exp">정규 강좌 41개 · 원데이 특강 · 세미나실과 공작실 대관 · 학습 동아리 12곳</p>
+				<div class="visual_btns">
+					<a href="${pageContext.request.contextPath}/jsp/sian_2/course/regular/regularList.jsp" class="btn btn-primary">정규 강좌 보기<span class="btn_arw"><i class="icon-arrow-right" aria-hidden="true"></i></span></a>
+					<a href="${pageContext.request.contextPath}/jsp/sian_2/space/rental/rentalForm.jsp" class="btn btn-line-dark">공간 대관하기</a>
+				</div>
+				<div class="visual_tabs" id="visual_tabs" role="tablist" aria-label="학습관에서 할 수 있는 것">
+					<button type="button" role="tab" id="vt_1" aria-controls="vp_1" aria-selected="true"><i class="icon-pencil-line" aria-hidden="true"></i>강좌</button>
+					<button type="button" role="tab" id="vt_2" aria-controls="vp_2" aria-selected="false" tabindex="-1"><i class="icon-door-open" aria-hidden="true"></i>공간</button>
+					<button type="button" role="tab" id="vt_3" aria-controls="vp_3" aria-selected="false" tabindex="-1"><i class="icon-users" aria-hidden="true"></i>동아리</button>
+				</div>
+			</div>
+			<div class="visual_photo">
+				<div role="tabpanel" id="vp_1" aria-labelledby="vt_1">
+					<div class="visual_img"><img src="${pageContext.request.contextPath}/img/sian_2/hero-class.jpg" alt="수강생들이 긴 책상에 둘러앉아 그림을 그리는 수업 장면" width="1800" height="1200"></div>
+					<div class="visual_cap"><span class="cap_num"><b>D-3</b><small>마감</small></span><span><span class="cate">생활 기술 · 1층 공작실</span><strong>생활 목공 기초 — 도마와 수납함 만들기</strong><p>매주 수 19:00 · 12명 중 4석 남음</p></span></div>
+				</div>
+				<div role="tabpanel" id="vp_2" aria-labelledby="vt_2" hidden>
+					<div class="visual_img"><img src="${pageContext.request.contextPath}/img/sian_2/hero-library.jpg" alt="큰 유리창 앞에 책장과 둥근 탁자가 놓인 밝은 열람 공간" width="1800" height="1200" loading="lazy"></div>
+					<div class="visual_cap"><span class="cap_num"><b>6</b><small>곳</small></span><span><span class="cate">학습 공간</span><strong>세미나실부터 120석 소강당까지</strong><p>이용일 3일 전까지 신청 · 등록 동아리 50% 감면</p></span></div>
+				</div>
+				<div role="tabpanel" id="vp_3" aria-labelledby="vt_3" hidden>
+					<div class="visual_img"><img src="${pageContext.request.contextPath}/img/sian_2/hero-pottery.jpg" alt="물레 위에서 흙을 빚는 손과 도구" width="1800" height="1200" loading="lazy"></div>
+					<div class="visual_cap"><span class="cap_num"><b>12</b><small>곳</small></span><span><span class="cate">학습 동아리</span><strong>배운 것을 이어 가는 수강생 모임</strong><p>12월 12일(토) 13:30 동아리 발표회 · 4층 소강당</p></span></div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-    <%-- 1. 메인 비주얼: 민트 바탕 2단 (왼쪽 문구, 오른쪽 사진). 페이드 + 자동 넘김 + 정지 버튼 --%>
-    <section class="hero" aria-roledescription="carousel" aria-label="주요 안내">
-      <div class="inner">
-        <div class="swiper hero_sw">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide hero_sl">
-              <div class="hero_text">
-                <p class="hero_kick"><span class="st st_ok">12월 과정 접수 중</span></p>
-                <h2 class="hero_tit">AI, 오늘 처음이어도<br>괜찮아요</h2>
-                <p class="hero_desc">챗봇에게 질문하는 법부터 일상 문서 쓰기까지. 한결시민이라면 수강료 없이 6주 만에 손에 익힙니다.</p>
-                <div class="hero_cta">
-                  <a class="btn btn_pri" href="#courses">모집 중인 과정 보기 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                  <a class="btn btn_line" href="#apply">바로 신청</a>
-                </div>
-              </div>
-              <figure class="hero_fig">
-                <img src="${pageContext.request.contextPath}/img/news/workshop.jpg" alt="실습실에서 수강생들이 노트북을 펴 놓고 함께 화면을 보고 있다." width="1200" height="900" fetchpriority="high">
-                <figcaption class="hero_chip"><b class="txt_num">12.02 개강</b><span>생성형 AI 첫걸음 · 정원 24명</span></figcaption>
-              </figure>
-            </div>
-            <div class="swiper-slide hero_sl">
-              <div class="hero_text">
-                <p class="hero_kick"><span class="st st_few">마감 임박 · 1자리</span></p>
-                <h2 class="hero_tit">퇴근 후 토요일 3시간,<br>파이썬으로 일 줄이기</h2>
-                <p class="hero_desc">엑셀 합치기, 메일 일괄 발송처럼 매달 반복하는 일을 직접 자동화해 봅니다. 회사 노트북으로 그대로 따라 할 수 있어요.</p>
-                <div class="hero_cta">
-                  <a class="btn btn_pri" href="#apply" data-pick="2">이 과정 신청하기 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                  <a class="btn btn_line" href="${pageContext.request.contextPath}/jsp/sian_2/course/course/courseDetail.jsp?id=2#plan">커리큘럼</a>
-                </div>
-              </div>
-              <figure class="hero_fig">
-                <img src="${pageContext.request.contextPath}/img/equipment/laptop.jpg" alt="책상 위에 코드 편집 화면이 열린 노트북이 놓여 있다." width="1200" height="900" loading="lazy">
-                <figcaption class="hero_chip"><b class="txt_num">12.06 개강</b><span>파이썬 업무 자동화 · 8회</span></figcaption>
-              </figure>
-            </div>
-            <div class="swiper-slide hero_sl">
-              <div class="hero_text">
-                <p class="hero_kick"><span class="st st_ok">60세 이상 · 4회 과정</span></p>
-                <h2 class="hero_tit">휴대폰에 말로 묻고<br>병원 예약까지</h2>
-                <p class="hero_desc">어르신 스마트폰 AI 비서 교실. 큰 글씨 교재와 보조 강사가 함께해서 천천히, 끝까지 따라올 수 있습니다.</p>
-                <div class="hero_cta">
-                  <a class="btn btn_pri" href="#apply" data-pick="3">이 과정 신청하기 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                  <a class="btn btn_line" href="tel:031-555-0240">전화로 신청 031-555-0240</a>
-                </div>
-              </div>
-              <figure class="hero_fig">
-                <img src="${pageContext.request.contextPath}/img/facility/seminar-room.jpg" alt="창가에 긴 책상이 놓인 밝은 세미나실." width="1200" height="900" loading="lazy">
-                <figcaption class="hero_chip"><b class="txt_num">12.03 개강</b><span>매주 수요일 오후 2시</span></figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-        <div class="hero_ctrl">
-          <p class="hero_cnt txt_num" aria-hidden="true"><b data-current>01</b> / <span data-total>03</span></p>
-          <div class="hero_bar" aria-hidden="true"><span></span></div>
-          <button class="rnd_btn" type="button" data-hero="prev" aria-label="이전 안내"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="rnd_btn" type="button" data-hero="toggle" aria-label="자동 넘김 정지">
-            <svg class="ic_pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 4.5v9M11.5 4.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <svg class="ic_play" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 4.5l7 4.5-7 4.5z" fill="currentColor"/></svg>
-          </button>
-          <button class="rnd_btn" type="button" data-hero="next" aria-label="다음 안내"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-      </div>
-    </section>
+	<section class="main_quick" aria-labelledby="quick_tit">
+		<div class="inner">
+			<h2 id="quick_tit" class="sr_only">자주 찾는 메뉴</h2>
+			<ul class="quick_list">
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/regular/regularList.jsp"><i class="icon-pencil-line" aria-hidden="true"></i><strong>수강 신청<i class="icon-arrow-right" aria-hidden="true"></i></strong><span>1학기 1.6(수) 시작 · D-27</span></a></li>
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/oneday/onedayList.jsp"><i class="icon-calendar-days" aria-hidden="true"></i><strong>이번 달 일정<i class="icon-arrow-right" aria-hidden="true"></i></strong><span>12월 강좌 · 행사 23건</span></a></li>
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/status/rentalStatus.jsp"><i class="icon-door-open" aria-hidden="true"></i><strong>공간 대관<i class="icon-arrow-right" aria-hidden="true"></i></strong><span>오늘 빈 시간 11타임</span></a></li>
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/club/clubList.jsp"><i class="icon-users" aria-hidden="true"></i><strong>동아리 찾기<i class="icon-arrow-right" aria-hidden="true"></i></strong><span>회원 모집 중 6곳</span></a></li>
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/course/myCourse.jsp"><i class="icon-clipboard-list" aria-hidden="true"></i><strong>수강 내역<i class="icon-arrow-right" aria-hidden="true"></i></strong><span>로그인 뒤 확인</span></a></li>
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/faq/faq.jsp"><i class="icon-message-circle-question" aria-hidden="true"></i><strong>자주 묻는 질문<i class="icon-arrow-right" aria-hidden="true"></i></strong><span>환불 · 대관 · 감면</span></a></li>
+			</ul>
+		</div>
+	</section>
 
-    <%-- 2. 바로가기 --%>
-    <nav class="qk" aria-label="바로가기">
-      <div class="inner">
-        <ul class="qk_list">
-          <li data-reveal><a class="qk_link" href="${pageContext.request.contextPath}/jsp/sian_2/course/course/courseList.jsp">
-            <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="qi_fill" cx="21" cy="21" r="13"/><circle class="qi_line" cx="21" cy="21" r="13"/><path class="qi_accent" d="M30.5 30.5L41 41"/><path class="qi_accent" d="M16 21h10M21 16v10"/></svg></span>
-            <span class="qk_lbl">과정 찾기</span><span class="qk_sub">대상 · 수준별</span>
-          </a></li>
-          <li data-reveal data-reveal-delay="1"><a class="qk_link" href="#apply">
-            <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="qi_fill" x="10" y="6" width="28" height="36" rx="5"/><rect class="qi_line" x="10" y="6" width="28" height="36" rx="5"/><path class="qi_line" d="M17 16h14M17 23h9"/><path class="qi_accent" d="M18 32l4 4 9-9"/></svg></span>
-            <span class="qk_lbl">수강 신청</span><span class="qk_sub">3분이면 끝</span>
-          </a></li>
-          <li data-reveal data-reveal-delay="2"><a class="qk_link" href="${pageContext.request.contextPath}/jsp/sian_2/mypage/course/myCourseList.jsp">
-            <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="qi_fill" x="6" y="10" width="36" height="24" rx="4"/><rect class="qi_line" x="6" y="10" width="36" height="24" rx="4"/><path class="qi_line" d="M16 40h16M24 34v6"/><path class="qi_accent" d="M21 17.5v9l7-4.5z"/></svg></span>
-            <span class="qk_lbl">내 강의실</span><span class="qk_sub">출석 · 자료</span>
-          </a></li>
-          <li data-reveal data-reveal-delay="3"><a class="qk_link" href="${pageContext.request.contextPath}/jsp/sian_2/learn/cert/certList.jsp">
-            <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="qi_fill" x="7" y="8" width="34" height="26" rx="4"/><rect class="qi_line" x="7" y="8" width="34" height="26" rx="4"/><path class="qi_line" d="M14 16h14M14 22h9"/><circle class="qi_accent" cx="33" cy="30" r="6"/><path class="qi_accent" d="M30 35l-2 7 5-3 5 3-2-7"/></svg></span>
-            <span class="qk_lbl">수료증 발급</span><span class="qk_sub">PDF 바로 받기</span>
-          </a></li>
-          <li data-reveal data-reveal-delay="4"><a class="qk_link" href="${pageContext.request.contextPath}/jsp/sian_2/learn/laptop/laptopForm.jsp">
-            <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="qi_fill" x="8" y="12" width="32" height="20" rx="3"/><rect class="qi_line" x="8" y="12" width="32" height="20" rx="3"/><path class="qi_line" d="M4 36h40"/><path class="qi_accent" d="M19 20l-3 2 3 2M29 20l3 2-3 2M25.5 18.5l-3 7"/></svg></span>
-            <span class="qk_lbl">노트북 대여</span><span class="qk_sub">수강생 무료</span>
-          </a></li>
-          <li data-reveal data-reveal-delay="4"><a class="qk_link" href="#faq-title">
-            <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="qi_fill" d="M8 12a4 4 0 014-4h24a4 4 0 014 4v16a4 4 0 01-4 4H22l-8 7v-7h-2a4 4 0 01-4-4z"/><path class="qi_line" d="M8 12a4 4 0 014-4h24a4 4 0 014 4v16a4 4 0 01-4 4H22l-8 7v-7h-2a4 4 0 01-4-4z"/><path class="qi_accent" d="M20 16.5a4 4 0 117 2.7c-1.4 1-3 1.8-3 3.8"/><circle class="qi_dot" cx="24" cy="27" r="1.8"/></svg></span>
-            <span class="qk_lbl">자주 묻는 질문</span><span class="qk_sub">처음이라면</span>
-          </a></li>
-        </ul>
-      </div>
-    </nav>
+	<section class="main_course" aria-labelledby="course_tit">
+		<div class="inner course_slider" data-slider data-per="3">
+			<div class="sec_head">
+				<div>
+					<p class="sec_eyebrow">2027년 1학기 정규 강좌</p>
+					<h2 id="course_tit" class="main_tit">지금 신청할 수 있는 <em>정규 강좌</em></h2>
+					<p class="main_exp">10주 안팎으로 이어지는 강좌입니다. 한 학기에 세 개까지 신청할 수 있습니다.</p>
+				</div>
+				<div class="sec_tools">
+					<button type="button" class="btn btn-icon" data-slider-prev aria-label="이전 강좌"><i class="icon-arrow-left" aria-hidden="true"></i></button>
+					<button type="button" class="btn btn-icon" data-slider-next aria-label="다음 강좌"><i class="icon-arrow-right" aria-hidden="true"></i></button>
+					<a href="${pageContext.request.contextPath}/jsp/sian_2/course/regular/regularList.jsp" class="link_more">전체 강좌<span class="btn_arw"><i class="icon-arrow-right" aria-hidden="true"></i></span></a>
+				</div>
+			</div>
+			<div class="swiper"><div class="swiper-wrapper" id="course_slides"></div></div>
+			<div class="slider_bar"><div class="slider_dots" data-slider-pages data-dot></div></div>
+		</div>
+	</section>
 
-    <%-- 3. 모집 중인 과정 --%>
-    <section class="sec crss" id="courses" aria-labelledby="courses-title">
-      <div class="inner">
-        <div class="sec_head" data-reveal>
-          <div>
-            <h2 class="sec_tit" id="courses-title">지금 모집 중인 <em>과정</em></h2>
-            <p class="sec_desc">12월 개강 과정을 접수하고 있어요. 한결시 거주 · 재직 · 재학자는 수강료가 없습니다.</p>
-          </div>
-          <div class="sec_side">
-            <div class="sl_ctrl" data-target="course-rail">
-              <p class="sl_cnt" aria-hidden="true"><b data-current>01</b><span>/</span><span data-total>01</span></p>
-              <button class="rnd_btn" type="button" data-prev aria-label="이전 과정"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="rnd_btn" type="button" data-next aria-label="다음 과정"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            </div>
-          </div>
-        </div>
-        <div class="crss_flt" data-reveal data-reveal-delay="1">
-          <div class="chips" role="group" aria-label="수준별 보기" data-course-filter>
-            <button class="chip" type="button" aria-pressed="true" data-level="all">전체<span class="chip_cnt" data-count="all"></span></button>
-            <button class="chip" type="button" aria-pressed="false" data-level="intro">입문<span class="chip_cnt" data-count="intro"></span></button>
-            <button class="chip" type="button" aria-pressed="false" data-level="apply">활용<span class="chip_cnt" data-count="apply"></span></button>
-            <button class="chip" type="button" aria-pressed="false" data-level="pro">실무<span class="chip_cnt" data-count="pro"></span></button>
-          </div>
-          <label class="crss_save chk">
-            <input type="checkbox" data-saved-only>
-            <span class="chk_box"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            찜한 과정만 <span class="txt_num" data-saved-count>(0)</span>
-          </label>
-        </div>
-        <div data-reveal data-reveal-delay="2">
-          <div class="slider" id="course-rail" data-list="courses" aria-label="모집 중인 과정 목록" aria-busy="true">
-            <div class="swiper"><div class="swiper-wrapper"></div></div>
-            <div class="sl_prog" aria-hidden="true"><span></span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+	<section class="main_finder" aria-labelledby="finder_head">
+		<div class="inner">
+			<div class="finder_box" data-reveal>
+				<div class="finder_ask">
+					<p class="sec_eyebrow">맞춤 강좌 찾기</p>
+					<h2 id="finder_head" class="main_tit">어떤 때 배우고 싶으세요?</h2>
+					<p class="main_exp">하나를 고르면 지금 신청할 수 있는 강좌 세 개를 골라 드립니다.</p>
+					<div class="finder_pick" id="finder_pick" role="group" aria-label="나에게 맞는 조건 고르기"></div>
+				</div>
+				<div class="finder_result">
+					<h3 id="finder_tit" aria-live="polite">추천 강좌</h3>
+					<ol class="finder_list" id="finder_list"></ol>
+				</div>
+			</div>
+		</div>
+	</section>
 
-    <%-- 4. 수강 신청 (숲색 띠): 왼쪽 절차, 오른쪽 빠른 신청 폼 --%>
-    <section class="sec apply on_dark" id="apply" aria-labelledby="apply-title">
-      <div class="inner ap_grid">
-        <div class="ap_intro" data-reveal>
-          <h2 class="sec_tit" id="apply-title">신청은 <em>3분이면</em> 끝나요</h2>
-          <p class="sec_desc">회원가입 없이 휴대전화 번호만으로 신청할 수 있습니다. 정원은 접수 순서대로 채우고, 개강 5일 전에 문자로 알려드려요.</p>
-          <ol class="steps">
-            <li><b class="steps_no txt_num">1</b><div><h3>과정 고르기</h3><p>대상과 요일, 시간을 보고 하나를 고릅니다.</p></div></li>
-            <li><b class="steps_no txt_num">2</b><div><h3>신청서 작성</h3><p>이름 · 휴대전화 · 거주 구분만 입력해요.</p></div></li>
-            <li><b class="steps_no txt_num">3</b><div><h3>선정 문자 받기</h3><p>개강 5일 전, 선정 여부와 강의실을 안내합니다.</p></div></li>
-            <li><b class="steps_no txt_num">4</b><div><h3>첫 수업 출석</h3><p>노트북이 없으면 첫날 교육장에서 빌려 드려요.</p></div></li>
-          </ol>
-          <p class="ap_call">전화 신청도 받아요 <a class="txt_num" href="tel:031-555-0240">031-555-0240</a></p>
-        </div>
+	<section class="main_oneday" aria-labelledby="oneday_tit">
+		<div class="inner oneday_con">
+			<div class="oneday_head">
+				<p class="sec_eyebrow">원데이 특강</p>
+				<h2 id="oneday_tit" class="main_tit">하루 두 시간,<br><em>이번 달 특강</em></h2>
+				<p class="main_exp">신청한 순서대로 받고, 재료비는 수강료에 들어 있습니다.</p>
+				<a href="${pageContext.request.contextPath}/jsp/sian_2/course/oneday/onedayList.jsp" class="btn btn-light">특강 모두 보기<span class="btn_arw"><i class="icon-arrow-right" aria-hidden="true"></i></span></a>
+			</div>
+			<ul class="oneday_list" id="oneday_list"></ul>
+		</div>
+	</section>
 
-        <div class="apc" data-reveal data-reveal-delay="1">
-          <form class="apf" novalidate data-apply-form>
-            <h3 class="apc_tit">빠른 수강 신청</h3>
-            <div class="fld" data-field="course">
-              <label class="fld_lbl" for="ap-course">신청 과정</label>
-              <select class="input" id="ap-course" name="course" aria-describedby="ap-course-err">
-                <option value="">과정을 선택하세요</option>
-              </select>
-              <p class="fld_err" id="ap-course-err" hidden></p>
-            </div>
-            <div class="apf_row">
-              <div class="fld" data-field="name">
-                <label class="fld_lbl" for="ap-name">이름</label>
-                <input class="input" id="ap-name" name="name" type="text" autocomplete="name" placeholder="홍길동" aria-describedby="ap-name-err">
-                <p class="fld_err" id="ap-name-err" hidden></p>
-              </div>
-              <div class="fld" data-field="phone">
-                <label class="fld_lbl" for="ap-phone">휴대전화</label>
-                <input class="input txt_num" id="ap-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" aria-describedby="ap-phone-err">
-                <p class="fld_err" id="ap-phone-err" hidden></p>
-              </div>
-            </div>
-            <fieldset class="fld apf_grp" data-field="resident" aria-describedby="ap-resident-err">
-              <legend class="fld_lbl">거주 구분</legend>
-              <div class="apf_rdo">
-                <label class="chk chk_radio"><input type="radio" name="resident" value="거주"><span class="chk_box"></span>한결시 거주</label>
-                <label class="chk chk_radio"><input type="radio" name="resident" value="재직 · 재학"><span class="chk_box"></span>재직 · 재학</label>
-                <label class="chk chk_radio"><input type="radio" name="resident" value="그 외"><span class="chk_box"></span>그 외 (수강료 3만 원)</label>
-              </div>
-              <p class="fld_err" id="ap-resident-err" hidden></p>
-            </fieldset>
-            <div class="fld apf_agree" data-field="agree">
-              <label class="chk">
-                <input type="checkbox" name="agree" aria-describedby="ap-agree-err">
-                <span class="chk_box"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span>[필수] 개인정보 수집 · 이용에 동의합니다. 이름과 휴대전화는 선정 안내에만 쓰고 수료 후 1년 뒤 파기합니다. <a href="${pageContext.request.contextPath}/jsp/sian_2/help/policy/policy.jsp">전문 보기</a></span>
-              </label>
-              <p class="fld_err" id="ap-agree-err" hidden></p>
-            </div>
-            <button class="btn btn_pri apf_sbm" type="submit">신청서 제출</button>
-          </form>
+	<section class="main_space" aria-labelledby="space_tit">
+		<div class="inner">
+			<div class="sec_head">
+				<div>
+					<p class="sec_eyebrow">학습 공간 대관</p>
+					<h2 id="space_tit" class="main_tit">모임 공간, <em>오늘 비어 있는 곳</em></h2>
+					<p class="main_exp">세 명 이상 비영리 학습 모임이면 빌릴 수 있습니다.</p>
+				</div>
+				<div class="sec_tools"><a href="${pageContext.request.contextPath}/jsp/sian_2/space/status/rentalStatus.jsp" class="link_more">대관 현황<span class="btn_arw"><i class="icon-arrow-right" aria-hidden="true"></i></span></a></div>
+			</div>
+			<div class="space_mosaic" id="space_mosaic" data-reveal></div>
+		</div>
+	</section>
 
-          <div class="apd" data-apply-done hidden tabindex="-1">
-            <span class="apd_icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 24.5l7 7 13-14" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3 class="apd_tit" data-done-title>신청이 접수됐어요</h3>
-            <p class="apd_desc" data-done-desc></p>
-            <dl class="apd_sum" data-done-summary></dl>
-            <div class="apd_act">
-              <a class="btn btn_line" href="${pageContext.request.contextPath}/jsp/sian_2/apply/check/applyList.jsp">신청 내역 확인</a>
-              <button class="btn btn_pri" type="button" data-apply-again>다른 과정 신청</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+	<section class="main_club" aria-labelledby="club_tit">
+		<div class="inner">
+			<div class="sec_head">
+				<div>
+					<p class="sec_eyebrow">학습 동아리</p>
+					<h2 id="club_tit" class="main_tit">강좌가 끝나도 <em>이어지는 모임</em></h2>
+					<p class="main_exp">수강생이 만든 동아리 12곳 중 다섯 곳을 소개합니다.</p>
+				</div>
+				<div class="sec_tools"><a href="${pageContext.request.contextPath}/jsp/sian_2/club/club/clubList.jsp" class="link_more">동아리 모두 보기<span class="btn_arw"><i class="icon-arrow-right" aria-hidden="true"></i></span></a></div>
+			</div>
+			<div class="club_con">
+				<div class="club_tabs" id="club_tabs" role="tablist" aria-label="동아리 고르기" aria-orientation="vertical"></div>
+				<div class="club_panels" id="club_panels"></div>
+			</div>
+		</div>
+	</section>
 
-    <%-- 5. 교육 일정 + 공지 · FAQ --%>
-    <section class="sec sec_soft brd" id="schedule" aria-label="교육 일정과 공지">
-      <div class="inner brd_grid">
-        <div class="cal" data-reveal aria-labelledby="cal-title">
-          <div class="cal_head">
-            <h2 class="cal_tit" id="cal-title">교육 일정</h2>
-            <div class="cal_nav">
-              <button class="rnd_btn" type="button" data-cal="prev" aria-label="이전 달"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <p class="cal_mon txt_num" aria-live="polite" data-cal-month>2026년 11월</p>
-              <button class="rnd_btn" type="button" data-cal="next" aria-label="다음 달"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="btn btn_sm btn_line" type="button" data-cal="today">오늘</button>
-            </div>
-          </div>
-          <table class="cal_tbl">
-            <caption class="blind" data-cal-caption>2026년 11월 교육 일정</caption>
-            <thead>
-              <tr><th scope="col" class="is_sun">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col" class="is_sat">토</th></tr>
-            </thead>
-            <tbody data-cal-body></tbody>
-          </table>
-          <ul class="cal_lgd" aria-label="일정 구분">
-            <li><span class="dot dot_edu"></span>교육</li>
-            <li><span class="dot dot_event"></span>행사</li>
-            <li><span class="dot dot_ntc"></span>접수 · 안내</li>
-          </ul>
-          <div class="cal_list">
-            <h3 class="cal_ltit">이달의 주요 일정</h3>
-            <ul data-cal-list></ul>
-          </div>
-        </div>
+	<section class="main_news" aria-labelledby="news_tit">
+		<div class="inner">
+			<div class="sec_head">
+				<div>
+					<p class="sec_eyebrow">배움 이야기</p>
+					<h2 id="news_tit" class="main_tit">학습관 <em>현장 소식</em></h2>
+					<p class="main_exp">강좌와 동아리, 행사에서 있었던 일을 전합니다.</p>
+				</div>
+				<div class="sec_tools"><a href="${pageContext.request.contextPath}/jsp/sian_2/club/news/clubNewsList.jsp" class="link_more">소식 모두 보기<span class="btn_arw"><i class="icon-arrow-right" aria-hidden="true"></i></span></a></div>
+			</div>
+			<ul class="news_cards" id="news_cards" data-reveal></ul>
+		</div>
+	</section>
 
-        <div class="brd_side" data-reveal data-reveal-delay="1">
-          <div class="brd_head">
-            <h2 class="brd_tit">센터 소식</h2>
-            <a class="link_more" href="${pageContext.request.contextPath}/jsp/sian_2/community/notice/noticeList.jsp">전체 공지 <span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </div>
-          <ul class="ntc_list" data-board="notices" aria-busy="true"></ul>
+	<section class="main_notice" aria-labelledby="notice_head">
+		<div class="inner">
+			<h2 id="notice_head" class="sr_only">알림</h2>
+			<div class="notice_con">
+				<div class="notice_box">
+					<div class="notice_top">
+						<div class="notice_tabs" id="notice_tabs" role="tablist" aria-label="알림 고르기">
+							<button type="button" role="tab" id="nt_1" aria-controls="np_1" aria-selected="true">공지사항</button>
+							<button type="button" role="tab" id="nt_2" aria-controls="np_2" aria-selected="false" tabindex="-1">학습 자료</button>
+							<button type="button" role="tab" id="nt_3" aria-controls="np_3" aria-selected="false" tabindex="-1">자주 묻는 질문</button>
+						</div>
+						<a href="${pageContext.request.contextPath}/jsp/sian_2/community/notice/noticeList.jsp" class="btn btn-icon" aria-label="알림 더보기"><i class="icon-plus" aria-hidden="true"></i></a>
+					</div>
+					<div role="tabpanel" id="np_1" aria-labelledby="nt_1"><ul class="notice_list" id="notice_list"></ul></div>
+					<div role="tabpanel" id="np_2" aria-labelledby="nt_2" hidden><ul class="notice_list" id="data_list"></ul></div>
+					<div role="tabpanel" id="np_3" aria-labelledby="nt_3" hidden><ul class="notice_list" id="faq_list"></ul></div>
+				</div>
+				<section class="apply_board" aria-labelledby="apply_tit">
+					<p class="sec_eyebrow">수강 신청 일정</p>
+					<p class="apply_dday">D-27</p>
+					<h3 id="apply_tit">2027년 1학기 정규 강좌 수강 신청</h3>
+					<dl>
+						<div><dt>신청</dt><dd>1.6(수) 10:00 ~ 1.10(일) 18:00</dd></div>
+						<div><dt>납부</dt><dd>신청일부터 3일 안</dd></div>
+						<div><dt>개강</dt><dd>1.11(월)부터 강좌별</dd></div>
+					</dl>
+					<a href="${pageContext.request.contextPath}/jsp/sian_2/course/guide/guide.jsp" class="btn btn-light">신청 안내 보기<span class="btn_arw"><i class="icon-arrow-right" aria-hidden="true"></i></span></a>
+				</section>
+			</div>
+		</div>
+	</section>
 
-          <h2 class="brd_tit brd_faq" id="faq-title">처음 오셨나요?</h2>
-          <div class="acc" data-faq></div>
-        </div>
-      </div>
-    </section>
+	<section class="main_visit" aria-labelledby="visit_tit">
+		<div class="inner visit_con">
+			<div class="visit_map" role="img" aria-label="약도: 배움로와 가람천로가 만나는 곳 북쪽, 가람공원 옆에 학습관이 있습니다">
+				<span class="visit_road r1"><span>배움로</span></span>
+				<span class="visit_road r2"><span>가람천로</span></span>
+				<span class="visit_park"><span>가람공원</span></span>
+				<span class="visit_pin"><b><i class="icon-map-pin" aria-hidden="true"></i>가람시 평생학습관</b></span>
+			</div>
+			<div class="visit_info">
+				<p class="sec_eyebrow">오시는 길</p>
+				<h2 id="visit_tit" class="main_tit">가람역에서 걸어서 9분</h2>
+				<dl>
+					<div><dt><i class="icon-map-pin" aria-hidden="true"></i>주소</dt><dd>(12345) 가람시 배움로 48</dd></div>
+					<div><dt><i class="icon-bus" aria-hidden="true"></i>버스</dt><dd>「평생학습관 · 가람천」 정류장 — 12, 31, 31-1, 740번</dd></div>
+					<div><dt><i class="icon-train-front" aria-hidden="true"></i>지하철</dt><dd>가람역 2번 출구 680m</dd></div>
+					<div><dt><i class="icon-car" aria-hidden="true"></i>주차</dt><dd>수강생 · 대관자 3시간 무료 (2층 공사로 12.18까지 22면)</dd></div>
+				</dl>
+				<a href="${pageContext.request.contextPath}/jsp/sian_2/about/location/location.jsp" class="btn btn-primary">오시는 길 자세히<span class="btn_arw"><i class="icon-arrow-right" aria-hidden="true"></i></span></a>
+			</div>
+		</div>
+	</section>
 
-    <%-- 6. 수료생 후기 --%>
-    <section class="sec rvs" id="reviews" aria-labelledby="reviews-title">
-      <div class="inner rvs_grid">
-        <div class="rvs_intro" data-reveal>
-          <h2 class="sec_tit" id="reviews-title">수료생이 <em>직접</em> 남긴 이야기</h2>
-          <p class="sec_desc">올해 1,284명이 과정을 마쳤고, 수료 설문 만족도는 평균 4.8점(5점 만점)이었습니다.</p>
-          <div class="sl_ctrl" data-target="review-rail">
-            <p class="sl_cnt" aria-hidden="true"><b data-current>01</b><span>/</span><span data-total>01</span></p>
-            <button class="rnd_btn" type="button" data-prev aria-label="이전 후기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="rnd_btn" type="button" data-next aria-label="다음 후기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-          <a class="link_more" href="${pageContext.request.contextPath}/jsp/sian_2/community/review/reviewList.jsp">후기 전체 보기 <span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        </div>
-        <div class="rvs_rail" data-reveal data-reveal-delay="1">
-          <div class="slider" id="review-rail" data-list="reviews" aria-label="수료생 후기 목록" aria-busy="true">
-            <div class="swiper"><div class="swiper-wrapper"></div></div>
-            <div class="sl_prog" aria-hidden="true"><span></span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <%@ include file="/jsp/sian_2/include/footer.jsp" %>
-
+</main>
+<%@ include file="/jsp/sian_2/include/footer.jsp" %>
 </body>
 </html>

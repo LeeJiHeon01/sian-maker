@@ -41,7 +41,7 @@ h1,h2,h3,h4,h5,h6,p,dl,dd,figure{margin:0;}
 body.is-locked{overflow:hidden;}
 
 /* ===================== 버튼 =====================
-   .btn + 색(.btn-primary 파랑 채움 · .btn-line 흰 바탕 테두리 · .btn-danger 빨강 채움 · .btn-dark 진회색 채움 · .btn-success 초록 채움) + 크기(.btn-sm) / 아이콘은 <i class="btn-ic bx bx-이름" aria-hidden="true"></i> (색은 버튼 글자색을 따라감) */
+   .btn + 색(.btn-primary 파랑 채움 · .btn-line 흰 바탕 테두리 · .btn-danger 빨강 채움 · .btn-dark 진회색 채움 · .btn-success 초록 채움) + 크기(.btn-sm) / 아이콘은 <i class="btn-ic icon-이름" aria-hidden="true"></i> (색은 버튼 글자색을 따라감) */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:88px;height:44px;padding:0 20px;border:1px solid transparent;border-radius:5px;font-size:clamp(14px, 13.69px + 0.082vw, 15px);font-weight:700;white-space:nowrap;transition:background .2s,color .2s,border-color .2s;}
 .btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
 .btn-primary{background:var(--primary);color:#fff;}
@@ -69,7 +69,7 @@ body.is-locked{overflow:hidden;}
 .btn-sm{min-width:0;padding:0 14px;font-size:clamp(13px, 12.69px + 0.082vw, 14px);}
 .btn-ic{flex:none;font-size:18px;line-height:1;}
 @media (min-width:641px){
-  .btn:has(> .btn-ic:is(.bx-download, .bx-upload)){min-width:0;padding:0 14px;font-size:clamp(13px, 12.69px + 0.082vw, 14px);}
+  .btn:has(> .btn-ic:is(.icon-download, .icon-upload, .bx-download, .bx-upload)){min-width:0;padding:0 14px;font-size:clamp(13px, 12.69px + 0.082vw, 14px);}
 }
 .btn[hidden]{display:none;}
 

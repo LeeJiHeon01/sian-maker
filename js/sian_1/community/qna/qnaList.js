@@ -1,23 +1,18 @@
-/* qnaList.js — Q&A 목록: 비밀글은 작성자만 (시안: 알림), 검색 · 쪽 번호 */
-(function () {
-  'use strict';
-  document.addEventListener('DOMContentLoaded', () => {
-    const all = MOCK.qna;
-    const body = document.querySelector('[data-list]');
-    const list = UI.initList({
-      list: body, per: 10, cols: 6,
-      count: document.querySelector('[data-count]'), pager: document.querySelector('[data-pager]'), focus: document.querySelector('[data-count]'),
-      render: UI.qnaRow, empty: '검색 결과가 없습니다.'
-    });
-    UI.bindSearch(document.querySelector('[data-srch]'), (f, q) => {
-      list.set(all.filter(x => !q || (f === 'author' ? x.author : x.title).includes(q)).map(x => Object.assign({}, x, { q: f === 'title' ? q : '' })));
-    });
-    body.addEventListener('click', e => {
-      const a = e.target.closest('a[data-secret]');
-      if (!a) return;
-      e.preventDefault();
-      App.toast('비밀글은 작성자 본인만 볼 수 있어요. 로그인해 주세요');
-    });
-    list.set(all);
-  });
-})();
+/* 묻고 답하기 목록 : 분류 칩 · 검색 · 답변 상태 · 비공개 표시 · 질문 남기기(로그인) */
+document.addEventListener('DOMContentLoaded', function () {
+	var e = Kit.esc, ic = Kit.icon;
+	var items = App.store.get('sian1_qna', []).concat(MOCK.qna);
+	items.forEach(function (n, i) { n.no = items.length - i; });
+	UI.boardPage({
+		items: items, chips: MOCK.qnaCates, chipKey: 'cate', per: 8,
+		row: function (n, q) {
+			return '<tr><td class="m_hide">' + n.no + '</td><td class="pc_col">' + e(n.cate) + '</td>' +
+				'<td class="tit"><a href="' + UI.url('qnaDetail', { id: n.id }) + '">' + (n.secret ? ic('lock') + '<span class="sr_only">비공개</span>' : '') + '<span data-vt="item_tit">' + UI.mark(n.tit, q) + '</span></a></td>' +
+				'<td class="pc_col">' + e(n.writer) + '</td><td>' + e(n.date) + '</td>' +
+				'<td>' + (n.done ? '<span class="badge state ing">답변 완료</span>' : '<span class="badge state wait">답변 준비</span>') + '</td></tr>';
+		}
+	});
+	document.getElementById('write_btn').addEventListener('click', function (ev) {
+		if (!UI.user()) { ev.preventDefault(); App.store.set('sian1_after_login', UI.url('qnaForm')); App.toast('질문은 로그인한 뒤 남길 수 있습니다.'); setTimeout(function () { location.href = UI.url('login'); }, 700); }
+	});
+});

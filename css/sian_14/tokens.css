@@ -1,0 +1,119 @@
+/* ==========================================================
+   tokens.css — 시안 14 (한빛시 청년창업지원센터 · "청록 창업 계단") · DESIGN-sian_14.md
+   따뜻한 흰 바탕 위 짙은 청록 하나로 이끈다. 마감 임박은 벽돌 주황 글자로만 짧게.
+   색·폰트·간격·라운드·그림자는 여기 있는 변수만 사용한다.
+   ========================================================== */
+:root {
+  --sl-pager: dots;         /* 카드 슬라이드 위치: 세로 눈금 (components.css .sl_pg_dots) */
+  --bp-gnb: 1281;           /* 이 너비(px)부터 데스크톱 메뉴. core.js가 읽는다 (숫자만) */
+
+  /* ---------- Colors ---------- */
+  --color-brand-900: #062b28;   /* 교육 띠 · 푸터 판 */
+  --color-brand-800: #0a3d38;
+  --color-primary: #0c5a52;     /* 짙은 청록 — 주요 버튼 · 링크 · 선택 (흰 글자 7.9:1) */
+  --color-primary-active: #094a43;
+  --color-primary-soft: #e3f1ee;
+  --color-primary-line: #b5dad2;
+  --color-primary-text: #0c5a52;
+  --color-accent: #8fd9c8;      /* 짙은 바탕 위 강조 글자 · 선 */
+  --color-hot: #b5481f;         /* 마감 임박 글자 (흰 바탕 5.3:1) */
+  --color-hot-soft: #fbebe3;
+  --color-on-primary: #ffffff;
+  --color-on-fill: #ffffff;
+  --color-canvas: #faf9f6;
+  --color-canvas-soft: #eef3f1;
+  --color-surface: #ffffff;
+  --color-ink: #14201e;
+  --color-ink-secondary: #34433f;
+  --color-ink-muted: #56655f;   /* 바탕 5.9:1 */
+  --color-ink-faint: #8c9a96;   /* 장식 · 비활성 전용 */
+  --color-hairline: #e1e6e3;
+  --color-input-border: #c3ccc8;
+  --color-footer: #062b28;
+  --color-footer-ink: rgba(255, 255, 255, 0.76);
+  --color-success: #187047;
+  --color-warning: #8a5a00;
+  --color-danger: #c0301f;
+  --color-danger-soft: #fde8e6;
+
+  --color-on-dark-muted: rgba(255, 255, 255, 0.78);
+  --color-on-dark-line: rgba(255, 255, 255, 0.2);
+  --color-on-dark-fill: rgba(255, 255, 255, 0.1);
+  --color-scrim: rgba(6, 43, 40, 0.58);
+  --color-photo-shade: rgba(6, 43, 40, 0.66);   /* 사진 위 글자 받침 */
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --text-display: 800 58px/1.2 var(--font-sans);
+  --text-heading-1: 800 36px/1.28 var(--font-sans);
+  --text-heading-2: 700 26px/1.34 var(--font-sans);
+  --text-heading-3: 700 20px/1.4 var(--font-sans);
+  --text-title: 700 17px/1.45 var(--font-sans);
+  --text-body-lg: 400 18px/1.7 var(--font-sans);
+  --text-body-md: 400 16px/1.7 var(--font-sans);
+  --text-body-sm: 400 15px/1.6 var(--font-sans);
+  --text-button: 700 15px/1.4 var(--font-sans);
+  --text-caption: 500 13px/1.5 var(--font-sans);
+  --text-eyebrow: 700 15px/1.4 var(--font-sans);
+
+  --tracking-display: -2px;
+  --tracking-heading-1: -1.2px;
+  --tracking-heading-2: -0.7px;
+  --tracking-heading-3: -0.4px;
+
+  /* ---------- Radius (둥근 편 · 버튼은 알약) ---------- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* ---------- Spacing ---------- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-section: 120px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-card: 0 1px 2px rgba(6, 43, 40, 0.05), 0 10px 28px rgba(6, 43, 40, 0.08);
+  --shadow-lift: 0 2px 8px rgba(6, 43, 40, 0.08), 0 24px 52px rgba(6, 43, 40, 0.18);
+
+  /* ---------- Layout ---------- */
+  --container-max: 1360px;
+  --container-gutter: 32px;
+  --header-main: 88px;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slide: 700ms;
+  --duration-reveal: 900ms;
+
+  /* 시안 목록 버튼 (css/common/sian-tools.css) */
+  --sian-back-bg: rgba(6, 43, 40, 0.9);
+  --sian-back-radius: 9999px;
+}
+
+@media (max-width: 1280px) {
+  :root { --header-main: 72px; }
+}
+@media (max-width: 768px) {
+  :root {
+    --container-gutter: 20px;
+    --space-section: 76px;
+    --text-display: 800 34px/1.26 var(--font-sans);
+    --text-heading-1: 800 27px/1.32 var(--font-sans);
+    --text-heading-2: 700 22px/1.38 var(--font-sans);
+  }
+}

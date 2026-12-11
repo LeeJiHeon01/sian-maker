@@ -174,25 +174,22 @@
     setInterval(() => { if (!paused && !hovering && !document.hidden) next(); }, 3000);
   }
 
-  /* ---------- 스크롤 등장 애니메이션 ([data-reveal]) ----------
-     나중에 JS로 그린 요소는 App.reveal(부모요소)로 다시 등록한다 */
-  let revealObserver = null;
-  function reveal(root) {
-    const scope = root || document;
-    const items = [...scope.querySelectorAll('[data-reveal]:not(.is-visible)')];
-    if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('is-visible')); return; }
-    if (!revealObserver) {
-      revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  /* ---------- 스크롤 등장 애니메이션 ([data-reveal]) ---------- */
+  function initReveal() {
+    const items = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('is-visible'));
+      return;
     }
-    items.forEach(el => revealObserver.observe(el));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach(el => io.observe(el));
   }
-  function initReveal() { reveal(document); }
 
   /* ---------- 스크롤하면 헤더에 그림자 ---------- */
   function initHeaderShadow() {
@@ -259,5 +256,5 @@
     });
   });
 
-  window.App = { store, toast, openModal, closeModal, getParam, fakeFetch, reveal };
+  window.App = { store, toast, openModal, closeModal, getParam, fakeFetch };
 })();

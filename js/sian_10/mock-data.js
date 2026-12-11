@@ -1,88 +1,100 @@
-/* js/sian_10/mock-data.js — 시안 10(한빛시 청년창업지원센터 · 청록 창업 계단) 가상 데이터 (window.MOCK). 기관 · 사람 · 연락처는 모두 가상 */
-window.MOCK = {
-  today: '2026-11-30',   // D-day 계산 기준일 (고정, 월요일)
+/* ==========================================================
+   mock-data.js — 시안 10(누리골목) 가짜 데이터
+   누리시 · 누리시상권활성화재단 · 상권 · 가게 · 사람 이름 · 연락처는 모두 가상이다.
+   날짜는 오늘 기준 며칠 뒤(+)/앞(-)으로 적어 두어 언제 열어도 접수중 · 마감임박이 살아 있게 한다.
+   ========================================================== */
+(function () {
+  'use strict';
+  const pad = n => String(n).padStart(2, '0');
+  const day = n => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
 
-  /* 지원사업 공고 — start ~ end 로 상태 계산 (ui.js UI.state) */
-  programs: [
-    { id: 1, field: '사업화', title: '2027 예비창업패키지 한빛 특화분야', amount: '사업화 자금 최대 5,000만 원', target: '예비창업자', start: '2026-11-16', end: '2026-12-03' },
-    { id: 2, field: '공간', title: '청년창업타운 2027 상반기 입주기업 모집', amount: '1인실 · 4인실 최대 2년', target: '창업 3년 이내', start: '2026-11-20', end: '2026-12-10' },
-    { id: 3, field: '사업화', title: '초기창업 시제품 제작비 지원', amount: '팀당 최대 1,500만 원', target: '창업 1년 미만', start: '2026-11-25', end: '2026-12-15' },
-    { id: 4, field: '판로', title: '청년 창업가 온라인 입점 · 상세페이지 지원', amount: '최대 300만 원', target: '창업 3년 이내', start: '2026-12-01', end: '2026-12-22' },
-    { id: 5, field: '지식재산', title: '지식재산(IP) 출원 비용 지원', amount: '특허 · 상표 최대 200만 원', target: '예비 · 초기 창업자', start: '2026-12-08', end: '2027-01-09' },
-    { id: 6, field: '사업화', title: '한빛 청년 창업 경진대회 스타트한빛', amount: '총상금 6,000만 원', target: '만 39세 이하', start: '2026-10-15', end: '2026-11-25' }
-  ],
+  window.MOCK = {
+    // 골목상권 6곳 — x, y: 히어로 지도(0~100) 위 핀 위치
+    // hourly: 06–10 · 10–14 · 14–18 · 18–22 · 22–02 시간대별 하루 평균 유동인구(명)
+    // mix: 업종 구성(%) 음식점 · 카페 · 소매 · 생활서비스
+    districts: [
+      { id: 'station', name: '누리역 먹자골목', short: '누리역', x: 30, y: 36, stores: 214, open: 96, visitors: 18420, change: 6.2,
+        top: '한식 · 주점', hourly: [1260, 3980, 2870, 6940, 3370], mix: [58, 14, 12, 16], event: '금요 야장 골목 (매주 금 18시)' },
+      { id: 'ginkgo', name: '은행나무길 공방거리', short: '은행나무길', x: 58, y: 24, stores: 76, open: 91, visitors: 6310, change: 12.8,
+        top: '공방 · 체험', hourly: [210, 1480, 2560, 1730, 330], mix: [18, 27, 33, 22], event: '공방 문 여는 날 (둘째 토)' },
+      { id: 'market', name: '누리전통시장', short: '전통시장', x: 44, y: 60, stores: 182, open: 94, visitors: 14870, change: -2.4,
+        top: '농수산 · 반찬', hourly: [2940, 5610, 4120, 1890, 310], mix: [31, 6, 52, 11], event: '장보기 배달 무료 (5만 원 이상)' },
+      { id: 'river', name: '강변 카페거리', short: '강변', x: 76, y: 52, stores: 58, open: 88, visitors: 9140, change: 9.1,
+        top: '카페 · 디저트', hourly: [380, 2210, 3970, 2160, 420], mix: [21, 54, 11, 14], event: '강변 버스킹 (주말 16시)' },
+      { id: 'youth', name: '새터 청년몰', short: '청년몰', x: 18, y: 70, stores: 34, open: 82, visitors: 3260, change: 18.5,
+        top: '소품 · 간편식', hourly: [90, 840, 1310, 880, 140], mix: [38, 15, 35, 12], event: '청년 사장님 팝업 (이번 달)' },
+      { id: 'campus', name: '누리대학로', short: '대학로', x: 64, y: 80, stores: 129, open: 93, visitors: 12650, change: 1.7,
+        top: '분식 · 생활서비스', hourly: [740, 3420, 3180, 4290, 1020], mix: [44, 19, 13, 24], event: '시험 기간 야식 할인' }
+    ],
 
-  /* 창업 단계별 추천 — type: biz 지원사업 / edu 교육 / spc 공간 / talk 상담 */
-  stages: [
-    {
-      key: 'pre', step: '01', name: '예비창업자', sub: '사업자등록 전',
-      desc: '아이디어를 사업계획으로 만들고 첫 사업화 자금을 받는 단계입니다. 만 39세 이하, 공고일 기준 사업자등록이 없으면 신청할 수 있습니다.',
-      recs: [
-        { type: 'biz', title: '2027 예비창업패키지 한빛 특화분야', meta: '최대 5,000만 원 · 12월 3일 마감' },
-        { type: 'edu', title: '창업 기초 8주 과정 12기', meta: '12월 7일 개강 · 매주 월 19시 · 무료' },
-        { type: 'edu', title: '정부지원사업 신청서 작성법', meta: '12월 5일 (토) · 온라인 · 남은 37석' },
-        { type: 'talk', title: '창업 아이디어 1:1 상담', meta: '매주 화 · 목 · 회당 50분 · 선착순' }
-      ]
-    },
-    {
-      key: 'early', step: '02', name: '창업 1년 미만', sub: '첫 제품 · 첫 고객',
-      desc: '시제품을 만들고 첫 고객을 찾는 단계입니다. 사업자등록 후 1년이 지나지 않은 만 39세 이하 대표자가 대상입니다.',
-      recs: [
-        { type: 'biz', title: '초기창업 시제품 제작비 지원', meta: '팀당 최대 1,500만 원 · 12월 15일 마감' },
-        { type: 'spc', title: '청년창업타운 2027 상반기 입주기업 모집', meta: '1인실 · 4인실 최대 2년 · 12월 10일 마감' },
-        { type: 'edu', title: '사업계획서 작성 실전 워크숍', meta: '12월 12일 (토) 10–17시 · 남은 12석' },
-        { type: 'spc', title: '영상 스튜디오 · 녹음 부스', meta: '제품 촬영 · 홍보 영상 · 회원 무료' }
-      ]
-    },
-    {
-      key: 'grow', step: '03', name: '창업 1~3년', sub: '판로 · 투자',
-      desc: '판로를 넓히고 투자 유치를 준비하는 단계입니다. 창업 3년 이내 기업은 판로 · 지식재산 · 투자 멘토링을 함께 받을 수 있습니다.',
-      recs: [
-        { type: 'biz', title: '청년 창업가 온라인 입점 · 상세페이지 지원', meta: '최대 300만 원 · 12월 1일 접수 시작' },
-        { type: 'biz', title: '지식재산(IP) 출원 비용 지원', meta: '최대 200만 원 · 12월 8일 접수 시작' },
-        { type: 'edu', title: '투자 유치 IR 피칭 클리닉', meta: '12월 16–18일 · 남은 2석' },
-        { type: 'talk', title: '투자사 오픈 오피스아워', meta: '12월 17일 15시 · 사전 신청 12팀' }
-      ]
-    }
-  ],
+    // 가게 — 히어로 검색에 쓰는 목록 (category: food · cafe · retail · service · craft)
+    stores: [
+      { name: '할매순두부', district: 'station', category: 'food', tag: '아침 7시부터 · 포장 가능' },
+      { name: '골목포차 별빛', district: 'station', category: 'food', tag: '금요 야장 참여' },
+      { name: '누리역 수제버거', district: 'station', category: 'food', tag: '1인석 있음' },
+      { name: '오늘의 원두', district: 'station', category: 'cafe', tag: '테이크아웃 전문' },
+      { name: '흙손 도자공방', district: 'ginkgo', category: 'craft', tag: '원데이 클래스' },
+      { name: '실과 바늘', district: 'ginkgo', category: 'craft', tag: '자수 · 뜨개 재료' },
+      { name: '은행잎 책방', district: 'ginkgo', category: 'retail', tag: '독립출판 · 북토크' },
+      { name: '나무결 카페', district: 'ginkgo', category: 'cafe', tag: '반려견 동반' },
+      { name: '삼대 방앗간', district: 'market', category: 'retail', tag: '참기름 · 떡' },
+      { name: '해오름 반찬', district: 'market', category: 'food', tag: '장보기 배달 가능' },
+      { name: '누리 건어물', district: 'market', category: 'retail', tag: '택배 발송' },
+      { name: '시장 국밥', district: 'market', category: 'food', tag: '새벽 6시 영업' },
+      { name: '물빛 디저트', district: 'river', category: 'cafe', tag: '강 보이는 2층' },
+      { name: '리버사이드 베이커리', district: 'river', category: 'cafe', tag: '오전 10시 빵 나옴' },
+      { name: '자전거 수리소 바퀴', district: 'river', category: 'service', tag: '공공자전거 점검' },
+      { name: '청년상회 모음', district: 'youth', category: 'retail', tag: '청년 작가 소품' },
+      { name: '한 그릇 덮밥', district: 'youth', category: 'food', tag: '1인 메뉴' },
+      { name: '새터 세탁소', district: 'youth', category: 'service', tag: '수선 당일 가능' },
+      { name: '대학로 떡볶이', district: 'campus', category: 'food', tag: '시험 기간 할인' },
+      { name: '빨래방 버블', district: 'campus', category: 'service', tag: '24시간' },
+      { name: '복사 · 제본 다함', district: 'campus', category: 'service', tag: '밤 11시까지' },
+      { name: '캠퍼스 커피', district: 'campus', category: 'cafe', tag: '공부석 많음' }
+    ],
 
-  courses: [
-    { id: 1, cat: '창업 기초', title: '창업 기초 8주 과정 12기', start: '12.07', period: '매주 월 19–21시 · 8회', place: '4층 교육장', left: 6, img: 'news/workshop.jpg' },
-    { id: 2, cat: '사업계획', title: '사업계획서 작성 실전 워크숍', start: '12.12', period: '토 10–17시 · 1회', place: '3층 세미나실', left: 12, img: 'news/office.jpg' },
-    { id: 3, cat: '투자 · IR', title: '투자 유치 IR 피칭 클리닉', start: '12.16', period: '3일 · 오후 2–5시', place: '5층 회의실 B', left: 2, img: 'news/forum.jpg' },
-    { id: 4, cat: '마케팅', title: '스마트스토어 · 상세페이지 마케팅', start: '12.09', period: '매주 수 19시 · 3회', place: '4층 교육장', left: 0, img: 'news/making.jpg' },
-    { id: 5, cat: '사업계획', title: '정부지원사업 신청서 작성법', start: '12.05', period: '토 14–17시 · 온라인', place: '실시간 화상', left: 37, img: 'facility/seminar-room.jpg' }
-  ],
+    // 소상공인 지원사업 — type: 자금 · 컨설팅 · 판로 · 교육 · 시설
+    programs: [
+      { id: 1, type: '자금', title: '골목가게 경영안정자금 이자 지원', org: '누리시 일자리경제과', benefit: '대출이자 연 2%p, 최대 2년', start: day(-12), end: day(3) },
+      { id: 2, type: '시설', title: '간판 · 출입구 경사로 개선', org: '누리시상권활성화재단', benefit: '공사비 80%, 최대 300만 원', start: day(-5), end: day(18) },
+      { id: 3, type: '판로', title: '누리장터 온라인 입점 지원', org: '누리시상권활성화재단', benefit: '상세페이지 촬영 · 수수료 6개월 면제', start: day(-2), end: day(26) },
+      { id: 4, type: '컨설팅', title: '1:1 가게 진단 컨설팅 (메뉴 · 원가)', org: '누리 소상공인지원센터', benefit: '전문가 방문 3회, 무료', start: day(-20), end: day(1) },
+      { id: 5, type: '교육', title: '사장님 배달앱 · 리뷰 관리 교실', org: '누리 소상공인지원센터', benefit: '4주 저녁반, 수료 시 홍보물 제작', start: day(4), end: day(30) },
+      { id: 6, type: '자금', title: '청년 창업 점포 임차료 지원', org: '누리시 청년정책과', benefit: '월 임차료 50%, 최대 6개월', start: day(-30), end: day(-2) },
+      { id: 7, type: '판로', title: '전통시장 공동 배송 참여 점포 모집', org: '누리전통시장 상인회', benefit: '배송비 건당 2,000원 지원', start: day(-7), end: day(9) }
+    ],
 
-  spaces: [
-    { id: 1, name: '회의실 A', floor: '5층', cap: '6인', hours: '평일 09–21시 · 토 09–17시', free: '오늘 15시 · 16시 · 19시', use: '팀 회의 · 화상 미팅', img: 'facility/conference-room.jpg' },
-    { id: 2, name: '세미나실', floor: '3층', cap: '30인', hours: '평일 09–21시', free: '오늘 09시–12시', use: '설명회 · 소규모 교육', img: 'facility/seminar-room.jpg' },
-    { id: 3, name: '영상 스튜디오', floor: '2층', cap: '4인', hours: '평일 10–21시 · 토 10–17시', free: '오늘 17시 이후', use: '제품 촬영 · 라이브 방송', img: 'facility/sound-studio.jpg' },
-    { id: 4, name: '코워킹 라운지', floor: '1층', cap: '40석', hours: '평일 09–21시', free: '예약 없이 자유석', use: '자유석 · 노트북 작업', img: 'facility/coworking.jpg' }
-  ],
+    // 골목 축제 · 이벤트 — kind: 축제 · 장터 · 공연 · 체험
+    events: [
+      { id: 1, kind: '축제', title: '누리역 겨울 야장 골목', district: 'station', place: '누리역 먹자골목 2길', start: day(5), end: day(7), time: '18:00 – 23:00', note: '포장마차 12곳 · 라이브 공연' },
+      { id: 2, kind: '체험', title: '공방 문 여는 날', district: 'ginkgo', place: '은행나무길 공방 9곳', start: day(13), end: day(13), time: '11:00 – 17:00', note: '도자 · 자수 · 가죽 무료 체험' },
+      { id: 3, kind: '장터', title: '김장 재료 반짝 장터', district: 'market', place: '누리전통시장 중앙 아케이드', start: day(1), end: day(4), time: '09:00 – 19:00', note: '배추 · 젓갈 공동 할인' },
+      { id: 4, kind: '공연', title: '강변 해 질 녘 버스킹', district: 'river', place: '강변 카페거리 수변 무대', start: day(6), end: day(7), time: '16:00 – 18:00', note: '지역 밴드 4팀' },
+      { id: 5, kind: '장터', title: '청년 사장님 팝업 마켓', district: 'youth', place: '새터 청년몰 1층 광장', start: day(-3), end: day(10), time: '12:00 – 20:00', note: '청년 점포 18곳 참여' },
+      { id: 6, kind: '축제', title: '대학로 시험 끝 야식 페스타', district: 'campus', place: '누리대학로 차 없는 거리', start: day(20), end: day(21), time: '17:00 – 22:00', note: '분식 · 야식 할인 쿠폰' }
+    ],
 
-  notices: [
-    { id: 1, kind: '중요', title: '12월 센터 휴관일 안내 (12. 25 · 12. 31 · 1. 1)', date: '2026-11-27' },
-    { id: 2, kind: '설명회', title: '2027 상반기 입주기업 모집 설명회 — 12월 4일 14시, 1층 라운지', date: '2026-11-26' },
-    { id: 3, kind: '사업', title: '예비창업패키지 한빛 특화분야 자주 묻는 질문 정리', date: '2026-11-24' },
-    { id: 4, kind: '공간', title: '공간 예약 노쇼 제한 기준 변경 — 12월부터 월 2회', date: '2026-11-20' }
-  ],
-  files: [
-    { id: 1, kind: '서식', title: '2027 예비창업패키지 사업계획서 양식', file: '사업계획서_양식.hwp', size: '186KB', date: '2026-11-16' },
-    { id: 2, kind: '안내서', title: '청년창업타운 공간 이용 안내서', file: '공간이용안내.pdf', size: '2.4MB', date: '2026-11-10' },
-    { id: 3, kind: '강의', title: '창업 기초 8주 과정 11기 강의 자료', file: '창업기초_11기.zip', size: '18.7MB', date: '2026-11-05' },
-    { id: 4, kind: '서식', title: '지식재산 출원 비용 지원 신청서', file: 'IP지원_신청서.hwp', size: '94KB', date: '2026-11-03' }
-  ],
+    // 이번 주 동네 쿠폰 — left: 남은 수량, total: 발행 수량
+    coupons: [
+      { id: 'c1', store: '오늘의 원두', district: 'station', offer: '아메리카노 1+1', cond: '평일 14시 이전', left: 38, total: 100, until: day(6) },
+      { id: 'c2', store: '흙손 도자공방', district: 'ginkgo', offer: '원데이 클래스 20%', cond: '2인 이상 예약', left: 6, total: 30, until: day(12) },
+      { id: 'c3', store: '해오름 반찬', district: 'market', offer: '3만 원 이상 3,000원', cond: '장보기 배달 포함', left: 72, total: 150, until: day(4) },
+      { id: 'c4', store: '물빛 디저트', district: 'river', offer: '조각 케이크 무료', cond: '음료 2잔 이상', left: 0, total: 50, until: day(2) },
+      { id: 'c5', store: '한 그릇 덮밥', district: 'youth', offer: '곱빼기 무료', cond: '매장 식사', left: 19, total: 60, until: day(9) },
+      { id: 'c6', store: '대학로 떡볶이', district: 'campus', offer: '세트 1,500원 할인', cond: '학생증 제시', left: 54, total: 120, until: day(15) }
+    ],
 
-  faq: [
-    { q: '만 39세 기준은 언제를 기준으로 하나요?', a: '공고일 기준 만 나이입니다. 공고일에 만 39세 이하면 신청할 수 있고, 사업 기간 중 만 40세가 되어도 지원은 끝까지 유지됩니다.' },
-    { q: '사업자등록 전인데 회의실을 예약할 수 있나요?', a: '네. 회원가입 후 예비창업자로 등록하면 회의실 · 세미나실 · 스튜디오를 하루 4시간까지 무료로 예약할 수 있습니다.' },
-    { q: '지원사업을 동시에 두 개 신청해도 되나요?', a: '사업화 자금(예비창업패키지 · 시제품 제작비)은 같은 해에 하나만 선정됩니다. 교육 · 상담 · 공간 지원은 함께 받을 수 있습니다.' },
-    { q: '신청서를 쓰다가 저장할 수 있나요?', a: '3단계 신청서는 단계마다 임시 저장됩니다. 마이페이지 > 신청 내역에서 마감 전까지 이어 쓰고 수정할 수 있습니다.' }
-  ],
-
-  orgs: [
-    { name: '한빛시 경제일자리과' }, { name: '한빛창업진흥원' }, { name: '한빛테크노파크' }, { name: '한빛신용보증재단' },
-    { name: '한빛대학교 창업지원단' }, { name: '한빛 소상공인지원센터' }, { name: '한빛 지식재산센터' }, { name: '한빛시 청년정책관' }
-  ]
-};
+    notices: [
+      { tag: '공지', title: '연말 골목상권 상품권 가맹점 추가 모집 안내', date: day(-1), isNew: true },
+      { tag: '안내', title: '누리역 먹자골목 야간 보행로 공사(12월) 통행 안내', date: day(-3), isNew: true },
+      { tag: '결과', title: '2분기 간판 개선 지원 대상 점포 선정 결과', date: day(-9) },
+      { tag: '공지', title: '상권 분석 데이터 월간 갱신 일정 변경', date: day(-15) }
+    ],
+    resources: [
+      { tag: '자료', title: '누리시 골목상권 3분기 동향 보고서 (PDF)', date: day(-6), isNew: true },
+      { tag: '양식', title: '경영안정자금 이자 지원 신청서 · 제출 서류 목록', date: day(-12) },
+      { tag: '자료', title: '배달앱 수수료 비교표 (2026년 11월 기준)', date: day(-18) },
+      { tag: '양식', title: '상인회 공동 행사 지원 사업계획서 양식', date: day(-25) }
+    ]
+  };
+})();

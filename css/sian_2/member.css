@@ -1,0 +1,63 @@
+@charset "utf-8";
+/* 시안 2 회원 (모양은 아래 "시안 2 모양") : 로그인 · 가입 · 찾기 (좁은 원고지 판 + 비밀번호 보기 · Caps Lock · 세기 막대) */
+
+.member_box {max-width: 520px; /* ok */ margin: 0 auto;}
+.member_box.wide {max-width: 840px;} /* ok */
+.member_head {margin-bottom: var(--space_32); padding-bottom: var(--space_24); border-bottom: 2px solid var(--tit_color);} /* ok */
+.member_head h2 {font-family: var(--tit_font); font-size: var(--fs_2xl); letter-spacing: -.02em;}
+.member_head p {margin-top: var(--space_8); font-size: var(--fs_sm); color: var(--txt_color);}
+.member_form .form_group + .form_group {margin-top: var(--space_20);}
+.form_label {display: block; margin-bottom: var(--space_8); font-size: var(--fs_sm); font-weight: 600; color: var(--tit_color);}
+.pw_field {position: relative;}
+.pw_field .form_control {padding-right: var(--space_48);}
+.pw_toggle {position: absolute; right: var(--space_4); top: var(--space_4); display: inline-flex; align-items: center; justify-content: center; width: var(--space_40); height: var(--space_40); color: var(--txt_mute); transition: color var(--dur_fast) var(--ease_out);}
+.pw_toggle i {font-size: var(--icon_sm);}
+.pw_toggle:hover, .pw_toggle[aria-pressed="true"] {color: var(--tit_color);}
+.caps_msg {display: flex; align-items: center; gap: var(--space_5); margin-top: var(--space_8); font-size: var(--fs_sm); color: var(--ad-warning);}
+.member_opt {display: flex; align-items: center; justify-content: space-between; gap: var(--space_12); margin-top: var(--space_16);}
+.member_links {display: flex; gap: var(--space_16); font-size: var(--fs_sm);}
+.member_links a {color: var(--txt_color); transition: color var(--dur_fast) var(--ease_out);}
+.member_links a:hover {color: var(--main_color);}
+.member_form .btn_submit {width: 100%; margin-top: var(--space_32);}
+.member_join {display: flex; align-items: center; justify-content: space-between; gap: var(--space_12); margin-top: var(--space_40); padding: var(--space_20) var(--space_24); background: var(--bg_soft);}
+.member_join p {font-size: var(--fs_sm); color: var(--txt_color);}
+.demo_note {margin-top: var(--space_16); font-size: var(--fs_xs); color: var(--txt_mute);}
+
+/* 비밀번호 세기 */
+.pw_meter {display: flex; gap: var(--space_4); margin-top: var(--space_8);}
+.pw_meter span {flex: 1 1 0; height: var(--space_4); background: var(--line_soft); transition: background-color var(--dur_base) var(--ease_out);}
+.pw_meter[data-level="1"] span:nth-child(-n+1) {background: var(--ad-danger);}
+.pw_meter[data-level="2"] span:nth-child(-n+2) {background: var(--ad-warning);}
+.pw_meter[data-level="3"] span:nth-child(-n+3) {background: var(--ad-success);}
+.pw_meter[data-level="4"] span {background: var(--ad-success);}
+.pw_level {margin-top: var(--space_4); font-size: var(--fs_xs); color: var(--txt_color);}
+
+/* 찾기 탭 */
+.find_tab {position: relative; display: flex; margin-bottom: var(--space_32); border-bottom: 1px solid var(--line_color);}
+.find_tab::after {content: ''; position: absolute; left: 0; bottom: -1px; width: var(--tab_w, 0); height: var(--bar_h); background: var(--main_color); transform: translateX(var(--tab_x, 0)); transition: transform var(--dur_slow) var(--ease_out), width var(--dur_slow) var(--ease_out);} /* ok */
+.find_tab [role="tab"] {flex: 1 1 0; padding: var(--space_16); font-size: var(--fs_md); font-weight: 600; color: var(--txt_mute); transition: color var(--dur_fast) var(--ease_out);}
+.find_tab [role="tab"][aria-selected="true"] {color: var(--tit_color);}
+.find_result {padding: var(--space_24); text-align: center; background: var(--bg_soft);}
+.find_result strong {display: block; margin-top: var(--space_8); font-size: var(--fs_xl); color: var(--tit_color); font-variant-numeric: tabular-nums;}
+.find_result p {font-size: var(--fs_sm); color: var(--txt_color);}
+.find_result .btn {margin-top: var(--space_16);}
+
+@media (max-width: 576px) {
+	.member_opt, .member_join {flex-wrap: wrap;}
+}
+
+
+/* ---------- 시안 2 모양 ---------- */
+.member_box {padding: var(--space_48); background: var(--bg_color); border: 1px solid var(--line_soft); border-radius: var(--radius_lg); box-shadow: var(--shadow_sm);}
+.member_box.wide {padding: var(--space_48) var(--space_56);}
+.member_head {border-bottom: 0; padding-bottom: 0;}
+.member_head h2 {font-weight: 800;}
+.member_join, .find_result {border-radius: var(--radius_md);}
+.pw_meter span {border-radius: var(--radius_pill);}
+.find_tab {gap: var(--space_4); padding: var(--space_4); border-bottom: 0; background: var(--bg_soft); border-radius: var(--radius_pill);}
+.find_tab::after {top: var(--space_4); bottom: auto; height: calc(100% - var(--space_8)); background: var(--bg_color); border-radius: var(--radius_pill); box-shadow: var(--shadow_sm);}
+.find_tab [role="tab"] {position: relative; z-index: 1; padding: var(--space_12); border-radius: var(--radius_pill);}
+.find_tab [role="tab"][aria-selected="true"] {color: var(--main_color);}
+@media (max-width: 576px) {
+	.member_box, .member_box.wide {padding: var(--space_28) var(--space_20);}
+}

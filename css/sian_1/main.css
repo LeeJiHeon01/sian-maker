@@ -1,0 +1,223 @@
+@charset "utf-8";
+/* 시안 1 메인 섹션 : 달력 비주얼 · 겹친 바로가기 · 대표 강좌 + 줄 목록 · 세로 머리 현황표 · 두 색 나눔 소식 · 큰 인용 이야기 */
+
+/* ---------- 비주얼 : 이번 주 강좌 달력이 주인공 ---------- */
+.main_visual {position: relative; padding: var(--space_64) 0 calc(var(--space_120) + var(--space_16)); background: var(--bg_color);}
+.main_visual::before {content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 58%; background: url("../../img/sian_1/motif_grid.svg") right top / 48px 56px; /* ok */ -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0)); mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0)); pointer-events: none;}
+.main_visual::after {content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(to bottom, rgba(var(--ad-light-rgb), 0), var(--bg_soft)); pointer-events: none;}
+.main_visual > .inner {position: relative; z-index: 1; display: flex; align-items: center; gap: clamp(32px, 5vw, 96px);} /* ok */
+.visual_txt {flex: 0 0 44%; min-width: 0;}
+.visual_eyebrow {display: inline-flex; align-items: center; gap: var(--space_10); font-size: var(--fs_sm); font-weight: 600; color: var(--main_color);}
+.visual_eyebrow::before {content: ''; width: var(--space_24); height: 2px; /* ok */ background: currentColor;}
+.visual_tit {margin-top: var(--space_20); font-family: var(--tit_font); font-size: calc(var(--fs_3xl) * .9); font-weight: 700; line-height: 1.24; letter-spacing: -.035em; color: var(--tit_color);}
+.visual_exp {margin-top: var(--space_20); font-size: var(--fs_lg); color: var(--txt_color);}
+.visual_search {display: flex; margin-top: var(--space_40); max-width: 520px; /* ok */ border-bottom: 2px solid var(--tit_color); /* ok */ transition: border-color var(--dur_fast) var(--ease_out);}
+.visual_search:focus-within {border-color: var(--main_color);}
+.visual_search input {flex: 1 1 auto; min-width: 0; height: var(--space_64); padding: 0 var(--space_4); font-size: var(--fs_lg); color: var(--txt_strong); background: transparent; border: 0; outline: 0;}
+.visual_search input::placeholder {color: var(--txt_mute);}
+.visual_search button {flex: none; display: inline-flex; align-items: center; gap: var(--space_8); padding: 0 var(--space_4) 0 var(--space_16); font-size: var(--fs_md); font-weight: 600; color: var(--tit_color); transition: color var(--dur_fast) var(--ease_out);}
+.visual_search button i {font-size: var(--icon_md);}
+.visual_search button:hover {color: var(--main_color);}
+.visual_notice {display: flex; align-items: center; flex-wrap: wrap; gap: var(--space_8) var(--space_12); margin-top: var(--space_24); font-size: var(--fs_sm); color: var(--txt_color);}
+.visual_notice strong {font-weight: 700; color: var(--txt_strong);}
+.visual_notice .badge {color: var(--txt_inv); background: var(--main_color); font-variant-numeric: tabular-nums;}
+
+.visual_cal {flex: 1 1 auto; min-width: 0; background: var(--ad-white); border: 1px solid var(--line_color); box-shadow: var(--shadow_sm);}
+.cal_head {display: flex; align-items: center; gap: var(--space_16); padding: var(--space_20) var(--space_24); border-bottom: 1px solid var(--line_soft);}
+.cal_head h2 {font-family: var(--tit_font); font-size: var(--fs_xl); letter-spacing: -.02em;}
+.cal_range {font-size: var(--fs_sm); color: var(--txt_mute); font-variant-numeric: tabular-nums;}
+.cal_ctrl {display: flex; gap: var(--space_4); margin-left: auto;}
+.cal_days {position: relative; display: flex; border-bottom: 1px solid var(--line_soft);}
+.cal_days::after {content: ''; position: absolute; left: 0; top: 0; width: var(--tab_w, 0); height: 100%; background: var(--tit_color); transform: translateX(var(--tab_x, 0)); transition: transform var(--dur_slow) var(--ease_out), width var(--dur_slow) var(--ease_out); /* ok */ z-index: 0;}
+.cal_day {position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space_4); padding: var(--space_16) var(--space_4) var(--space_12); color: var(--txt_color); transition: color var(--dur_fast) var(--ease_out);}
+.cal_day + .cal_day {border-left: 1px solid var(--line_soft);}
+.cal_dow {font-size: var(--fs_xs); font-weight: 600;}
+.cal_date {font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 700; line-height: 1.1; color: var(--tit_color); font-variant-numeric: tabular-nums; transition: color var(--dur_fast) var(--ease_out);}
+.cal_cnt {font-size: var(--fs_xs); color: var(--txt_mute); transition: color var(--dur_fast) var(--ease_out);}
+.cal_day.today .cal_dow {color: var(--main_color);}
+.cal_day[data-off] .cal_date {color: var(--txt_mute);}
+.cal_day:hover .cal_date {color: var(--main_color);}
+.cal_day[aria-selected="true"], .cal_day[aria-selected="true"] .cal_date, .cal_day[aria-selected="true"] .cal_dow {color: var(--txt_inv);}
+.cal_day[aria-selected="true"] .cal_cnt {color: var(--txt_inv_mute);}
+.cal_panels {min-height: 304px; /* ok */}
+.cal_panel {padding: var(--space_8) var(--space_24) var(--space_20);}
+.cal_list > li {display: flex; align-items: baseline; gap: var(--space_20); padding: var(--space_16) 0; border-bottom: 1px dashed var(--line_color);}
+.cal_list > li:last-child {border-bottom: 0;}
+.cal_time {flex: 0 0 auto; width: 5.5em; font-size: var(--fs_md); font-weight: 700; color: var(--txt_strong); font-variant-numeric: tabular-nums;}
+.cal_info {flex: 1 1 auto; min-width: 0;}
+.cal_info strong {display: block; font-size: var(--fs_md); font-weight: 600; color: var(--tit_color);}
+.cal_info span {display: block; margin-top: var(--space_4); font-size: var(--fs_sm); color: var(--txt_mute);}
+.cal_seat {flex: none; font-size: var(--fs_sm); color: var(--txt_color); font-variant-numeric: tabular-nums;}
+.cal_seat.full {color: var(--txt_mute); text-decoration: line-through;}
+.cal_foot {display: flex; justify-content: flex-end; padding: 0 var(--space_24) var(--space_20);}
+
+/* ---------- 바로가기 : 비주얼 아래 끝에 걸침 ---------- */
+.main_quick {position: relative; z-index: 2; margin-top: calc(var(--space_64) * -1);}
+.quick_list {display: flex; background: var(--ad-white); border: 1px solid var(--line_color); box-shadow: var(--shadow_sm);}
+.quick_list li {flex: 1 1 0; min-width: 0;}
+.quick_list li + li {border-left: 1px solid var(--line_soft);}
+.quick_list a {display: flex; flex-direction: column; gap: var(--space_16); height: 100%; padding: var(--space_24) var(--space_24) var(--space_20); color: var(--tit_color); transition: background-color var(--dur_fast) var(--ease_out), color var(--dur_fast) var(--ease_out);}
+.quick_list a > i {font-size: var(--space_30); color: var(--main_color);}
+.quick_name {display: flex; align-items: center; justify-content: space-between; gap: var(--space_8); font-size: var(--fs_md); font-weight: 700;}
+.quick_name i {font-size: var(--icon_sm); color: var(--txt_mute); transition: transform var(--dur_fast) var(--ease_out), color var(--dur_fast) var(--ease_out);}
+.quick_list a:hover .quick_name {color: var(--main_color);}
+.quick_list a:hover .quick_name i {color: var(--main_color); transform: translateX(4px); /* ok */}
+.quick_list li:first-child a {color: var(--txt_inv); background: var(--main_color);}
+.quick_list li:first-child a > i, .quick_list li:first-child .quick_name i {color: var(--txt_inv);}
+.quick_list li:first-child a:hover {background: var(--tit_color);}
+.quick_list li:first-child a:hover .quick_name {color: var(--txt_inv);}
+
+/* ---------- 모집 중인 강좌 : 대표 하나 + 줄 목록 (7:5) ---------- */
+.main_course {padding: var(--section_gap) 0 calc(var(--section_gap) * .8);}
+.main_top {display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space_24); margin-bottom: var(--space_40);}
+.course_con {display: flex; align-items: stretch; gap: var(--space_48);}
+.course_pick {position: relative; flex: 0 0 calc(58.33% - var(--space_24)); min-width: 0; display: flex; gap: var(--space_32); padding: var(--space_40) var(--space_40) var(--space_40) 0; border-top: 2px solid var(--tit_color); /* ok */}
+.pick_dday {flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space_8); margin-top: calc(var(--space_40) * -1 - var(--space_20));}
+.pick_dday strong {font-family: var(--tit_font); font-size: var(--fs_huge); font-weight: 700; line-height: .9; letter-spacing: -.05em; color: var(--main_color); font-variant-numeric: tabular-nums;}
+.pick_dday span {font-size: var(--fs_sm); font-weight: 600; color: var(--txt_strong);}
+.pick_info {flex: 1 1 auto; min-width: 0; padding-top: var(--space_8);}
+.pick_info h3 {margin-top: var(--space_8); font-family: var(--tit_font); font-size: var(--fs_2xl); letter-spacing: -.03em; line-height: 1.3;}
+.pick_exp {margin-top: var(--space_12); color: var(--txt_color);}
+.pick_dl {display: flex; flex-wrap: wrap; margin-top: var(--space_24); border-top: 1px solid var(--line_color);}
+.pick_dl > div {flex: 0 0 50%; display: flex; gap: var(--space_12); padding: var(--space_12) 0; border-bottom: 1px solid var(--line_soft);}
+.pick_dl dt {flex: 0 0 4.5em; font-size: var(--fs_sm); color: var(--txt_mute);}
+.pick_dl dd {flex: 1 1 auto; min-width: 0; font-size: var(--fs_sm); font-weight: 600; color: var(--txt_strong); font-variant-numeric: tabular-nums;}
+.pick_dl dd em {font-style: normal; color: var(--main_color);}
+.pick_btns {display: flex; flex-wrap: wrap; gap: var(--space_8); margin-top: var(--space_32);}
+
+.course_side {flex: 1 1 auto; min-width: 0; border-top: 1px solid var(--line_color);}
+.course_list > li {border-bottom: 1px solid var(--line_soft);}
+.course_list a {display: flex; align-items: center; gap: var(--space_16); padding: var(--space_20) var(--space_4); transition: background-color var(--dur_fast) var(--ease_out);}
+.course_row_body {flex: 1 1 auto; min-width: 0;}
+.course_row_top {display: flex; align-items: center; flex-wrap: wrap; gap: var(--space_8);}
+.course_row_body strong {display: block; margin-top: var(--space_8); font-size: var(--fs_lg); font-weight: 600; line-height: 1.45; color: var(--tit_color); transition: color var(--dur_fast) var(--ease_out);}
+.course_row_meta {display: flex; flex-wrap: wrap; gap: var(--space_4) var(--space_12); margin-top: var(--space_4); font-size: var(--fs_sm); color: var(--txt_mute); font-variant-numeric: tabular-nums;}
+.course_list a > i {flex: none; font-size: var(--icon_md); color: var(--txt_mute); transition: transform var(--dur_fast) var(--ease_out), color var(--dur_fast) var(--ease_out);}
+.course_list a:hover strong {color: var(--main_color);}
+.course_list a:hover > i {color: var(--main_color); transform: translateX(4px); /* ok */}
+
+/* ---------- 학습 공간 현황 : 세로 머리 + 현황표 ---------- */
+.main_space {padding: var(--section_gap) 0; background: var(--bg_soft);}
+.main_space > .inner {display: flex; align-items: flex-start; gap: clamp(32px, 4vw, 80px);} /* ok */
+.space_head {flex: 0 0 auto; display: flex; gap: var(--space_24);}
+.space_head .main_tit {writing-mode: vertical-rl; text-orientation: upright; font-size: var(--fs_3xl); letter-spacing: .02em; line-height: 1;}
+.space_head_txt {display: flex; flex-direction: column; align-items: flex-start; max-width: 15em; padding-top: var(--space_8);}
+.space_date {font-family: var(--tit_font); font-size: var(--fs_xl); font-weight: 700; color: var(--txt_strong);}
+.space_date span {display: block; margin-top: var(--space_4); font-family: var(--txt_font); font-size: var(--fs_sm); font-weight: 600; color: var(--main_color);}
+.space_head_txt .btn {margin-top: var(--space_32);}
+.space_body {flex: 1 1 auto; min-width: 0;}
+.space_wrap {overflow-x: auto;}
+.space_tb {min-width: 720px; /* ok */ background: var(--ad-white); border-top: 2px solid var(--tit_color); /* ok */ font-variant-numeric: tabular-nums;}
+.space_tb caption {padding-bottom: var(--space_8);}
+.space_tb th, .space_tb td {padding: var(--space_16) var(--space_12); border-bottom: 1px solid var(--line_soft); vertical-align: middle;}
+.space_tb thead th {font-size: var(--fs_sm); font-weight: 600; color: var(--tit_color); background: var(--bg_color); text-align: center;}
+.space_tb thead th:first-child {text-align: left;}
+.space_tb tbody th {font-weight: 600; color: var(--tit_color);}
+.space_tb tbody th span {display: block; margin-top: var(--space_4); font-size: var(--fs_xs); font-weight: 400; color: var(--txt_mute);}
+.space_tb td {text-align: center; border-left: 1px solid var(--line_soft);}
+.space_tb td.on {background: rgba(var(--ad-success-rgb), .06);}
+
+/* ---------- 학습 소식 : 두 색 나눔 (어두운 공지 / 밝은 자료) ---------- */
+.main_news {background: linear-gradient(90deg, var(--ad-dark) 50%, var(--bg_color) 50%);}
+.main_news > .inner {display: flex;}
+.news_half {flex: 0 0 50%; min-width: 0; padding: var(--section_gap) 0;}
+.news_notice {padding-right: clamp(24px, 4vw, 80px); color: var(--txt_inv); background: var(--ad-dark) url("../../img/sian_1/motif_grid_inv.svg") left top / 48px 56px;} /* ok */
+.news_data {padding-left: clamp(24px, 4vw, 80px);} /* ok */
+.news_top {display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space_16); padding-bottom: var(--space_20);}
+.news_top h2 {font-family: var(--tit_font); font-size: var(--fs_2xl); letter-spacing: -.03em;}
+.news_notice .news_top h2 {color: var(--txt_inv);}
+.news_notice .link_more {color: var(--txt_inv);}
+.news_notice .link_more:hover {color: var(--txt_inv_mute);}
+.news_list > li {border-top: 1px solid var(--line_color);}
+.news_notice .news_list > li {border-top-color: rgba(var(--ad-white-rgb), .14);}
+.news_list a {display: flex; align-items: baseline; gap: var(--space_20); padding: var(--space_20) 0; transition: color var(--dur_fast) var(--ease_out);}
+.news_date {flex: 0 0 auto; width: 4.2em; font-size: var(--fs_sm); font-weight: 600; color: var(--txt_mute); font-variant-numeric: tabular-nums;}
+.news_notice .news_date {color: var(--txt_inv_mute);}
+.news_body {flex: 1 1 auto; min-width: 0;}
+.news_body strong {font-size: var(--fs_md); font-weight: 500; color: var(--tit_color); transition: color var(--dur_fast) var(--ease_out);}
+.news_notice .news_body strong {color: var(--txt_inv);}
+.news_body .badge {margin-right: var(--space_8); vertical-align: 2px; /* ok */}
+.news_notice .news_body .badge {color: var(--ad-dark); background: var(--txt_inv);}
+.news_meta {display: block; margin-top: var(--space_4); font-size: var(--fs_sm); color: var(--txt_mute);}
+.news_notice .news_meta {color: var(--txt_inv_mute);}
+.news_data .news_list a:hover strong {color: var(--main_color);}
+.news_notice .news_list a:hover strong {text-decoration: underline; text-underline-offset: 4px; /* ok */}
+
+/* ---------- 학습자 이야기 : 큰 인용, 내용은 오른쪽으로 밀어 시작 ---------- */
+.main_story {padding: calc(var(--section_gap) * 1.2) 0 var(--section_gap);}
+.main_story > .inner {display: flex; align-items: flex-start; gap: var(--space_48);}
+.story_head {flex: 0 0 25%; min-width: 0;}
+.story_ctrl {display: flex; align-items: center; flex-wrap: nowrap; gap: var(--space_8); margin-top: var(--space_40);}
+.story_pages {display: flex; gap: var(--space_4);}
+.story_pages.swiper-pagination-horizontal {width: auto;}
+.story_pages .swiper-pagination-bullet {width: auto; height: auto; min-width: var(--space_40); padding: var(--space_8) 0; margin: 0 !important; font-size: var(--fs_sm); font-weight: 600; color: var(--txt_mute); background: transparent; border-bottom: 2px solid var(--line_color); /* ok */ border-radius: 0; opacity: 1; font-variant-numeric: tabular-nums; transition: color var(--dur_fast) var(--ease_out), border-color var(--dur_base) var(--ease_out);}
+.story_pages .swiper-pagination-bullet-active {color: var(--tit_color); border-color: var(--main_color);}
+.story_body {flex: 1 1 auto; min-width: 0; padding-left: clamp(0px, 6vw, 120px);} /* ok */
+.story_body .swiper {overflow: hidden;}
+.story_quote {position: relative; padding-top: var(--space_48);}
+.story_quote > i {position: absolute; left: 0; top: 0; font-size: var(--space_40); color: var(--main_color);}
+.story_quote p {font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 600; line-height: 1.6; letter-spacing: -.025em; color: var(--tit_color);}
+.story_quote footer {display: flex; align-items: center; gap: var(--space_12); margin-top: var(--space_32); font-size: var(--fs_sm); color: var(--txt_mute);}
+.story_quote footer strong {font-weight: 600; color: var(--txt_strong);}
+.story_quote footer::before {content: ''; width: var(--space_32); height: 1px; background: var(--line_color);}
+
+/* 스크롤 등장 (메인 2곳) */
+.js [data-reveal] {opacity: 0; transform: translateY(16px); /* ok */ transition: opacity var(--dur_slow) var(--ease_out), transform var(--dur_slow) var(--ease_out);}
+.js [data-reveal="shown"] {opacity: 1; transform: none;}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1280px) {
+	.visual_txt {flex-basis: 46%;}
+	.course_pick {flex-direction: column; gap: var(--space_16); padding-right: 0;}
+	.pick_dday {flex-direction: row; align-items: baseline; gap: var(--space_16); margin-top: calc(var(--space_32) * -1);}
+}
+@media (max-width: 1024px) {
+	.main_visual {padding-top: var(--space_40);}
+	.main_visual > .inner {flex-direction: column; align-items: stretch;}
+	.visual_txt {flex: none; padding-bottom: 0;}
+	.visual_search {max-width: none;}
+	.quick_list {flex-wrap: wrap;}
+	.quick_list li {flex: 0 0 33.333%;}
+	.quick_list li:nth-child(n+4) {border-top: 1px solid var(--line_soft);}
+	.quick_list li:nth-child(4) {border-left: 0;}
+	.course_con {flex-direction: column; gap: var(--space_32);}
+	.course_pick {flex: none;}
+	.main_space > .inner {flex-direction: column;}
+	.space_head .main_tit {writing-mode: horizontal-tb;}
+	.space_head_txt {max-width: none;}
+	.space_head_txt .btn {margin-top: var(--space_16);}
+	.space_body {width: 100%;}
+	.main_news {background: var(--bg_color);}
+	.main_news > .inner {flex-direction: column;}
+	.news_half {flex: none; padding: var(--space_64) 0;}
+	.news_notice {margin: 0 calc(var(--gutter) * -1); padding-left: var(--gutter); padding-right: var(--gutter);}
+	.news_data {padding-left: 0;}
+	.main_story > .inner {flex-direction: column; gap: var(--space_24);}
+	.story_head {flex: none; width: 100%;}
+	.story_body {padding-left: 0; width: 100%;}
+}
+@media (max-width: 768px) {
+	.main_top {flex-wrap: wrap;}
+	.cal_head {flex-wrap: wrap; padding: var(--space_16);}
+	.cal_panel {padding: var(--space_8) var(--space_16) var(--space_16);}
+	.cal_cnt {display: none;}
+	.pick_dl > div {flex-basis: 100%;}
+	.quick_list li {flex-basis: 50%;}
+	.quick_list li:nth-child(n+3) {border-top: 1px solid var(--line_soft);}
+	.quick_list li:nth-child(4) {border-left: 1px solid var(--line_soft);}
+	.quick_list li:nth-child(odd) {border-left: 0;}
+	.quick_list a {flex-direction: row; align-items: center; padding: var(--space_16);}
+	.quick_list a > i {font-size: var(--icon_md);}
+	.quick_name {flex: 1 1 auto;}
+}
+@media (max-width: 576px) {
+	.cal_list > li {flex-wrap: wrap; gap: var(--space_4) var(--space_12);}
+	.cal_info {flex-basis: 100%; order: 3;}
+	.cal_date {font-size: var(--fs_xl);}
+	.cal_day {padding-left: 0; padding-right: 0;}
+}
+@media (max-width: 425px) {
+	.quick_list li {flex-basis: 100%;}
+	.quick_list li + li {border-left: 0; border-top: 1px solid var(--line_soft);}
+	.news_list a {flex-direction: column; gap: var(--space_4);}
+}

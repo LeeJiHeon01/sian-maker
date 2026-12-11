@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
-  <!-- 시안 10 모티프: 창업 단계 계단 (직접 그림) -->
-  <g fill="none" stroke="#8fd9c8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M40 240V200H120V150H200V100H280V50H360" stroke-opacity="0.32" stroke-width="2"/>
-    <path d="M100 240V214H170V176H240V138H310V100H360" stroke-opacity="0.16" stroke-width="2"/>
-  </g>
-  <circle cx="280" cy="50" r="6" fill="#8fd9c8" fill-opacity="0.5"/>
-</svg>

@@ -1,12 +1,18 @@
-/* qnaList.js — Q&A 목록: 답변 상태 · 비밀글(작성자만, 시안: 알림) · 검색 · 쪽 번호 */
-document.addEventListener('DOMContentLoaded', () => {
-  const $ = s => document.querySelector(s);
-  let q = '';
-  const lst = UI.initList({ list: $('[data-list]'), per: 10, count: $('[data-count]'), pager: $('[data-pager]'), focus: $('[data-count]'),
-    render: (x, i, no) => UI.qnaItem(x, i, no, q), empty: '조건에 맞는 질문이 없어요.' });
-  UI.bindSearch($('[data-srch]'), (f, qq) => { q = qq; lst.set(MOCK.qna.filter(x => !q || (f === 'writer' ? x.writer : x.title).includes(q))); });
-  $('[data-list]').addEventListener('click', e => {
-    if (e.target.closest('[data-lock]')) { e.preventDefault(); App.toast('비밀글은 작성자와 담당자만 볼 수 있어요'); }
-  });
-  lst.set(MOCK.qna);
+/* 묻고 답하기 목록 : 분류 칩 · 검색 · 답변 상태 · 비공개 표시 · 질문 남기기(로그인) */
+document.addEventListener('DOMContentLoaded', function () {
+	var e = Kit.esc, ic = Kit.icon;
+	var items = App.store.get('sian2_qna', []).concat(MOCK.qna);
+	items.forEach(function (n, i) { n.no = items.length - i; });
+	UI.boardPage({
+		items: items, chips: MOCK.qnaCates, chipKey: 'cate', per: 8,
+		row: function (n, q) {
+			return '<tr><td class="m_hide">' + n.no + '</td><td class="pc_col">' + e(n.cate) + '</td>' +
+				'<td class="tit"><a href="' + UI.url('qnaDetail', { id: n.id }) + '">' + (n.secret ? ic('lock') + '<span class="sr_only">비공개</span>' : '') + '<span data-vt="item_tit">' + UI.mark(n.tit, q) + '</span></a></td>' +
+				'<td class="pc_col">' + e(n.writer) + '</td><td>' + e(n.date) + '</td>' +
+				'<td>' + (n.done ? '<span class="badge state ing">답변 완료</span>' : '<span class="badge state wait">답변 준비</span>') + '</td></tr>';
+		}
+	});
+	document.getElementById('write_btn').addEventListener('click', function (ev) {
+		if (!UI.user()) { ev.preventDefault(); App.store.set('sian2_after_login', UI.url('qnaForm')); App.toast('질문은 로그인한 뒤 남길 수 있습니다.'); setTimeout(function () { location.href = UI.url('login'); }, 700); }
+	});
 });

@@ -1,7 +1,0 @@
-@charset "utf-8";
-/* 시안 13 확인용 도구 — css/common/sian-tools.css 를 시안 13 토큰으로 옮긴 복사본 (실제 반영 시 이 파일만 빼면 됨) */
-.sian_back {position: fixed; left: var(--space_16); bottom: var(--space_16); z-index: 60; display: inline-flex; align-items: center; gap: var(--space_6); height: var(--ctrl_h_sm); padding: 0 var(--space_12) 0 var(--space_8); font-size: var(--fs_xs); font-weight: 700; color: var(--on_dark); background: rgba(var(--main_dark_rgb), .9); border-radius: var(--radius_s); box-shadow: var(--shadow_m); opacity: .94; transition: opacity var(--dur_base) var(--ease_out);}
-.sian_back:hover {opacity: 1;}
-.sian_back i {font-size: var(--ic_sm);}
-.sian_back b {padding: var(--space_2) var(--space_6); border-radius: var(--radius_xs); font-size: .6875rem; background: rgba(var(--ad-white-rgb), .2);}
-@media print {.sian_back {display: none;}}

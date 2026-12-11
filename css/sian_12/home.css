@@ -1,76 +1,45 @@
 /* ==========================================================
-   home.css — 시안 12 메인에만 있는 배치 (지도 비주얼 · 걸친 바로가기 · 섹션 배경 리듬 · 소식 2단 · 후기 띠)
-   블록 모양은 components.css, 여기는 자리와 비율만.
+   home.css — 시안 12 메인에만 있는 배치
+   사진 슬라이드 + 자주 찾는 서비스 · 이번 주 프로그램 2단 · 지원사업 큰 카드 + 줄 · 소식 + 공지
    ========================================================== */
 
-/* 1. 지도 비주얼: 연한 면 위 5 : 7 */
-.hero { padding-block: var(--space-48) var(--space-120); background: var(--color-canvas-soft); }
-.hero_in { display: flex; align-items: center; gap: var(--space-48); }
-.hero_txt { flex: 0 0 42%; min-width: 0; }
-.hero_eye { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--text-eyebrow); color: var(--color-primary); }
-.hero_eye::before { content: ""; width: 10px; height: 10px; border: 3px solid currentColor; border-radius: 50%; }
-.hero_tit { margin-top: var(--space-16); font: var(--text-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
-.hero_desc { margin-top: var(--space-16); font: var(--text-body-lg); color: var(--color-ink-secondary); }
-.hero .ctr_card { margin-top: var(--space-32); }
-.map { flex: 1 1 0; min-width: 0; }
+/* ---------- 1. 히어로 ---------- */
+.hero { padding-block: var(--space-32) var(--space-64); }
 
-/* 2. 바로가기: 지도 아래로 걸친 흰 판, 첫 칸만 채움 */
-.qk { position: relative; z-index: 2; margin-top: calc(var(--space-64) * -1); }
-.qk_list { display: flex; gap: var(--space-8); padding: var(--space-12); border-radius: var(--radius-xl); background: var(--color-surface); box-shadow: var(--shadow-lift); }
-.qk_list li { flex: 1 1 0; min-width: 0; }
-.qk_a { display: flex; align-items: center; gap: var(--space-12); height: 72px; padding: 0 var(--space-20); border-radius: var(--radius-lg); font: 500 16px/1.3 var(--font-display); color: var(--color-ink); transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
-.qk_a .bx { font-size: 26px; color: var(--color-primary); }
-.qk_a:hover { background: var(--color-primary-soft); text-decoration: none; }
-.qk_a.is_main { background: var(--color-primary); color: var(--color-on-primary); }
-.qk_a.is_main .bx { color: var(--color-accent); }
-.qk_a.is_main:hover { background: var(--color-primary-active); }
+/* ---------- 3. 이번 주 프로그램 ---------- */
+.wk { display: flex; align-items: flex-start; gap: var(--space-64); }
+.wk_head { flex: 0 0 320px; }
+.wk_head .sec_desc { margin-top: var(--space-16); }
+.wk_head .btn { margin-top: var(--space-32); }
+.wk_main { flex: 1 1 0; min-width: 0; }
 
-/* 3. 주간 일정: 위 여백을 좁게 (바로가기 판과 붙어 보이게) */
-.wk_sec { padding-top: var(--space-80); }
-.wk_pick { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+/* ---------- 4. 지원사업 ---------- */
+.prg { display: flex; align-items: stretch; gap: var(--space-40); }
+.prg_lead { flex: 0 0 42%; min-width: 0; }
+.prg_list { flex: 1 1 0; min-width: 0; border-top: 2px solid var(--color-ink); }
 
-/* 4. 공연 현황: 짙은 띠, 아래 여백 크게 */
-.shw_sec { padding-bottom: var(--space-120); }
+/* ---------- 5. 소식 + 공지 ---------- */
+.news { display: flex; align-items: flex-start; gap: var(--space-64); }
+.news_main { flex: 2 1 0; min-width: 0; }
+.ntc { flex: 1 1 0; min-width: 0; padding-top: var(--space-48); }
+.ntc_head { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--space-12); border-bottom: 2px solid var(--color-ink); }
+.ntc_tit { font: var(--text-heading-2); letter-spacing: var(--tracking-heading-2); }
+.ntc_more { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--color-input-border); border-radius: 50%; color: var(--color-ink); transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.ntc_more svg { width: 16px; height: 16px; transition: transform var(--duration-base) var(--ease-out); }
+.ntc_more:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.ntc_more:hover svg { transform: rotate(90deg); }
 
-/* 5. 층 도면 */
-.rsv_sec { padding-bottom: var(--space-64); }
-
-/* 6. 강좌: 흰 바탕 띠 */
-.crs_sec { background: var(--color-surface); }
-.crs_sec .crs_pn { box-shadow: none; background: var(--color-canvas); }
-
-/* 7. 소식: 공지 1 : 매거진 1.5 */
-.nws_sec { padding-bottom: var(--space-120); }
-.nws { display: flex; align-items: flex-start; gap: var(--space-48); }
-.ntc { flex: 1 1 0; min-width: 0; }
-.ntc_head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: var(--space-20); }
-.ntc_head .sec_tit { margin: 0; }
-.mgz { flex: 1.5 1 0; min-width: 0; }
-.mgz_head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-20); }
-.mgz_tit { font: var(--text-heading-1); letter-spacing: var(--tracking-heading-1); }
-
-/* 8. 후기 띠 */
-.rvw_sec { padding-block: var(--space-80); }
-.rvw_head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); margin-bottom: var(--space-24); }
-.rvw_tit { font: var(--text-heading-1); letter-spacing: var(--tracking-heading-1); }
-
-@media (max-width: 1280px) {
-  .qk_a { padding: 0 var(--space-12); font-size: 15px; }
+/* ---------- 반응형 ---------- */
+@media (max-width: 1100px) {
+  .wk { flex-direction: column; gap: var(--space-32); }
+  .wk_head { flex: none; }
+  .news { flex-direction: column; gap: var(--space-48); }
+  .news_main, .ntc { flex: none; width: 100%; padding-top: 0; }
 }
-@media (max-width: 1024px) {
-  .hero_in { flex-direction: column; align-items: stretch; gap: 0; }
-  .qk { margin-top: calc(var(--space-48) * -1); }
-  .qk_list { flex-wrap: wrap; }
-  .qk_list li { flex: 0 0 calc((100% - 2 * var(--space-8)) / 3); }
-  .nws { flex-direction: column; }
-  .ntc, .mgz { flex: none; width: 100%; }
+@media (max-width: 900px) {
+  .prg { flex-direction: column; gap: var(--space-24); }
+  .prg_lead { flex: none; }
 }
-@media (max-width: 1024px) {
-  .map { margin-top: var(--space-32); }
-}
-
-@media (max-width: 576px) {
-  .hero { padding-top: var(--space-32); }
-  .qk_list li { flex-basis: calc((100% - var(--space-8)) / 2); }
-  .qk_a { height: 60px; }
+@media (max-width: 600px) {
+  .hero { padding-top: var(--space-16); }
 }

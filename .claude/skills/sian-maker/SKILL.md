@@ -19,6 +19,7 @@ description: 공공기관 · 지원센터 웹사이트 시안을 만든다. '설
 | `references/spec.md` | **화면설계서가 있을 때** 무엇이 앞서고 무엇을 지키는지, 설계서 대조 · 검사 | `doc/`에 화면설계서가 있으면 **가장 먼저**, 모든 명령에서 |
 | `references/naming.md` | 사용자 화면 클래스 · 유틸 이름 사전, 상태 속성 표 | 사용자 시안 CSS · 마크업을 쓰기 전 |
 | `references/layouts.md` | 인상 축 · 콘셉트 유형, 배치 구조 목록, 메인 칸 형식, 서브 틀, 안내형 부품, 섹션 표현 형식 · 깨는 장치 | 메인(0~2장 · 5장) · 전체(3~5장) 시안을 만들기 전 |
+| `references/inspiration.md` · `inspiration_log.md` | 레퍼런스 사이트에서 뽑은 **디자인 원리 · 패턴**(업종 · 기관 · 섹션별 분류), 분석 절차(허용 확인 → 캡쳐 → 원리 기록 → 캡쳐 삭제), 출처 기록 | 메인 · 전체 시안의 콘셉트를 정하기 전, 레퍼런스를 분석할 때 |
 | `references/content.md` | 문구 형식, 모티프 장식, 사진 · 글꼴 출처 | 문구를 쓰거나 사진 · 글꼴을 고르기 전 |
 | `base-css/` | 회사 사용자 화면 공통 CSS (이름 · 구조 참고용, 4-10) | 부품을 만들기 전 |
 | `admin/ADMIN.md` · `admin/base-css/` | 관리자 화면 규칙과 기준 CSS | `관리자 시안 만들기` |
@@ -43,13 +44,19 @@ description: 공공기관 · 지원센터 웹사이트 시안을 만든다. '설
 - 클래스: 소문자 + `_`, 하이픈은 `btn-*` · 정렬 유틸만, 카멜은 기준 CSS 부품만, 상태 클래스는 `.on` 하나, 같은 역할에는 이름 하나 (4-7, `references/naming.md`)
 - 공통 JS는 상태를 속성으로만 바꾼다 (4-4)
 - 색 · 간격 · 둥글기는 `layout.css`의 `:root` 토큰만, 임의의 hex · px 금지 (8-1)
-- 아이콘은 boxicons 하나 (4-10)
+- 아이콘은 Lucide가 기본, boxicons는 Lucide에 없을 때만, 한 묶음 안에서 섞지 않음 (4-10)
+- 글자색은 4단계 위계(제목 > 강조 > 본문 > 보조)로만, 대표색 글자는 정해진 자리에만 (8-1-1)
 - 표: `<caption>` · `th scope`, 칸 너비는 %만 (4-9)
 - 창 · 메뉴는 `App.openModal` 방식으로 포커스 가두기, `<main>` 안 `<aside>` 금지 (4-9)
 - 새 시안은 이미 있는 **모든** 시안과 인상 4축 · 배치 3개 이상 다르게, 대표색 색상각 30° 이상 (5-2)
 - 카드 슬라이드는 메인에 한 번, 섹션마다 다른 형식, 반듯함을 깨는 장치 3개 이상 (8-2-1)
 - 탈퇴 · 취소 · 삭제는 빨간 버튼 + 확인 창, 첨부는 아이콘 + 파일명 + 크기, 브라우저 기본 모양 금지 (6-5)
+- 페이지 이동은 View Transitions로 부드럽게, 열리는 것은 닫힐 때도 움직인 뒤 숨김, 시간 · 곡선은 토큰만 (8-6)
 - AI 티 나는 디자인 · 문구 금지, 실제 기관명 · 실명 금지 (8-2, 8-3)
+- 퍼블리싱 단계 기준: 그래프 · 차트는 Chart.js + `Kit.chart`(토큰 색 · 숨김 표 자동), 차트 화면에서만 불러온다 (4-5 · 4-6 · 6-3)
+- 레퍼런스는 원리만: 허용된 사이트만 캡쳐 · 분석 뒤 삭제 · 사진 · 문구 · 소스 재사용 금지, 패턴은 여러 출처에서 섞어 쓴다 (`references/inspiration.md`)
+- 보고 전 `node tools/qa_sian.js N`(모든 화면 메뉴 · 목록 → 상세 전환 · 캡쳐)을 돌리고, 캡쳐는 직접 열어 본다 (9-2)
+- **완성도 하한 (8-7):** 메인 사진 칸 4곳 이상(사진은 받아서 쓴다, "사진 없음"은 사용자가 원할 때만), 대표색 진한 면 띠 1개 + 채운 강조 판 1개 이상, 메인 섹션 7개 이상, 마감 손질 점검표 통과. 글자 · 표만 있는 문서 같은 화면은 실패
 
 ---
 
@@ -93,7 +100,7 @@ description: 공공기관 · 지원센터 웹사이트 시안을 만든다. '설
 |---|---|
 | `SIAN.md` | 맨 위 **시안 지도**(모든 시안, 계속 이어 씀 · 5-2-1), 기술 구성, 사이트 성격, 메뉴 트리, 필수 기능, 분위기, 추측한 부분, 기존 시안과 대조 표(5-2-4), 요청 규칙(7장) |
 | `PAGES.md` | 시안별 화면 목록: 메뉴 · 하위메뉴 · 파일 경로 · 내용 · 이동 (관리자 표 포함) |
-| `DESIGN-sian_N.md` | 콘셉트 이름, 제목 글꼴, 모티프 장식, 토큰 표, 헤더 · 푸터 · 카드 · 서브 틀 설명, 추가한 클래스 이름 |
+| `DESIGN-sian_N.md` | 콘셉트 이름, 제목 글꼴, 모티프 장식, 토큰 표(글자색 단계별 대비 숫자 포함 · 8-1-1), 헤더 · 푸터 · 카드 · 서브 틀 설명, 추가한 클래스 이름, boxicons로 쓴 아이콘(이름 · 이유 · 4-10) |
 
 새 화면 · 새 시안을 만들거나 고칠 때마다 갱신한다.
 
@@ -120,13 +127,15 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 │  ├─ common/  reset.css · utilities.css · sian-tools.css · sian-list.css · fonts/ · lib/
 │  └─ sian_N/  layout.css · common.css · main.css · sub.css · board.css · member.css
 ├─ js/
-│  ├─ common/  boot.js · core.js · kit.js
+│  ├─ common/  boot.js · core.js · kit.js · chart-kit.js(차트 화면만)
 │  └─ sian_N/  mock-data.js · ui.js · main.js · <메뉴>/<하위메뉴>/<화면>.js
 ├─ img/
 │  ├─ common/                    # 기준 CSS에서 가져온 작은 그림 · 모든 시안 공용 사진
 │  ├─ sian_N/                    # 그 시안의 모티프 SVG · 전용 그림
 │  └─ SOURCES.md                 # 출처 · 라이선스 (references/content.md 5장)
 ├─ tools/check_sian.py           # 규칙 검사 스크립트 (9-0, 훅이 부름)
+├─ tools/qa_sian.js              # 브라우저 검사 : 맨 위로 · 메뉴 · 화면 전환 · 캡쳐 (9-0, 9-2)
+├─ tools/ref_study.js            # 레퍼런스 분석 : robots · 약관 확인 → 허용 시 임시 캡쳐 → 삭제 (references/inspiration.md 0장)
 ├─ .claude/settings.json         # 검사 훅 등록 (9-0)
 └─ SIAN.md · PAGES.md · DESIGN-sian_N.md
 ```
@@ -156,34 +165,44 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 - `core.js` → `window.App`
   - 헤더: 하위 메뉴 열기(마우스 · 키보드 · ESC), 모바일 · 전체 메뉴, `body[data-page]`와 같은 메뉴 링크에 `aria-current="page"`, 스크롤 방향 `data-scroll`.
   - `App.toast(글)`, `App.openModal(id)` · `App.closeModal(요소)`: 열면 창 밖 형제 요소에 `inert` + 창 안 첫 항목으로 포커스, ESC로 닫기, 닫으면 `inert`를 풀고 원래 버튼으로 포커스.
+  - `App.show(요소)` · `App.hide(요소)` → Promise: 열고 닫는 모든 것(창 · 서랍 · 하위 메뉴 · 드롭다운 · 토스트)이 이 둘로 여닫는다 (8-6-2). show = `hidden` 없앰 → 한 프레임 뒤 `data-state="open"`. hide = `data-state="closed"` → `transitionend`(안 오면 `--dur_*` + 50ms 뒤) → `hidden`. 요소에 `transition`이 없으면(관리자 화면 · 움직임 없는 부품) 기다리지 않고 바로 `hidden`. `openModal` · `closeModal` · 전체 메뉴 · `toast`도 안에서 이것을 쓴다.
+  - `App.go(주소)`: 화면 이동. View Transitions를 지원하면 브라우저가 알아서 넘기고(8-6-1), 아니면 그냥 `location.href`.
   - 전체 메뉴(서랍 · 시트 · 사이트맵 창)도 같은 방식: 메뉴와 메뉴 버튼만 남기고 `inert`, 메뉴 안 첫 링크로 포커스(나타나는 애니메이션 중이면 몇 번 다시 시도), 닫으면 풂.
   - `App.store.get(키, 기본값)` · `.set` (localStorage, try/catch), `App.fakeFetch(데이터, ms)`(0.3–0.8초), `App.getParam(이름)`.
   - `data-reveal` 스크롤 등장, `data-soon` 클릭 시 "준비 중이에요" 토스트.
 - `kit.js` → `window.Kit`
-  - `esc` · `pad` · `formatDate` · `imgPath` · `icon(이름)` (`Kit.icon('bx-download')` → `<i class="bx bx-download" aria-hidden="true"></i>`)
+  - `esc` · `pad` · `formatDate` · `imgPath` · `icon(이름)` (`Kit.icon('download')` → `<i class="icon-download" aria-hidden="true"></i>`, 이름이 `bx`로 시작하면 boxicons: `Kit.icon('bxl-youtube')` → `<i class="bx bxl-youtube" aria-hidden="true"></i>`)
   - `forcedState`(`?state=loading|empty|error`), `stateMessage(오류여부, 문장)`(다시 시도 버튼 포함)
-  - `initTabs(tablist)`(화살표 키 · `aria-selected` · `hidden` 패널), `slidePanel(패널, 열기)`(높이 애니메이션 + 닫히면 `inert`)
+  - `initTabs(tablist)`(화살표 키 · `aria-selected` · `hidden` 패널, 밑줄 표시가 고른 탭으로 미끄러지도록 tablist에 `--tab_x` · `--tab_w` 값을 넣음, 패널은 짧게 사라졌다 나타남 · 8-6-3), `slidePanel(패널, 열기)`(높이 애니메이션: 지금 높이 → 잰 높이 → 끝나면 `height:auto`, 닫힐 때도 같은 시간으로 접힌 뒤 `hidden` + `inert`)
+  - `stagger(목록요소)`: 다시 그린 목록의 앞 6줄에 `--i` 값을 넣어 차례로 나타나게 (8-6-3)
   - `initSliders`(Swiper: 번호 `01 / 05`, 이전 · 다음, 위치 표시, 자동 넘김이면 정지 버튼 `aria-pressed`)
-- `reset.css`: 리셋, `.inner`, `.sr_only`, 포커스 표시, `body { overflow-x: clip }`, `prefers-reduced-motion`이면 움직임 끔.
+- `chart-kit.js` → `Kit.chart(담을요소, 설정)` (차트가 있는 화면에서만 불러온다 · 6-3 "차트")
+  - Chart.js 4 위에 시안 토큰을 입힌다: 색 차례는 `layout.css`의 `--chart_1` ~ `--chart_6`(없으면 대표색 · 보조색 · 제목색 · 선 색), 글꼴 `--txt_font`, 눈금 글자 `--txt_mute`, 격자 `--line_soft`, 모서리 `--radius_sm`, 말풍선 `--tit_color` 바탕
+  - 종류 `bar` · `hbar`(가로 막대) · `line` · `doughnut`(가운데 합계 `center: { text, sub }`), `stacked` · `zero`(0부터 시작, 선은 기본 꺼짐) · `unit`(값 뒤 단위)
+  - 접근성: canvas에 `role="img"` + `aria-label`(제목 + "같은 값을 이어지는 표로도 제공"), 같은 값의 `<table class="sr_only">`(caption · `th scope`)를 자동으로 붙인다. Chart.js를 못 불러오면 그 표를 `chart_table`로 보이게 바꿔 그린다
+  - `prefers-reduced-motion`이면 애니메이션을 끈다. 그 밖의 시간은 `--dur_slow` × 2
+- `reset.css`: 리셋, `.inner`, `.sr_only`, 포커스 표시, `body { overflow-x: clip }`, `@view-transition { navigation: auto; }`와 같은 페이지 안 부드러운 스크롤, `prefers-reduced-motion`이면 이동 · 크기 변화는 끄고 서서히 나타나기만 남김 (8-6-5).
 - `utilities.css`: `references/naming.md` 1장의 이름만 만든다. 유틸은 토큰 변수만 참조한다.
 
 이미 있는 프로젝트의 공통 JS가 상태 클래스를 붙이고 있으면, 속성 방식으로 바꾸면서 그 클래스를 쓰는 시안 CSS 선택자도 같이 바꾼다. 바꾼 파일 목록을 보고한다.
 
 ### 4-5. 불러오는 순서
 
-1. 외부 CSS: Pretendard · boxicons · Swiper (시안 CSS보다 먼저)
+1. 외부 CSS: Pretendard · Lucide · Swiper (시안 CSS보다 먼저). boxicons는 그 시안이 쓸 때만 (4-10)
+   - 차트 화면만: 외부 JS `https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js`(MIT, 판 고정)를 그 화면 JSP의 head에서 `defer`로, 이어서 `common/chart-kit.js`. 모든 화면 head.jsp에 넣지 않는다
 2. `common/reset.css` → `sian_N/layout.css` → `sian_N/common.css` → `common/utilities.css` → `common/sian-tools.css` → 페이지 CSS (메인 `main.css` / 서브 `sub.css` → `board.css` → `member.css`)
    - `layout.css`: 맨 위 `:root` 토큰(8-1) + 헤더 · 전체 메뉴 · 푸터 · 관련기관 띠 · `.inner`
    - `common.css`: 어디서나 쓰는 부품 — 버튼 · 폼 칸 · 체크/라디오 · 배지 · 설명글 · 목록 점
    - `main.css`: 메인 섹션 / `sub.css`: 서브 틀과 메뉴별 화면
    - `board.css`: 목록 표 · 글 보기 · 이름-값 표 · 첨부 · 쪽 번호 · 검색 상자 / `member.css`: 로그인 · 가입 · 찾기
    - `@import`로 잇지 않고 head에서 `<link>`로 건다.
-3. JS: `boot.js`(defer 없음) → Swiper → `mock-data.js` → `core.js` → `kit.js` → `sian_N/ui.js` → 페이지 js (모두 defer)
+3. JS: `boot.js`(defer 없음) → Swiper → `mock-data.js` → `core.js` → `kit.js` → `sian_N/ui.js` → (차트 화면만 Chart.js → `chart-kit.js`) → 페이지 js (모두 defer)
 
 ### 4-6. 코드 규칙
 
 - **JSP · HTML 안에 `<style>`, 내용 있는 `<script>`, `style=""`, `onclick=""` 금지.** JS가 넣는 `el.style.setProperty('--fill', …)`는 괜찮다.
-- 외부 라이브러리는 꼭 필요할 때만 CDN으로, 이유를 주석으로 (Pretendard · boxicons · Swiper는 기본). React · Vue · jQuery 금지.
+- 외부 라이브러리는 꼭 필요할 때만 CDN으로, 이유를 주석으로 (Pretendard · Lucide · Swiper는 기본). React · Vue · jQuery 금지.
+- **결과물은 퍼블리싱 단계 기준이다.** 그래서 **그래프 · 차트는 Chart.js(`Kit.chart`)로 그린다** — 막대 · 선 · 도넛 · 가로 막대, 값 말풍선 · 범례 포함. CSS 막대로 흉내 내지 않는다. 예외: 한두 값의 진행률 · 비율 표시(진행 막대 · 별점 · 남은 자리 막대)처럼 축 · 범례가 없는 장식 막대는 CSS로 둔다.
 - 두 군데 이상 쓰는 모양은 **재사용 조각**: 스타일은 `common.css` 또는 `board.css`, 그리는 함수는 `ui.js`의 `UI.xxxCard(item)`(HTML 문자열) / `UI.initXxx(요소)`(동작). 페이지 js는 `list.innerHTML = MOCK.xxx.map(UI.xxxCard).join('')`처럼 불러 쓰기만 한다.
 - 새 조각은 `ui.jsp`에 한 칸 추가해 `main.css` 없이도 제대로 보이는지 확인한다.
 - 각 파일 맨 위에 무엇을 하는 파일인지 한 줄 주석.
@@ -195,7 +214,7 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 - **기본은 소문자 + 언더바.** 형식 `블록_요소` (`sub_top`, `dl_tb_row`). 단어는 3개까지. BEM(`__`, `--`) 금지. 글자 수 제한은 없다.
 - 자주 쓰는 말은 정해진 약어: tit · txt · con · exp · tb · img · thumb · btn · num · cate · info · bbs · rsv(예약) · fac(시설) · eq(장비) · sup(지원) · biz(사업) · sm(작은).
 - 끝말을 맞춘다: 틀 `_wrap` · 상자 `_box` · 내용 `_con` · 목록 `_list` · 윗줄 `_top` · 제목 `_tit` · 버튼 `_btn`.
-- **하이픈은 두 곳에만:** 버튼 색 변형(`btn-primary` · `btn-line-primary` · `btn-smth-primary` · `btn-icon`)과 flex 정렬 유틸(`just-end` · `align-center` · `align-end`). 외부 라이브러리 클래스(`bx` · `bx-*` · `swiper-*`)는 대상이 아니다.
+- **하이픈은 두 곳에만:** 버튼 색 변형(`btn-primary` · `btn-line-primary` · `btn-smth-primary` · `btn-icon`)과 flex 정렬 유틸(`just-end` · `align-center` · `align-end`). 외부 라이브러리 클래스(`icon-*` · `bx` · `bx-*` · `swiper-*`)는 대상이 아니다. 대신 시안 클래스를 `icon-`으로 시작하지 않는다 (Lucide CSS가 `[class^="icon-"]`에 글꼴을 `!important`로 건다).
 - **카멜 표기는 기준 CSS의 부품 이름만:** `bbsList` · `bbsView`(`_header` · `_tit` · `_info` · `_body` · `_contents` · `_file`) · `commentArea` · `replyArea` · `designChk` · `designRadio` · `designFile` · `starRadio` · `inputFull` · `scrollTable` · `tbFixed` · 유틸 `fontWtBold`. 새로 만들지 않는다.
 - **상태 클래스는 `.on` 하나.** 진행 표시는 `.state.ing` · `.state.end`, 파일이 올라간 칸은 `.file_on`. 나머지 상태는 속성으로(4-4).
 - 크기 · 종류 변형은 한 단어를 덧붙인다: `.btn.sm` · `.btn.lg` · `.btn.xm` · `.badge.md` · `.list_st_dot.lg` · `.exp_txt.mark`.
@@ -231,14 +250,23 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 - 그 시안에서 쓰지 않는 부품은 만들지 않는다.
 - `base-css/images/`의 그림이 필요하면 `img/common/`으로 복사한다. 글꼴은 CDN으로 건다(`references/content.md` 4장).
 
-**아이콘은 boxicons 하나로 통일한다.**
+**아이콘은 Lucide(https://lucide.dev/icons/)가 기본이다. boxicons는 Lucide에 없을 때만 쓴다.**
 
-- head에서 `https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css` (또는 받아서 `css/common/lib/`). `img/SOURCES.md`에 적는다.
-- `<i class="bx bx-search" aria-hidden="true"></i>`. 채운 모양 `bxs-`, 로고 `bxl-`. JS에서는 `Kit.icon('bx-search')`.
+두 묶음은 모양 규칙이 다르다. Lucide는 24 격자 · 고른 2px 선 · 둥근 끝이고, boxicons는 아이콘마다 선 굵기가 다르고 채운 모양이 섞여 있다. 나란히 두면 굵기 · 모서리가 달라 티가 나므로, 한 묶음 안에서는 섞지 않는다.
+
+- head에서 `https://unpkg.com/lucide-static@1.80.0/font/lucide.css` (받아서 쓰려면 `lucide.css`와 글꼴 파일 `lucide.woff2` · `lucide.woff` · `lucide.ttf`를 같은 폴더 `css/common/lib/lucide/`에). `img/SOURCES.md`에 적는다.
+- 마크업: `<i class="icon-search" aria-hidden="true"></i>`. 이름은 lucide.dev의 이름 그대로(케밥 표기). JS에서는 `Kit.icon('search')`.
+- **boxicons를 쓰는 경우는 두 가지뿐:**
+  1. SNS · 서비스 로고(`bxl-youtube` · `bxl-instagram` · `bxl-facebook` …). Lucide에는 브랜드 로고가 없다.
+  2. Lucide에서 맞는 그림을 찾지 못했을 때. 선 모양 `bx-`만 쓰고 채운 모양 `bxs-`는 쓰지 않는다. `DESIGN-sian_N.md`의 "boxicons로 쓴 아이콘"에 이름과 이유(찾아본 Lucide 이름)를 적는다.
+  - 이때만 head에 `https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css`를 더한다. 마크업은 `<i class="bx bxl-youtube" aria-hidden="true"></i>`.
+- **한 묶음 안에서 섞지 않는다:** 버튼 줄 · 바로가기 묶음 · 메뉴 목록 · 아이콘 목록처럼 나란히 놓이는 것은 모두 한쪽 묶음으로. 하나라도 Lucide에 없으면 그 그림을 Lucide에서 비슷한 뜻으로 바꾼다. SNS 로고 줄(`sns_box`)은 로고끼리만 모이므로 boxicons로 통일.
+- 채운 모양이 필요한 상태(고른 별 · 켜진 상태)는 채운 아이콘 대신 색 · 배경 · 테두리로 나타낸다.
 - 아이콘만 있는 버튼은 버튼에 `aria-label`, 글자와 같이 있으면 아이콘에 `aria-hidden="true"`만.
-- 크기 · 색은 CSS의 `font-size` · `color`로 (`bx-sm` · `bx-lg` 쓰지 않음).
-- 직접 그린 SVG 아이콘 · 다른 아이콘 묶음 · 이모지를 섞지 않는다. boxicons에 없는 그림만 SVG로 `img/`에. 모티프 장식은 아이콘이 아니므로 SVG로 그린다.
-- 자주 쓰는 것: 검색 `bx-search` · 지우기 `bx-x` · 내려받기 `bx-download` · 첨부 `bx-paperclip` · 달력 `bx-calendar` · 이전/다음 `bx-chevron-left`/`-right` · 더하기/빼기 `bx-plus`/`bx-minus` · 전체 메뉴 `bx-menu` · 홈 `bx-home` · 인쇄 `bx-printer` · 주소 복사 `bx-link` · 안내 `bx-info-circle` · 위로 `bx-up-arrow-alt` · 공유 `bx-share-alt`.
+- 크기 · 색은 CSS의 `font-size` · `color`로 (`bx-sm` · `bx-lg` 쓰지 않음). 글자 옆 아이콘은 글자 크기의 1.1~1.25배, `vertical-align` 대신 부모를 `display:inline-flex; align-items:center`로.
+- 기준 CSS의 `font-family: boxicons` + `content: '\f…'` 가상 요소(`.exp_txt.check:before` 등)는 그대로 옮기지 않고, 마크업 `<i class="icon-…">`로 바꾼다 (Lucide의 글자 코드는 판마다 바뀐다).
+- 직접 그린 SVG 아이콘 · 다른 아이콘 묶음 · 이모지를 섞지 않는다. 두 묶음 모두에 없는 그림만 SVG로 `img/`에, Lucide처럼 24 격자 · 2px 선 · 둥근 끝으로 그린다. 모티프 장식은 아이콘이 아니므로 SVG로 그린다.
+- 자주 쓰는 것 (Lucide): 검색 `search` · 지우기 `x` · 내려받기 `download` · 올리기 `upload` · 첨부 `paperclip` · 달력 `calendar` · 이전/다음 `chevron-left`/`chevron-right` · 펼침 `chevron-down` · 더하기/빼기 `plus`/`minus` · 전체 메뉴 `menu` · 홈 `house` · 인쇄 `printer` · 주소 복사 `link` · 안내 `info` · 주의 `circle-alert` · 완료 `circle-check` · 위로 `arrow-up` · 공유 `share-2` · 위치 `map-pin` · 전화 `phone` · 메일 `mail` · 시간 `clock` · 회원 `user` · 로그아웃 `log-out` · 문서 `file-text` · 비밀번호 보기 `eye`/`eye-off` · 잠금 `lock` · 다시 시도 `refresh-cw`.
 
 ---
 
@@ -248,12 +276,14 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 
 1. `SIAN.md` · `doc/` 확인. 화면설계서가 있으면 `references/spec.md`를 읽고 `SIAN.md`에 "화면설계서" 절을 만든다 — 이후 단계는 그 문서 3장의 우선순위대로. 자료가 없으면 1장 마지막 줄대로 추측하고 `SIAN.md`와 답변 맨 위에 적는다.
 2. 메뉴 트리 (화면설계서가 있으면 설계서의 사이트맵 그대로): **소개 메뉴를 맨 앞, 마이페이지를 맨 뒤.** 그 사이에 주요 서비스 메뉴.
-3. `references/layouts.md` 0~2장 · 5장과 `references/content.md`를 읽는다.
+3. `references/layouts.md` 0~2장 · 5장, `references/inspiration.md`, `references/content.md`를 읽는다. inspiration.md에 패턴이 쌓여 있으면 이번 시안에 쓸 패턴을 4개 이상, 서로 다른 출처 3곳 이상에서 고른다 (한 출처는 2개까지, 같은 업종 · 섹션 분류를 먼저 본다).
 4. **이미 있는 시안을 전부 조사한다** (5-2-1). `SIAN.md`만 믿지 않고 `css/` · `jsp/`의 `sian_*` 폴더를 모두 열어 본다.
 5. 만들 개수를 정한다(요청에 2개가 있으면 2개, 없으면 1개). 시안마다 **콘셉트를 먼저 정한다**: 콘셉트 유형, 대표색, 바탕, 모서리, 헤더 · 비주얼 · 섹션 구조. 5-2 기준을 모든 기존 시안과 하나씩 대조해 통과한 뒤에만 코드를 쓴다. 통과하지 못하면 콘셉트를 다시 정한다.
-6. 시안마다: `DESIGN-sian_N.md` → `layout.css` 토큰 → 헤더 · 푸터 → 메인 섹션 → `mock-data.js` → `ui.js` · `main.js` → `ui.jsp` → `jsp/index.jsp` 시안 목록에 추가.
-7. 아직 없는 화면으로 가는 링크는 `data-soon`. 깨진 링크 0개.
-8. 검사(9장, 특히 "닮음 검사") → `SIAN.md` 시안 지도 · `PAGES.md` 갱신 → 보고(10장).
+   - 섹션 목록을 정할 때 8-7의 하한(섹션 7개 이상 · 사진 칸 4곳 이상 · 진한 색 면 띠 · 채운 강조 판)을 표로 적어 맞춘다.
+6. **사진을 먼저 받는다** (`references/content.md` 3장 절차). 비주얼 · 카드 · 갤러리에 쓸 사진을 칸마다 정해 받고, 받은 사진을 Read로 직접 보고 내용이 맞는지 확인한 뒤 `img/SOURCES.md`에 적는다.
+7. 시안마다: `DESIGN-sian_N.md` → `layout.css` 토큰 → 헤더 · 푸터 → 메인 섹션 → `mock-data.js` → `ui.js` · `main.js` → `ui.jsp` → `jsp/index.jsp` 시안 목록에 추가.
+8. 아직 없는 화면으로 가는 링크는 `data-soon`. 깨진 링크 0개.
+9. 검사(9장, 특히 "닮음 검사" · "완성도 검사") → `SIAN.md` 시안 지도 · `PAGES.md` 갱신 → 보고(10장).
 
 ### 5-2. 새 시안은 이미 있는 **모든** 시안과 달라야 한다
 
@@ -320,6 +350,7 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 | 약관 동의 | `UI.initAgree(묶음)` · `policy_wrap` | 전체 ↔ 개별, 필수/선택 표시, 내용 펼침 |
 | 확인 창 | `UI.confirm(문장, 버튼글자, 위험)` → Promise · `popup_box` | `role="alertdialog"`, 위험이면 확인 버튼 빨강 |
 | 단계 | `UI.goStep(감싼요소, n)` · `step_list` | 현재 단계 `aria-current="step"`, 지난 단계 표시, 제목으로 포커스 |
+| 차트 | `Kit.chart(요소, { type, title, labels, series, unit, center })` (`common/chart-kit.js`) · `chart_box` · `chart_canvas` · `chart_table` | 화면에 보이는 제목(h2 · h3) + 한 줄 설명(기준 시점 · 출처), `chart_canvas`는 `position: relative` + 높이(`--chart_h`) 지정, 범례 · 값 말풍선, 같은 값의 숨김 표(자동), 시리즈 색은 토큰 `--chart_*` |
 | 첨부 | `UI.fileBtn([이름, 크기])` · `file_list` | 내려받기 아이콘 + 파일명 + 크기 한 줄 버튼 |
 | 글 보기 | `bbsView_header` · `bbsView_contents` · `bbsView_file` · `view_paging` | 분류 · 제목 · 작성/등록일/조회(dl), 본문, 첨부, 이전 · 다음 글(dl), 목록 버튼 |
 
@@ -364,10 +395,32 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
   - 글꼴 `--tit_font` · `--txt_font`
   - 기능색 `--ad-primary` · `--ad-secondary` · `--ad-success` · `--ad-danger` · `--ad-warning` · `--ad-info` · `--ad-light` · `--ad-dark` · `--ad-gray` · `--ad-white` (+ 각각 `-rgb`). `btn-*` · `bg_*` · `txt_*`는 이 변수를 쓴다.
   - 글자 · 선 · 면 `--tit_color` · `--txt_strong` · `--txt_color` · `--txt_mute` · `--line_color` · `--line_soft` · `--line_form` · `--bg_soft`
-  - 기준에 없어 추가하는 것(언더바): `--bg_color` · `--fs_*` · `--space_4~120` · `--radius_*` · `--shadow_*` · `--ease_out` · `--dur_*` · `--header_h`
-- 기준 `tokens.css`의 값은 예시다. 시안마다 콘셉트에 맞게 새로 정하고, 회색 글자는 흰 바탕 4.5:1을 넘게 맞춘다.
+  - 기준에 없어 추가하는 것(언더바): `--bg_color` · `--fs_*` · `--space_4~120` · `--radius_*` · `--shadow_*` · `--ease_out` · `--ease_in` · `--dur_fast` · `--dur_base` · `--dur_slow` (8-6-4) · `--header_h` · 어두운 면 위 글자 `--txt_inv` · `--txt_inv_mute`
+- 기준 `tokens.css`의 값은 예시다. 시안마다 콘셉트에 맞게 새로 정하고, 글자색은 8-1-1의 단계 기준에 맞춘다.
 - 본문 글꼴은 Pretendard, 제목 글꼴은 시안마다 하나 (`references/content.md` 4장). 한국어 본문 `line-height` 1.6 이상, `word-break: keep-all`.
 - 공공기관 대표색은 진한 청색 · 남색 · 녹색 · 청록 · 남보라 같은 차분한 색. **형광 · 네온(라임 · 형광 노랑 · 핑크)은 넓은 면 · 띠에 쓰지 않는다.**
+
+#### 8-1-1. 글자색 위계
+
+글자색은 아래 4단계만 쓴다. 한눈에 "제목 → 내용 → 곁들인 정보" 순서로 읽혀야 한다. 단계끼리 색이 비슷하면(예: `#666`과 `#767676`) 위계가 무너지므로, 단계마다 바탕 대비 범위를 지킨다.
+
+| 단계 | 토큰 | 쓰는 곳 | 바탕 대비 (`--bg_color` 기준) |
+|---|---|---|---|
+| 1 제목 | `--tit_color` | 화면 · 섹션 · 카드 제목, 표 머리, 목록 글 제목, 이름-값 표의 이름 | 14:1 이상 |
+| 2 강조 | `--txt_strong` | 값(이름-값 표의 값 · 입력한 값 · 금액), 창 제목, 본문 속 굵은 글 | 10~13:1 |
+| 3 본문 | `--txt_color` | 문단 · 설명 · 표 내용 · 카드 요약 | 6.5~9:1 |
+| 4 보조 | `--txt_mute` | 날짜 · 조회수 · 작성자 · 건수 · 도움말 · placeholder · 출처 · 저작권 | 4.5~5.5:1 |
+
+- 예시 값(흰 바탕): `#1a1d23`(16.9:1) · `#343a44`(11.5:1) · `#555c68`(6.7:1) · `#6c737f`(4.8:1). 회색은 대표색 색상각을 채도 4~10%로 살짝 섞어 시안 색과 어울리게 한다. 순수 `#000`은 쓰지 않는다.
+- **한 덩어리(카드 · 목록 한 줄 · 글 보기 머리) 안에서는 3단계까지만.** 보통 제목(1) + 요약(3) + 날짜 · 분류(4). 제목과 설명을 같은 색으로 두지 않는다.
+- 위계는 색 하나로만 만들지 않는다. **크기 · 굵기 · 색 중 둘 이상**을 같이 바꾼다 (제목은 크고 굵고 진하게, 보조는 작고 보통 굵기에 옅게). 보조 글자를 굵게 하지 않는다.
+- **대표색 글자는 정해진 자리에만:** 링크 · 현재 메뉴 · 지금 단계 · 강조 숫자(D-day · 건수 · 금액 한 곳) · 분류 표시 · 작은 머리글(eyebrow). 문단 · 긴 제목 전체 · 표 내용을 대표색으로 칠하지 않는다. 한 덩어리에 대표색 글자는 한 곳. 대표색 글자도 바탕 대비 4.5:1 이상.
+- 기능색 글자(`txt_danger` · `txt_success` 등)는 상태 · 오류 문장에만. 장식으로 쓰지 않는다.
+- `opacity`나 `rgba(0,0,0,.6)`로 글자를 옅게 만들지 않는다. 항상 단계 토큰을 쓴다 (겹친 바탕에 따라 대비가 달라진다).
+- **연한 면(`--bg_soft` · 대표색 연한 면) 위에서는 그 면 기준으로 대비를 다시 잰다.** 보조(4) 글자가 4.5:1 아래로 떨어지면 그 면에서는 본문(3)을 쓴다.
+- **어두운 면(푸터 · 비주얼 · 진한 띠) 위에서는** 제목 · 본문 `--txt_inv`(흰색 계열, 12:1 이상), 보조 `--txt_inv_mute`(4.5:1 이상) 두 단계만 쓴다. 회색 단계 토큰을 어두운 면에 그대로 쓰지 않는다.
+- 비활성(disabled) 글자만 4.5:1 예외. 그래도 보조(4)보다 옅게 해서 "못 누름"이 보이게 한다.
+- `DESIGN-sian_N.md` 토큰 표에 4단계 + 어두운 면 2단계의 값과 대비 숫자를 적는다.
 
 ### 8-2. AI 티 나는 디자인 금지
 
@@ -398,12 +451,128 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 - 모든 내용은 `.inner` 안. 카드를 화면 끝까지 흘려 잘리게 두지 않는다. **가로 스크롤 0** (`scrollWidth === innerWidth`).
 - 가로 목록은 스크롤바 대신 슬라이드. 한 번에 보이는 카드는 잘리지 않게.
 - `<img>`에 width/height를 넣으면 CSS에서 `height:auto` 또는 `object-fit: cover` + 부모 비율.
-- 움직임은 `transform` · `opacity` 위주, `transition: all` 금지, `prefers-reduced-motion`이면 끈다. 계속 반복되는 움직임은 `will-change: transform` + `translate3d`.
+- 움직임은 8-6을 따른다. 계속 반복되는 움직임은 `will-change: transform` + `translate3d`.
 - 반응형: `.inner` 최대 1440, 화면 최소 360. 분기점은 `max-width` **1440 · 1280 · 1024 · 768 · 640 · 576 · 425** 중에서만. **1920 기준**으로 만들고(본문 가운데, 배경만 양끝까지) 1440 · 1024 · 768 · 425 · 360에서 깨지지 않게.
 
 ### 8-5. 사진 · 장식
 
-사업 모티프 장식은 시안마다 하나, 사진 · 일러스트 · 글꼴은 **무료 + 상업 이용 허용**만, 출처는 `img/SOURCES.md`. 캐릭터 · 마스코트 · 실제 로고 금지. 상세는 `references/content.md` 2~5장.
+사업 모티프 장식은 시안마다 하나, 사진 · 일러스트 · 글꼴은 **무료 + 상업 이용 허용**만, 출처는 `img/SOURCES.md`. 사진은 꼭 받아서 쓴다 (개수 · 쓰는 법은 8-7-1, 받는 절차는 `references/content.md` 3장). 캐릭터 · 마스코트 · 실제 로고 금지. 상세는 `references/content.md` 2~5장.
+
+### 8-6. 움직임 — 부드럽게 옮기고 여닫기
+
+움직임은 "무엇이 어디서 와서 어디로 갔는지" 알려 주는 데만 쓴다. 꾸미려고 움직이지 않는다. 화면이 깜빡이거나, 열릴 때는 부드러운데 닫힐 때 툭 사라지면 실제 사이트처럼 보이지 않는다.
+
+#### 8-6-1. 페이지 이동 (View Transitions)
+
+- `reset.css`에 `@view-transition { navigation: auto; }`. 같은 사이트 안 화면 이동이 깜빡임 없이 서서히 바뀐다. 지원하지 않는 브라우저는 평소처럼 넘어가므로 따로 막지 않는다.
+- 헤더 · 푸터는 제자리: `.header_wrap { view-transition-name: site_header; }` · 푸터도 같은 방식. 바뀌는 것은 본문만.
+- 본문 넘김은 시안마다 하나: 서서히 바뀜 / 살짝(12px 안팎) 올라오며 바뀜 / 서브 머리는 두고 `sub_con`만 바뀜. `::view-transition-old(root)` · `::view-transition-new(root)`에 `--dur_slow` · `--ease_out`.
+- **이어지는 요소:** 목록 사진 → 상세 큰 사진, 카드 제목 → 상세 제목처럼 같은 것이 다음 화면에도 있으면 이어서 움직인다. 누른 항목에만 `view-transition-name: item_img`를 넣고(`pageswap` 때 JS로), 상세 화면은 큰 사진에 같은 이름(`pagereveal` 때). 한 화면에 같은 이름은 하나만.
+- 탭 · 거르기 · 쪽 번호처럼 같은 화면 안에서 내용만 바뀌면 `document.startViewTransition`을 쓸 수 있다 (없으면 바로 바꿈).
+- 뒤로 가기도 같은 방식으로 자연스러워야 한다. 이동 중 스크롤이 튀지 않는지 본다.
+
+#### 8-6-2. 여닫기 — 열림과 닫힘 둘 다
+
+- 대상: 전체 메뉴 · 하위 메뉴 · 드롭다운 · 선택 상자 목록 · 확인 창 · 큰 보기 · 서랍 · 아코디언 · 토스트 · 검색 창.
+- **모두 `App.show` · `App.hide`로 여닫는다** (4-4). CSS는 기본(닫힘) 모양과 `[data-state="open"]` 모양 두 개만 쓰고, 둘 사이를 `transition`으로 잇는다. `hidden`은 닫힘 움직임이 끝난 뒤에만 붙는다. 클래스나 `display`를 바로 바꿔 툭 나타나고 사라지게 하지 않는다.
+- 나오는 방향은 누른 곳에서:
+  - 하위 메뉴 · 드롭다운: 버튼 쪽을 기준점(`transform-origin`)으로 살짝 커지며(0.96 → 1) + 서서히 · 아래로 4~8px
+  - 서랍: 붙은 쪽 가장자리에서 밀려 나옴. 전체 화면 사이트맵 · 시트: 위나 아래에서
+  - 창: 가운데서 살짝 커지며(0.96 → 1) + 뒤 막이 따로 서서히 어두워짐(막은 창보다 조금 빨리)
+  - 아코디언: 높이가 열리고(`slidePanel`) 화살표 아이콘이 180° 돎
+  - 토스트: 아래에서 8~12px 올라오고, 정해진 시간 뒤 같은 길로 내려가며 사라짐
+- 닫힘은 열림보다 짧게(약 70%), 가속 곡선(`--ease_in`)으로.
+- 여닫는 중 다시 누르면 지금 위치에서 되돌아간다 (`transition`이라 자연스럽게 됨, `animation` 키프레임으로 만들지 않는다).
+- 포커스는 열림 움직임이 시작될 때 바로 옮기고(기다리지 않음), 닫힐 때도 바로 원래 버튼으로 돌려준다.
+
+#### 8-6-3. 탭 · 거르기 · 목록
+
+- 탭: 밑줄 · 알약 표시가 고른 탭으로 미끄러져 옮겨 간다 (`--tab_x` · `--tab_w`, `transform: translateX` + `width`는 표시 막대 하나만 예외). 패널은 짧게 사라졌다(`--dur_fast`) 나타남.
+- 거르기 · 검색 · 쪽 번호로 목록을 다시 그리면: 이전 내용 서서히 사라짐 → 스켈레톤(짧을 때 생략) → 새 줄이 앞 6줄만 30~40ms 간격으로 차례로 나타남(`Kit.stagger`). 7번째 줄부터는 한 번에.
+- 스켈레톤 → 내용은 자리를 그대로 두고 서서히 바뀐다 (높이가 튀지 않게 스켈레톤 크기를 실제와 맞춘다).
+- 슬라이드(Swiper) 넘김 속도는 `--dur_slow` 안팎, 곡선은 `--ease_out`. 자동 넘김 간격은 5초 이상.
+
+#### 8-6-4. 시간 · 곡선 토큰
+
+| 토큰 | 값 (예) | 쓰는 곳 |
+|---|---|---|
+| `--dur_fast` | 120ms | 호버 · 눌림 · 색 바뀜 · 탭 패널 · 닫힘 대부분 |
+| `--dur_base` | 200ms | 하위 메뉴 · 드롭다운 · 토스트 · 아코디언 |
+| `--dur_slow` | 320ms | 창 · 서랍 · 전체 메뉴 · 페이지 넘김 · 슬라이드 |
+| `--ease_out` | `cubic-bezier(.2, .8, .2, 1)` | 나타남 · 열림 · 이동 |
+| `--ease_in` | `cubic-bezier(.4, 0, 1, 1)` | 사라짐 · 닫힘 |
+
+- 값은 시안마다 조금씩 달라도 되지만 세 단계 구조와 이름은 같게. CSS · JS 어디서나 이 토큰만 (JS는 `getComputedStyle`로 읽는다).
+- 움직이는 거리는 8~16px, 크기 변화는 0.96~1 사이. 그 이상 크게 날아오지 않는다.
+- **금지:** 튕기는 효과(bounce · elastic · 되돌아 넘치는 곡선), 0.5초 넘는 여닫기, `transition: all`, `width` · `height` · `top` · `left` · `margin` 애니메이션(아코디언 `slidePanel`과 탭 표시 막대만 예외), 모든 섹션에 같은 스크롤 등장, 숫자 올라가는 카운트업, 마우스를 따라다니는 효과, 큰 패럴랙스.
+- 스크롤 등장(`data-reveal`)은 메인에서 2~3곳만, 한 번 나타나면 다시 숨기지 않는다.
+
+#### 8-6-5. 작은 반응과 움직임 줄이기
+
+- 버튼 · 카드 링크: 누르는 동안 `scale(.98)`(`--dur_fast`). 호버 모양은 시안마다 하나로 통일 (예: 색만 / 밑줄 자람 / 화살표가 4px 옮겨 감). 모든 카드가 떠오르며 그림자가 커지는 호버는 쓰지 않는다.
+- 같은 화면 안 이동(목차 · 맨 위로)은 `scroll-behavior: smooth`, 헤더 높이만큼 `scroll-margin-top`.
+- **`prefers-reduced-motion: reduce`이면 전부 끄지 않는다:** 이동 · 크기 변화 · 페이지 넘김의 이동 · 이어지는 요소 · 차례 등장 · 자동 넘김 · 부드러운 스크롤은 끄고, 서서히 나타나고 사라지기(`opacity`, `--dur_fast`)만 남긴다. 상태가 바뀐 것은 보이게 하고 어지러움은 없앤다.
+
+### 8-7. 완성도 하한 — 문서처럼 보이지 않게
+
+규칙을 다 지켜도 사진 없이 글자 · 선 · 표만 있으면 "관공서 문서"처럼 밋밋해진다. 아래는 사용자가 따로 정하지 않는 한 **모든 사용자 시안이 넘어야 하는 바닥**이다. 메인 섹션을 정할 때(5-1의 5번) 표로 적어 맞추고, 9-2 "완성도 검사"로 확인한다.
+
+#### 8-7-1. 사진
+
+- 메인에 **사진이 들어간 칸 4곳 이상** (비주얼 1 + 카드 · 갤러리 · 소식 · 공간 등 3 이상). 서브 안내 화면(소개 · 시설 · 공간 · 프로그램)도 화면마다 사진 1장 이상.
+- 비주얼은 **큰 사진(또는 사진 슬라이드)** 또는 **화면 폭 절반 이상을 덮는 진한 대표색 면 + 사진 한 장** 중 하나. 밝은 바탕에 상자 하나만 놓인 비주얼은 금지.
+- 사진은 실제로 받아서 `img/sian_N/`에 둔다 (`references/content.md` 3장). "사진 자리" 회색 상자 · 도식으로 대신하는 것은 사진을 받을 수 없는 환경이거나 사용자가 원할 때만이고, 그때는 보고에 "사진 자리 N곳"을 적는다.
+- 사진 다루기: 같은 칸 사진은 같은 비율(카드 4:3 · 넓은 판 16:9 · 세로 3:4), `object-fit: cover`, 모서리는 그 시안 카드 둥글기를 따른다. 사진 위 글자는 어두운 막(그라데이션) 위에만. 사진 위 왼쪽 위에 상태 배지(예: "오늘 2타임 남음")를 얹는 식으로 정보를 겹친다.
+
+#### 8-7-2. 대표색은 면으로도 쓴다
+
+8-1-1의 "대표색 글자는 정해진 자리에만"은 **글자** 규칙이다. 면은 아끼지 않는다.
+
+- 메인에 **진한 대표색(또는 대표색을 아주 어둡게 한 색) 전체 폭 띠 1개 이상** (푸터 제외). 그 안의 글자는 `--txt_inv` 2단계.
+- **대표색으로 채운 강조 판 1개 이상** — 대표 공고 · D-day 카드 · 주요 행동 판처럼 한 섹션의 주인공 하나.
+- 바탕 톤을 두 가지 이상 번갈아 쓴다 (흰 · 연한 면 · 진한 띠). 미색 · 흰색만 위아래로 이어지면 실패.
+- 주요 버튼은 대표색 채움. 테두리 버튼만 있는 섹션이 메인 전체에서 절반을 넘지 않게.
+
+#### 8-7-3. 내용 밀도
+
+- 메인 섹션은 비주얼 · 바로가기 · 관련기관 띠를 빼고 **7개 이상** (공공기관 사이트 기준). 내용이 적은 사업이면 소식 · 카드뉴스 · 일정 · 공간 · 후기 · 숫자 현황 · 자주 묻는 질문 요약에서 고른다.
+- 섹션 하나에 정보 단위(카드 · 줄 · 칸)는 3개 이상. 한 섹션에 항목 하나만 크게 두는 것은 그 섹션이 "대표 하나 + 목록"일 때만.
+- 1440 스크린샷에서 내용 없는 빈 띠가 화면 높이(900)의 1/3을 넘는 곳 0.
+- 섹션 위아래 여백은 `--section_gap` 하나로, 1440 기준 96~128px. 그보다 크게 띄우지 않는다.
+
+#### 8-7-4. 마감 손질 점검표
+
+부품마다 아래 손질이 들어가야 "다듬어진" 화면으로 보인다. 시안 콘셉트에 맞게 모양은 바꾸되 빼지 않는다.
+
+| 부품 | 들어가야 할 손질 |
+|---|---|
+| 섹션 머리 | 작은 머리글(대표색) + 제목(핵심 낱말 하나 대표색 가능) + 한 줄 설명 + 오른쪽 더보기(화살표) 또는 슬라이드 조작 |
+| 사진 카드 | 사진 + 사진 위 상태 배지 + 분류 작은 글 + 제목 + 가는 구분선 아래 이름-값 두 줄(예: 용도 · 운영 시간) |
+| 주요 버튼 | 글자 + 오른쪽 화살표 아이콘(원 안에 넣거나 옆에) · 누름 반응 |
+| 목록 한 줄 | 왼쪽 분류 칩 또는 큰 날짜 숫자 + 제목 + 보조 정보 한 줄 + 오른쪽 상태(D-day · 접수 중) |
+| 숫자 | 날짜 · D-day · 금액 · 잔여석은 큰 숫자 + 작은 단위 |
+| 카드 · 판 | 그림자 2단계만: 카드는 아주 옅게(또는 선), 떠오른 판(비주얼 위 바로가기 · 창)은 진하게. 사진 카드는 둥글기 + 옅은 그림자 또는 선 중 하나 |
+| 바로가기 | 아이콘 + 이름 + 보조 한 줄(예: "11.26 마감 · D-3"), 첫 칸 또는 고른 칸만 강조 |
+| 아이콘 버튼 | 원 또는 네모 테두리 안에, 이전 · 다음 · 정지는 한 묶음 |
+
+#### 8-7-5. 여백 · 균형
+
+칸 사이가 좁으면 정보가 많아도 답답하고 싸 보인다. 1440 기준 아래 값을 바닥으로 잡고, `--space_*` 토큰으로만 쓴다.
+
+| 자리 | 1440 기준 | 768 이하 |
+|---|---|---|
+| 카드 · 칸 묶음 사이 (`gap`) | 28~40px | 16~20px |
+| 카드 안쪽 여백 | 24~32px | 20px |
+| 섹션 머리 → 내용 | 40~56px | 28~32px |
+| 섹션 위아래 (`--section_gap`) | 96~128px | 64~72px |
+| 목록 한 줄 위아래 | 20~24px | 16px |
+| 나란한 두 단(7:5 · 2:1 등) 사이 | 48~80px | 쌓을 때 32px |
+| 글 덩어리 안 (제목 → 설명 → 정보) | 8 · 12 · 16 · 24로 점점 넓게 | 같음 |
+
+- **균형:** 나란한 두 단은 시각 무게(사진 · 색 면 · 큰 글자)를 한쪽에 몰지 않는다. 큰 사진 쪽 옆에는 글 덩어리를 넉넉한 여백과 함께 둔다. 두 단의 윗선 또는 아랫선 중 하나는 맞춘다.
+- **정렬선:** 섹션 머리 · 카드 묶음 · 목록의 왼쪽 끝은 `.inner` 안쪽 선 하나에 맞춘다. 사진만 걸치기 장치로 빠져나갈 수 있다.
+- **같은 간격 반복 금지:** 모든 칸 사이를 같은 값으로 두지 않는다. 묶음 안(좁게) < 묶음 사이(넓게) < 섹션 사이(가장 넓게)로 단계를 둔다.
+- 9-2 "완성도 검사"에서 1440 · 425 스크린샷을 보고, 칸 사이 16px 이하로 붙어 보이는 곳(선으로 나눈 목록 제외)과 한쪽으로 쏠린 두 단을 고친다.
 
 ---
 
@@ -415,10 +584,13 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
   - JSP · HTML 안의 `style=` · `<style` · 내용 있는 `<script>` · `on*=` 속성
   - CSS의 `display: grid`, 허용 밖 분기점 (사용자 8-4 · 관리자 `ADMIN.md` 8장)
   - 토큰 파일(`layout.css` · 관리자 `common.css`의 `:root`) 밖 CSS의 hex 색 · px 값 (1px 선 · 아이콘 크기 같은 예외는 그 줄에 `/* ok */` 주석)
-  - 클래스 이름: 사용자 시안(`css/sian_*` · `jsp/sian_*`)은 4-7 · `references/naming.md` 규칙, 관리자(`css/cms` · `jsp/cms`)는 `ADMIN.md` 4장 규칙. `bx` · `bx-*` · `swiper-*`는 건너뛴다
+  - 클래스 이름: 사용자 시안(`css/sian_*` · `jsp/sian_*`)은 4-7 · `references/naming.md` 규칙, 관리자(`css/cms` · `jsp/cms`)는 `ADMIN.md` 4장 규칙. `icon-*` · `bx` · `bx-*` · `swiper-*`는 건너뛴다. 시안 CSS에 `icon-`으로 시작하는 클래스를 정의하면 위반
+  - 아이콘 (4-10): `bxs-` 사용, 로고(`bxl-`) 밖의 `bx-`가 `DESIGN-sian_N.md` "boxicons로 쓴 아이콘" 목록에 없음, 같은 부모 아래 `icon-*`와 `bx`가 섞임, boxicons를 쓰지 않는데 boxicons CSS를 건 head
+  - 글자색 위계 (8-1-1): `layout.css` `:root`의 `--tit_color` · `--txt_strong` · `--txt_color` · `--txt_mute`(+ 있으면 `--txt_inv` · `--txt_inv_mute`)를 `--bg_color`(없으면 흰색) 기준 대비로 계산해 단계 범위를 벗어나면 위반. 토큰 파일 밖 `color:` 값이 `var(--…)` · `inherit` · `currentColor` · `transparent`가 아니거나, 글자에 `rgba(…)` · `opacity`로 옅게 만든 줄
   - 공통 JS(`js/common/`)의 `classList.add/remove/toggle` (상태는 속성으로 — 4-4)
+  - 움직임 (8-6): `transition: all`, 토큰 밖 시간 · 곡선 값(`ms` · `s` · `cubic-bezier` · `ease`가 `var(--dur_*)` · `var(--ease_*)` 밖에 있음, 차례 등장 `calc(var(--i) * 35ms)`는 예외), `width` · `height` · `top` · `left` · `margin`을 `transition`/`@keyframes`로 움직임(`slidePanel` · 탭 표시 막대는 그 줄에 `/* ok */`), bounce처럼 1을 넘는 `cubic-bezier` 값, 0.5초 넘는 값, `reset.css`에 `@view-transition` 없음, 시안 JS가 `App.show/hide` 대신 `hidden`을 직접 바꿈(`js/sian_*`의 `.hidden =` · `toggleAttribute('hidden'`), `prefers-reduced-motion` 블록 없는 CSS 파일에 `transform` 움직임
   - 표 `th` · `col`의 px 너비, `<main>` 안 `<aside>`
-  - `references/content.md` 1장 금지 낱말 (제목 · 설명 문구). 화면설계서에서 그대로 옮긴 문구는 건너뛴다 (`SIAN.md` "화면설계서" 절의 문구 목록과 대조)
+  - `references/content.md` 1장 금지 낱말 (제목 · 설명 문구). 화면설계서에서 그대로 옮긴 문구 · 사용자가 정해 준 문구는 건너뛴다 (`SIAN.md`에 "지정 문구"가 들어간 제목 아래 `- ` 목록으로 적어 두면 스크립트가 그 문장 안의 글을 뺀다)
   - `--all`일 때: 시안 지도(`SIAN.md`)에 모든 `sian_*` 폴더가 있는지, 메인마다 카드 슬라이드(`swiper` 묶음, 관련기관 띠 제외) 1개 이하인지
 - 사용법: `python tools/check_sian.py 파일…`(그 파일만), `python tools/check_sian.py --all`(모든 시안). 위반이 있으면 "파일:줄 — 규칙(장 번호) — 고칠 방법"을 stderr에 쓰고 종료 코드 2, 없으면 0.
 - `--hook` 모드: 표준입력 JSON을 읽는다. PostToolUse면 `tool_input.file_path`(jsp · html · css · js일 때만)를 검사하고, Stop이면 `--all`로 검사한다. Stop에서 `stop_hook_active`가 true면 무한 반복을 막기 위해 결과만 쓰고 0으로 끝낸다.
@@ -432,6 +604,12 @@ JSP 기준. HTML이면 `jsp/` 대신 `html/`, 확장자 `.html`.
 ```
 
 - 훅이 위반을 알려 오면 그 자리에서 고친다. 통과시키려고 스크립트를 느슨하게 고치지 않는다. 규칙이 바뀌면(7장 "요청 규칙") 스크립트도 같이 고친다.
+- **브라우저 검사 스크립트 `tools/qa_sian.js`** (Node + Playwright, 9-2의 "맨 위로 · 메뉴 · 전환 · 캡쳐" 네 항목). 없으면 만들고, 있으면 그대로 쓴다.
+  - 사용법: `node tools/qa_sian.js <시안번호> [--base 서버주소] [--only top,menu,vt,shots] [--page 경로낱말] [--out 폴더]`. 문제가 있으면 "[종류] 화면 — 내용"을 stderr에 쓰고 종료 코드 2.
+  - `top`: 메인과 첫 목록 화면에서 끝까지 내린 뒤 맨 위로 버튼을 눌러 맨 위(scrollY 0)로 가는지. 버튼 주소는 `href="#top"`(문서 맨 위). 고정 · sticky 헤더의 id로 가게 하면 이미 화면 안에 있어 움직이지 않는다
+  - `menu`: 그 시안의 **모든 화면**에서 주 메뉴 항목마다 마우스를 올려 하위 메뉴 링크가 새로 보이는지. 하나라도 안 보이면 실패
+  - `vt`: 이어지는 요소(`data-vt`)가 있는 **모든 목록**에서 첫 항목을 눌러 상세로 갈 때, 전환 중간에 글자 그림 너비가 원래의 1.3배를 넘으면 실패 (사진은 늘어나도 된다)
+  - `shots`: 메인은 1920 · 1440 · 1024 · 768 · 425 · 360, 서브는 1440 · 360으로 세로로 잘라 저장 (기본 폴더: 임시 폴더 `sian_qa/sian_N/shots`, 돌릴 때마다 비우고 다시 찍음)
 
 ### 9-1. 도구 확인
 
@@ -443,17 +621,26 @@ Playwright(브라우저 MCP 또는 파이썬/노드 패키지), axe-core, 로컬
 
 ### 9-2. 자동 검사 항목
 
-- 1920 · 1440 · 1024 · 768 · 425 · 360 너비 스크린샷 → 직접 보고 어색한 곳 고치기 (최대 2회 반복)
+- **`node tools/qa_sian.js N`을 항상 돌린다** (9-0). 메뉴 · 전환 문제 0건이어야 보고한다
+- **캡쳐는 직접 열어 본다** (`qa_sian.js`의 `shots` 결과, 메인 6너비 + 모든 서브 1440 · 360): 자동 검사(axe · 클래스 · 흐름)는 "보이는 모양"을 못 잡는다. 특히 아래를 하나씩 본다. 못 본 화면이 있으면 보고에 "캡쳐로 본 화면 · 너비"를 적는다 (최대 2회 고치고 다시 찍기)
+  - 배경색이 바뀌는 경계(두 톤 배경 · 비율로 나눈 `linear-gradient`)에 걸친 버튼 · 칩 · 카드, 바탕과 같은 색이라 사라진 테두리 · 글자
+  - 오른쪽이 잘린 표 · 글자 (옆으로 밀리는 표는 밀 수 있다는 표시가 있는지, 휴대폰에서는 줄마다 쌓는 편이 나은지)
+  - 사진 위 글자가 밝은 사진에 묻히는지, 섹션 사이 빈 공간이 다른 곳의 두 배쯤 되는지, 겹친 카드가 다른 요소를 가리는지
+- **헤더 동작은 공통 파일에** : 메뉴 · 헤더처럼 모든 화면에 있는 부품의 동작은 `ui.js`(또는 `core.js`)에 둔다. 메인 전용 `main.js`에 두면 서브 화면에서 동작하지 않는다 (`qa_sian.js menu`가 잡는다)
 - 콘솔 오류 0, 404 0, 가로 넘침 0
 - axe 위반 0 (메인 · 모든 서브 화면, wcag2a · wcag2aa · wcag21aa · best-practice)
 - 모든 화면의 링크를 모아 열어 보기 → 깨진 링크 0
 - **키보드 가두기 테스트** (axe는 못 잡는다): 모든 시안 메인에서 1920 · 425 너비로 전체 메뉴를 열고 Tab 40번 → 포커스가 메뉴 · 메뉴 버튼 밖으로 나가면 실패. 모든 창(확인 창 · 큰 보기 · 신청 창)도 같은 방식. Esc로 닫은 뒤 `inert`가 남지 않는지
 - **화면설계서가 있으면:** `references/spec.md` 5장의 검사(화면 수, 대조표 없음 0, 문구, 정해진 배치, 화면 이동)
 - 흐름: 신청(단계 → 완료 → 조회 → 취소), 가입, 로그인 → 마이페이지, 검색, 탭 `?tab=`, 상세 `?id=`. 날짜 · 시간 선택처럼 눌러야 나타나는 영역을 펼친 뒤 axe를 한 번 더
-- 이름: 화면에 붙은 클래스(JS가 붙인 것 포함) vs CSS 정의 대조 → 스타일 없는 클래스 0, 규칙 밖 이름 0 (`btn-*` · `just-end` · `align-*` · `bx` · `bx-*` · `swiper-*` 밖의 하이픈, 기준 카멜 이름 밖의 대문자, `__`, `on` 밖의 상태 클래스)
+- 이름: 화면에 붙은 클래스(JS가 붙인 것 포함) vs CSS 정의 대조 → 스타일 없는 클래스 0, 규칙 밖 이름 0 (`btn-*` · `just-end` · `align-*` · `icon-*` · `bx` · `bx-*` · `swiper-*` 밖의 하이픈, 기준 카멜 이름 밖의 대문자, `__`, `on` 밖의 상태 클래스)
 - 기본 모양 그대로인 버튼 · 입력 (계산된 스타일로 브라우저 기본 배경 · 테두리 · 13.33px 글자)
 - 코드: JSP/HTML 안 `style=` · `<style` · 인라인 script · `onclick` 0, CSS `display: grid` 0, 표 `th` · `col` px 너비 0, `<main>` 안 `<aside>` 0, 허용 밖 분기점 0
-- 불러오기: 아이콘이 모두 boxicons, `base-css/`를 직접 걸지 않음, 사용자 화면이 `css/cms/`를 걸지 않음
+- **차트** (6-3): 차트가 있는 화면마다 콘솔 오류 0, canvas마다 `aria-label`과 같은 값의 표(`table.sr_only`)가 붙었는지, 마우스를 올리면 값 말풍선이 뜨는지, 768 · 360 너비에서 글자 · 범례가 겹치거나 잘리지 않는지 캡쳐로 본다. `prefers-reduced-motion`에서 애니메이션이 꺼지는지
+- 불러오기: 아이콘이 Lucide(+ 4-10의 두 경우만 boxicons), 아이콘 글꼴 404 0(네모 · 빈칸으로 보이는 아이콘 0), `base-css/`를 직접 걸지 않음, 사용자 화면이 `css/cms/`를 걸지 않음
+- **움직임** (8-6): 메인 → 서브 → 상세 → 뒤로 가기를 이어서 녹화(또는 연속 스크린샷)해 깜빡임 · 헤더 흔들림 · 스크롤 튐이 없는지, 목록 사진 → 상세 사진이 이어지는지 본다. 목록 제목 → 상세 제목이 이어질 때 글자가 상자 너비로 늘어나 크게 번쩍이지 않는지(`qa_sian.js vt`, 고치는 법: `::view-transition-old/new(이름) {width: auto; height: auto;}`). 전체 메뉴 · 하위 메뉴 · 드롭다운 · 창 · 아코디언 · 토스트를 하나씩 열고 닫으며 닫힐 때도 움직이는지(닫기 직후 `hidden`이 바로 붙지 않고 `--dur_*` 뒤에 붙는지), 여닫는 중 다시 눌러도 멈추거나 깨지지 않는지. `prefers-reduced-motion: reduce`로 다시 열어 이동은 없고 서서히 나타나기만 남는지
+- **글자색 위계** (8-1-1): 계산된 스타일로 화면의 글자색을 모아 4단계 + 어두운 면 2단계 + 대표색 · 기능색 밖의 색이 0인지, 카드 · 목록 한 줄 안 단계 수 3 이하인지, 모든 글자 대비 4.5:1 이상(axe와 별도로 연한 면 위 보조 글자 확인). 1440 스크린샷을 흑백으로 바꿔 보고 제목 · 본문 · 보조가 세 층으로 구분되는지 눈으로 본다
+- **완성도 검사** (8-7, 메인마다): 사진이 보이는 칸 4곳 이상(`img` · 배경 사진 수), 비주얼이 큰 사진 또는 진한 색 면인지, 진한 대표색 전체 폭 띠 1개 이상 · 채운 강조 판 1개 이상, 섹션 7개 이상, 1440 스크린샷에서 내용 없는 빈 띠 300px 넘는 곳 0. 8-7-4 점검표를 부품마다 대조. 하나라도 못 미치면 섹션 구성(5-1의 5번)으로 돌아간다
 - **닮음 검사** (새 시안 × 기존 시안 전부):
   - 숫자: 토큰에서 대표색 색상각 차이(30° 미만이면 실패, 사용자가 색을 정한 경우 제외), 둥글기 대표값 · 바탕색 밝기 비교
   - 눈: 1440 메인 첫 화면 스크린샷을 기존 시안 하나씩과 나란히 놓고, "같은 사람이 같은 틀로 만든 것처럼 보이는가"를 본다. 그렇게 보이면 실패
@@ -470,13 +657,23 @@ Playwright(브라우저 MCP 또는 파이썬/노드 패키지), axe-core, 로컬
 - [ ] 키보드(Tab · Enter · Esc · 화살표)만으로 메뉴 · 탭 · 창 · 폼을 쓸 수 있고 포커스 테두리가 보인다
 - [ ] 전체 메뉴 · 확인 창을 연 채로 Tab을 계속 눌러도 포커스가 창 뒤로 넘어가지 않는다
 - [ ] 회색 글자도 읽기 어렵지 않다
+- [ ] 제목 · 본문 · 날짜 같은 보조 정보가 색 · 크기로 확실히 구분되고, 대표색 글자가 링크 · 강조 숫자 같은 몇 곳에만 있다
+- [ ] 아이콘 모양(선 굵기 · 모서리)이 한 화면 안에서 고르다
+- [ ] 화면을 옮길 때 하얗게 깜빡이지 않고, 헤더가 흔들리지 않는다 (크롬 · 엣지 · 사파리)
+- [ ] 목록에서 제목을 눌러 상세로 갈 때 제목이 순간적으로 크게 보이지 않는다
+- [ ] 서브 화면 여러 곳에서도 상단 메뉴에 마우스를 올리면 하위 메뉴가 열린다
+- [ ] 배경색이 바뀌는 경계에 걸쳐 잘려 보이거나 테두리가 사라진 버튼이 없다
+- [ ] 메뉴 · 창 · 아코디언이 열릴 때와 닫힐 때 모두 부드럽게 움직이고, 튕기거나 느리지 않다
+- [ ] 운영체제의 "동작 줄이기"를 켜면 날아오는 움직임은 사라지고 서서히 나타나기만 남는다
 - [ ] 폼을 비워 제출하면 오류 문장이 칸 아래에 나오고 첫 칸으로 이동한다
 - [ ] 탈퇴 · 취소는 빨간 버튼이고 확인 창이 뜬다, 첨부는 아이콘 + 파일명 + 크기
 - [ ] 목록 주소에 `?state=empty` · `?state=error`를 붙이면 빈 화면 · 오류 화면이 나온다
 - [ ] 브라우저 기본 모양 버튼 · 선택 상자가 없다
 - [ ] 새 시안 메인 첫 화면이 예전 시안 어느 것과도 "같은 틀에 색만 바꾼 것"처럼 보이지 않는다 (대표색 계열 · 바탕 · 모서리 · 사진 비중)
 - [ ] 시안끼리 헤더 · 메뉴 · 푸터 · 버튼 모양이 다르다
+- [ ] 메인에 사진이 4곳 이상 있고, 진한 대표색 띠와 대표색으로 채운 판이 있다. 글자 · 표만 있는 문서처럼 보이지 않는다
 - [ ] 메인에 카드 슬라이드가 한 번뿐이고, 섹션마다 모양(목록 · 모자이크 · 타임라인 · 표 · 달력 등)이 다르며, 겹치기 · 비대칭 · 큰 숫자 같은 변화가 세 군데 이상 있다
+- [ ] 그래프에 마우스를 올리면 값이 뜨고, 범례가 있으며, 휴대폰 너비에서 글자가 겹치지 않는다
 - [ ] 표 칸 너비가 화면 폭을 바꿔도 비율대로 늘고 준다
 - [ ] 이상한 문구(영문 슬로건, 느낌표 남발, 실제 기관명)가 없다
 - [ ] 사진 · 일러스트 · 글꼴이 모두 `img/SOURCES.md`에 있고, 캐릭터 그림 · 실제 로고가 없다
@@ -489,7 +686,8 @@ Playwright(브라우저 MCP 또는 파이썬/노드 패키지), axe-core, 로컬
 
 - 만든 것: 시안 번호 · 콘셉트 이름 한 줄씩 (메인을 2개 만들었으면 두 시안이 무엇이 다른지, 그리고 가장 닮은 기존 시안과 무엇이 다른지), 화면 수
 - 추측한 부분이 있으면 무엇을 어떻게 추측했는지
+- 쓴 레퍼런스 패턴 번호와 출처 수 (inspiration.md에 패턴이 있을 때)
 - 화면설계서가 있었으면: 기준 판, 협의 항목 · 회신 대기 목록, 설계서끼리 어긋나 한쪽을 고른 곳
-- 검사 결과: 자동이면 "넘침 · 오류 · 접근성 · 키보드 0건"처럼, 점검표면 확인 부탁할 항목. **실제로 돌린 검사만 적고**, 못 돌린 항목은 "못 함 + 이유"로 적는다
+- 검사 결과: 자동이면 "넘침 · 오류 · 접근성 · 키보드 · 메뉴 · 전환 0건, 캡쳐로 본 화면 N개 · 너비"처럼, 점검표면 확인 부탁할 항목. **실제로 돌린 검사만 적고**, 못 돌린 항목은 "못 함 + 이유"로 적는다
 - 사진 자리로 남긴 곳, 사용자가 지워야 할 옛 파일이 있으면 목록
 - 다음 단계 한 줄: 메인 1개면 "`전체 시안 만들기`로 진행하거나, 다른 안도 보려면 `메인 시안 만들기`", 메인 2개면 "마음에 드는 시안 번호와 함께 `전체 시안 만들기`", 전체면 "고칠 점을 말해 주세요"

@@ -3,7 +3,7 @@
 <html lang="ko">
 <head>
   <%@ include file="/jsp/sian_5/include/head.jsp" %>
-  <title>프로토랩 | 도면 한 장으로 시작하는 시제품</title>
+  <title>한결시민지원원 | 시설 · 장비 예약</title>
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_5/home.css">
   <script src="${pageContext.request.contextPath}/js/sian_5/home.js" defer></script>
 </head>
@@ -11,193 +11,210 @@
   <%@ include file="/jsp/sian_5/include/header.jsp" %>
 
   <main id="main">
-    <%-- 1. 히어로 + 즉시 견적 계산기 --%>
-    <section class="hero" id="quote" aria-labelledby="hero-title">
-      <div class="hero_bg" aria-hidden="true"></div>
-      <div class="inner hero_in">
-        <div class="hero_copy">
-          <p class="hero_eye txt_mono" data-reveal><span></span>INSTANT QUOTE · 24H</p>
-          <h1 class="hero_tit" id="hero-title" data-reveal data-reveal-delay="1">도면 한 장이면<br>내일 <em>시제품</em>이<br>나와요</h1>
-          <p class="hero_desc" data-reveal data-reveal-delay="2">3D 프린팅 · 레이저 · CNC 가공까지. 크기와 수량만 고르면 금액과 출고일이 바로 계산됩니다.</p>
-          <dl class="hero_stat" data-reveal data-reveal-delay="3">
-            <div><dt>누적 제작</dt><dd class="txt_mono"><span data-count="18400">0</span>건</dd></div>
-            <div><dt>평균 납기</dt><dd class="txt_mono">2.3일</dd></div>
-            <div><dt>재주문율</dt><dd class="txt_mono"><span data-count="74">0</span>%</dd></div>
-          </dl>
-        </div>
+    <h1 class="blind">한결시민지원원 시설 · 장비 예약 누리집</h1>
 
-        <div class="calc" data-reveal data-reveal-delay="2">
-          <div class="calc_head">
-            <h2 class="calc_tit">즉시 견적 계산기</h2>
-            <p class="calc_hint txt_mono">단위 · 원(VAT 별도)</p>
-          </div>
-          <form class="calc_form" id="calc" novalidate>
-            <fieldset class="calc_proc">
-              <legend class="calc_lbl">공정</legend>
-              <div class="proc_seg" data-proc-seg></div>
-            </fieldset>
-            <div class="calc_row">
-              <div class="calc_fld">
-                <label class="calc_lbl" for="calc-mat">소재</label>
-                <select class="input" id="calc-mat" data-mat></select>
-              </div>
-              <div class="calc_fld">
-                <span class="calc_lbl" id="qty-label">수량</span>
-                <div class="step" role="group" aria-labelledby="qty-label">
-                  <button type="button" data-qty="-1" aria-label="수량 줄이기">−</button>
-                  <input class="txt_mono" type="number" inputmode="numeric" min="1" max="500" value="5" data-qty-input aria-labelledby="qty-label">
-                  <button type="button" data-qty="1" aria-label="수량 늘리기">+</button>
+    <%-- 1. 메인 비주얼: 전체 폭 슬라이드 (페이드, 자동 넘김 + 정지 버튼) --%>
+    <section class="hero" aria-roledescription="carousel" aria-label="주요 안내">
+      <div class="swiper hero_sw">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide hero_sl">
+              <img class="hero_img" src="${pageContext.request.contextPath}/img/main/hero-lounge.jpg" alt="본관 1층 시민 라운지. 큰 창으로 햇빛이 들고 의자와 테이블이 놓여 있다." width="1600" height="1000" fetchpriority="high">
+              <div class="inner hero_cont">
+                <p class="hero_eye">Open to every citizen</p>
+                <h2 class="hero_tit">시민 누구나 쓰는<br>열린 공간과 장비</h2>
+                <p class="hero_desc">회의실부터 촬영 장비까지, 한결시민이라면 온라인으로 바로 예약할 수 있습니다.</p>
+                <div class="hero_cta">
+                  <a class="btn btn_pri" href="${pageContext.request.contextPath}/jsp/sian_5/reserve/facility/facilityList.jsp">시설 예약하기 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                  <a class="btn btn_ghost" href="${pageContext.request.contextPath}/jsp/sian_5/reserve/guide/guide.jsp">이용 안내</a>
                 </div>
               </div>
             </div>
-            <div class="calc_fld">
-              <label class="calc_lbl" for="calc-size">가장 긴 변 <b class="txt_mono" data-size-out>12 cm</b></label>
-              <input class="rng" id="calc-size" type="range" min="2" max="40" step="1" value="12" data-size>
-              <div class="rng_ticks txt_mono" aria-hidden="true"><span>2</span><span>10</span><span>20</span><span>30</span><span>40cm</span></div>
-            </div>
-            <label class="sw">
-              <input type="checkbox" data-rush>
-              <span class="sw_ui" aria-hidden="true"></span>
-              <span>급행 제작 <small>(+30%, 출고 하루 단축)</small></span>
-            </label>
-            <div class="calc_out" aria-live="polite">
-              <div class="calc_view" aria-hidden="true">
-                <svg viewBox="0 0 120 120"><g class="cube" data-cube><path d="M60 18l34 20v40L60 98 26 78V38z" fill="#fff1e8" stroke="#ff6a13" stroke-width="2"/><path d="M26 38l34 20 34-20M60 58v40" fill="none" stroke="#ff6a13" stroke-width="2"/></g></svg>
-              </div>
-              <div>
-                <p class="calc_amt"><b class="txt_mono" data-total>0</b><span>원</span></p>
-                <p class="calc_meta">개당 <b class="txt_mono" data-unit>0</b>원 · <b data-ship>출고일</b> 출고 예정</p>
+            <div class="swiper-slide hero_sl">
+              <img class="hero_img" src="${pageContext.request.contextPath}/img/facility/auditorium.jpg" alt="180석 규모의 한결홀. 무대 스크린에 발표 화면이 띄워져 있다." width="1600" height="1000" loading="lazy">
+              <div class="inner hero_cont">
+                <p class="hero_eye">Hall rental</p>
+                <h2 class="hero_tit">180석 한결홀,<br>지역 행사의 무대가 됩니다</h2>
+                <p class="hero_desc">강연 · 공연 · 설명회까지. 음향과 영상 장비를 갖춘 별관 한결홀 대관을 받습니다.</p>
+                <div class="hero_cta">
+                  <a class="btn btn_pri" href="${pageContext.request.contextPath}/jsp/sian_5/reserve/guide/guide.jsp">대관 신청 안내 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                  <a class="btn btn_ghost" href="${pageContext.request.contextPath}/jsp/sian_5/reserve/facility/facilityList.jsp">시설 둘러보기</a>
+                </div>
               </div>
             </div>
-            <div class="calc_act">
-              <button class="btn_sq btn_sq_ln" type="button" data-add-calc>견적함 담기</button>
-              <button class="btn_sq btn_sq_or" type="button" data-open-quote>정식 견적 요청 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="swiper-slide hero_sl">
+              <img class="hero_img" src="${pageContext.request.contextPath}/img/facility/coworking.jpg" alt="넓은 책상과 의자가 줄지어 놓인 열린 작업실." width="1600" height="1000" loading="lazy">
+              <div class="inner hero_cont">
+                <p class="hero_eye">Night opening</p>
+                <h2 class="hero_tit">열린 작업실<br>평일 밤 9시까지 엽니다</h2>
+                <p class="hero_desc">12월까지 야간 개방을 시범 운영합니다. 회원이라면 누구나 무료로 이용할 수 있어요.</p>
+                <div class="hero_cta">
+                  <a class="btn btn_pri" href="${pageContext.request.contextPath}/jsp/sian_5/reserve/facility/facilityDetail.jsp?id=5">자세히 보기 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                  <a class="btn btn_ghost" href="${pageContext.request.contextPath}/jsp/sian_5/reserve/facility/facilityDetail.jsp?id=5">좌석 현황</a>
+                </div>
+              </div>
             </div>
-          </form>
         </div>
+      </div>
+      <div class="inner hero_ctrl">
+        <p class="hero_cnt txt_num" aria-hidden="true"><b data-current>01</b> / <span data-total>03</span></p>
+        <div class="hero_bar" aria-hidden="true"><span></span></div>
+        <button class="rnd_btn rnd_dark" type="button" data-hero="prev" aria-label="이전 안내"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rnd_btn rnd_dark" type="button" data-hero="toggle" aria-label="자동 넘김 정지">
+          <svg class="ic_pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 4.5v9M11.5 4.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="ic_play" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 4.5l7 4.5-7 4.5z" fill="currentColor"/></svg>
+        </button>
+        <button class="rnd_btn rnd_dark" type="button" data-hero="next" aria-label="다음 안내"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </section>
 
-    <%-- 2. 공정 비교 --%>
-    <section class="sec process" id="process" aria-labelledby="process-title">
+    <%-- 2. 바로가기: 히어로 아래에 겹쳐 올라오는 패널 --%>
+    <nav class="qk" aria-label="바로가기">
+      <div class="inner">
+        <ul class="qk_list">
+            <li data-reveal data-reveal-delay="0"><a class="qk_link" href="${pageContext.request.contextPath}/jsp/sian_5/reserve/facility/facilityList.jsp">
+              <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="26" rx="4" fill="#eaf0ff"/><path d="M8 20h32M16 8v8M32 8v8" stroke="#2251ff" stroke-width="2.4" stroke-linecap="round"/><rect x="8" y="12" width="32" height="26" rx="4" fill="none" stroke="#10265a" stroke-width="2.4"/><path d="M17 29l4 4 9-9" fill="none" stroke="#2251ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="qk_lbl">시설 예약</span><span class="qk_sub">회의실 · 강당</span>
+            </a></li>
+            <li data-reveal data-reveal-delay="1"><a class="qk_link" href="${pageContext.request.contextPath}/jsp/sian_5/reserve/equipment/equipmentList.jsp">
+              <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="15" width="36" height="24" rx="5" fill="#eaf0ff"/><path d="M17 15l3-5h8l3 5" fill="none" stroke="#10265a" stroke-width="2.4" stroke-linejoin="round"/><rect x="6" y="15" width="36" height="24" rx="5" fill="none" stroke="#10265a" stroke-width="2.4"/><circle cx="24" cy="27" r="7" fill="none" stroke="#2251ff" stroke-width="2.6"/><circle cx="35" cy="21" r="1.6" fill="#2251ff"/></svg></span>
+              <span class="qk_lbl">장비 예약</span><span class="qk_sub">카메라 · 음향</span>
+            </a></li>
+            <li data-reveal data-reveal-delay="2"><a class="qk_link" href="${pageContext.request.contextPath}/jsp/sian_5/mypage/facility/myFacilityList.jsp">
+              <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4" fill="#eaf0ff"/><rect x="10" y="6" width="28" height="36" rx="4" fill="none" stroke="#10265a" stroke-width="2.4"/><path d="M17 16h14M17 23h14M17 30h8" stroke="#10265a" stroke-width="2.4" stroke-linecap="round"/><circle cx="34" cy="34" r="7" fill="#fff" stroke="#2251ff" stroke-width="2.6"/><path d="M39 39l4 4" stroke="#2251ff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+              <span class="qk_lbl">예약 확인</span><span class="qk_sub">내 예약 내역</span>
+            </a></li>
+            <li data-reveal data-reveal-delay="3"><a class="qk_link" href="${pageContext.request.contextPath}/jsp/sian_5/reserve/guide/guide.jsp">
+              <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#eaf0ff"/><circle cx="24" cy="24" r="17" fill="none" stroke="#10265a" stroke-width="2.4"/><path d="M24 22v11" stroke="#2251ff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="15.5" r="2" fill="#2251ff"/></svg></span>
+              <span class="qk_lbl">이용 안내</span><span class="qk_sub">요금 · 시간</span>
+            </a></li>
+            <li data-reveal data-reveal-delay="4"><a class="qk_link" href="${pageContext.request.contextPath}/jsp/sian_5/community/faq/faqList.jsp">
+              <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12a4 4 0 014-4h24a4 4 0 014 4v16a4 4 0 01-4 4H22l-8 7v-7h-2a4 4 0 01-4-4z" fill="#eaf0ff" stroke="#10265a" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 16.5a4 4 0 117 2.7c-1.4 1-3 1.8-3 3.8" fill="none" stroke="#2251ff" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="27" r="1.7" fill="#2251ff"/></svg></span>
+              <span class="qk_lbl">자주 묻는 질문</span><span class="qk_sub">FAQ</span>
+            </a></li>
+            <li data-reveal data-reveal-delay="4"><a class="qk_link" href="${pageContext.request.contextPath}/jsp/sian_5/about/location/location.jsp">
+              <span class="qk_ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42s13-12 13-23a13 13 0 00-26 0c0 11 13 23 13 23z" fill="#eaf0ff" stroke="#10265a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="19" r="5" fill="none" stroke="#2251ff" stroke-width="2.6"/></svg></span>
+              <span class="qk_lbl">오시는 길</span><span class="qk_sub">본관 · 별관</span>
+            </a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <%-- 3. 시설 · 장비 예약 (네이비 띠) --%>
+    <section class="sec rsv on_dark" aria-labelledby="reserve-title">
       <div class="inner">
         <div class="sec_head" data-reveal>
-          <p class="sec_eye txt_mono">02 / PROCESS</p>
-          <h2 class="sec_tit" id="process-title">어떤 공정이 맞을까요?</h2>
-          <p class="sec_desc">막대가 길수록 좋아요. 단가는 길수록 저렴해요.</p>
-        </div>
-        <ul class="procs" data-procs></ul>
-      </div>
-    </section>
-
-    <%-- 3. 제작 사례 --%>
-    <section class="sec cases" id="cases" aria-labelledby="cases-title">
-      <div class="inner">
-        <div class="sec_head sec_row" data-reveal>
           <div>
-            <p class="sec_eye txt_mono">03 / CASES</p>
-            <h2 class="sec_tit" id="cases-title">이런 걸 만들었어요</h2>
+            <p class="sec_eye">Facility &amp; Equipment</p>
+            <h2 class="sec_tit" id="reserve-title">시설 · 장비 <em>예약</em></h2>
+            <p class="sec_desc">지금 예약 가능한 공간과 장비를 확인하고 바로 신청하세요.</p>
           </div>
-          <div class="tags" role="group" aria-label="사례 분류" data-case-filter></div>
+          <div class="sec_side">
+            <div class="pill_tab" role="tablist" aria-label="예약 종류">
+              <button class="pill_btn" type="button" role="tab" id="tab-facility" aria-controls="panel-facility" aria-selected="true">시설</button>
+              <button class="pill_btn" type="button" role="tab" id="tab-equipment" aria-controls="panel-equipment" aria-selected="false" tabindex="-1">장비</button>
+            </div>
+            <div class="sl_ctrl" data-target="facility-rail">
+              <p class="sl_cnt" aria-hidden="true"><b data-current>01</b><span>/</span><span data-total>01</span></p>
+              <button class="rnd_btn rnd_dark" type="button" data-prev aria-label="이전 항목"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="rnd_btn rnd_dark" type="button" data-next aria-label="다음 항목"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </div>
         </div>
-        <ul class="case_grid" data-cases aria-live="polite" aria-busy="true"></ul>
+        <div role="tabpanel" id="panel-facility" aria-labelledby="tab-facility" data-reveal data-reveal-delay="1">
+          <div class="slider" id="facility-rail" data-list="facilities" aria-label="시설 목록" aria-busy="true">
+            <div class="swiper"><div class="swiper-wrapper"></div></div>
+            <div class="sl_prog" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-equipment" aria-labelledby="tab-equipment" hidden>
+          <div class="slider" id="equipment-rail" data-list="equipment" aria-label="장비 목록" aria-busy="true">
+            <div class="swiper"><div class="swiper-wrapper"></div></div>
+            <div class="sl_prog" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+        <div class="rsv_foot" data-reveal data-reveal-delay="2">
+          <a class="link_more" href="${pageContext.request.contextPath}/jsp/sian_5/reserve/facility/facilityList.jsp">전체 시설 · 장비 보기 <span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
       </div>
     </section>
 
-    <%-- 4. 진행 방식 (스크롤하면 왼쪽 진행선이 채워짐) --%>
-    <section class="sec flow" id="flow" aria-labelledby="flow-title">
-      <div class="inner flow_in">
-        <div class="flow_side">
-          <p class="sec_eye txt_mono">04 / FLOW</p>
-          <h2 class="sec_tit" id="flow-title">업로드부터<br>받기까지</h2>
-          <p class="sec_desc">평균 2.3일. 진행 상황은 단계마다 문자로 알려 드려요.</p>
+    <%-- 4. 커뮤니티 + 교육 · 행사 일정 --%>
+    <section class="sec brd" aria-labelledby="board-title">
+      <div class="inner brd_grid">
+        <div class="brd_news" data-reveal>
+          <p class="sec_eye">Community</p>
+          <h2 class="sec_tit" id="board-title">한결 <em>커뮤니티</em></h2>
+          <div class="brd_tabs">
+            <div class="tabs" role="tablist" aria-label="게시판">
+              <button class="tabs_btn" type="button" role="tab" id="tab-notices" aria-controls="panel-notices" aria-selected="true">공지사항</button>
+              <button class="tabs_btn" type="button" role="tab" id="tab-resources" aria-controls="panel-resources" aria-selected="false" tabindex="-1">자료실</button>
+            </div>
+            <a class="link_more" href="${pageContext.request.contextPath}/jsp/sian_5/community/notice/noticeList.jsp" data-more>더보기 <span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+          <div role="tabpanel" id="panel-notices" aria-labelledby="tab-notices">
+            <ul class="post_box" data-board="notices" aria-busy="true"></ul>
+          </div>
+          <div role="tabpanel" id="panel-resources" aria-labelledby="tab-resources" hidden>
+            <ul class="post_box" data-board="resources" aria-busy="true"></ul>
+          </div>
         </div>
-        <div class="flow_trk">
-          <span class="flow_line" aria-hidden="true"><span data-flow-fill></span></span>
-          <ol class="flow_list" data-flow></ol>
+
+        <div class="cal" data-reveal data-reveal-delay="1" aria-labelledby="cal-title">
+          <div class="cal_head">
+            <h2 class="cal_tit" id="cal-title">교육 · 행사 일정</h2>
+            <div class="cal_nav">
+              <button class="rnd_btn" type="button" data-cal="prev" aria-label="이전 달"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <p class="cal_mon txt_num" aria-live="polite" data-cal-month>2026년 11월</p>
+              <button class="rnd_btn" type="button" data-cal="next" aria-label="다음 달"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="btn btn_sm btn_pri" type="button" data-cal="today">오늘</button>
+            </div>
+          </div>
+          <table class="cal_tbl">
+            <caption class="blind" data-cal-caption>2026년 11월 교육 · 행사 일정</caption>
+            <thead>
+              <tr><th scope="col" class="is_sun">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col" class="is_sat">토</th></tr>
+            </thead>
+            <tbody data-cal-body></tbody>
+          </table>
+          <ul class="cal_lgd" aria-label="일정 구분">
+            <li><span class="dot dot_edu"></span>교육</li>
+            <li><span class="dot dot_event"></span>행사</li>
+            <li><span class="dot dot_ntc"></span>접수 · 안내</li>
+          </ul>
+          <div class="cal_list">
+            <h3 class="cal_ltit">이달의 주요 일정</h3>
+            <ul data-cal-list></ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <%-- 5. 장비 스토어 (비교 담기 → 아래 비교 서랍) --%>
-    <section class="sec store" id="store" aria-labelledby="store-title">
+    <%-- 5. 언론보도 --%>
+    <section class="sec sec_soft" aria-labelledby="news-title">
       <div class="inner">
-        <div class="sec_head sec_row" data-reveal>
+        <div class="sec_head" data-reveal>
           <div>
-            <p class="sec_eye txt_mono">05 / STORE</p>
-            <h2 class="sec_tit" id="store-title">직접 뽑고 싶다면</h2>
-            <p class="sec_desc">저희가 매일 쓰는 장비를 그대로 팝니다. 두 대 이상 고르면 나란히 비교해 드려요.</p>
+            <p class="sec_eye">Press</p>
+            <h2 class="sec_tit" id="news-title">언론에 비친 <em>한결</em></h2>
           </div>
-          <a class="link_more" href="#" data-soon>스토어 전체 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="sec_side">
+            <a class="link_more" href="${pageContext.request.contextPath}/jsp/sian_5/community/press/pressList.jsp">언론보도 더보기 <span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <div class="sl_ctrl" data-target="news-rail">
+              <p class="sl_cnt" aria-hidden="true"><b data-current>01</b><span>/</span><span data-total>01</span></p>
+              <button class="rnd_btn" type="button" data-prev aria-label="이전 소식"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="rnd_btn" type="button" data-next aria-label="다음 소식"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </div>
         </div>
-        <ul class="shop_grid" data-store></ul>
-      </div>
-    </section>
-
-    <%-- 6. 도면 올리기 (끌어다 놓기) --%>
-    <section class="upl" id="upload" aria-labelledby="upload-title">
-      <div class="inner">
-        <div class="upl_box" data-drop data-reveal>
-          <svg class="upl_ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V10M15 19l9-9 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 30v8h32v-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h2 class="upl_tit" id="upload-title">도면 파일을 여기에 끌어다 놓으세요</h2>
-          <p class="upl_desc">STL · STEP · OBJ · DXF · PDF, 최대 50MB · 파일만 있으면 엔지니어가 2시간 안에 연락드려요.</p>
-          <label class="btn_sq btn_sq_or upl_btn" for="upload-file">파일 선택</label>
-          <input class="blind" id="upload-file" type="file" accept=".stl,.step,.stp,.obj,.dxf,.pdf" data-upload>
-          <p class="upl_file txt_mono" data-upload-name aria-live="polite"></p>
+        <div data-reveal data-reveal-delay="1">
+          <div class="slider" id="news-rail" data-list="news" aria-label="언론보도 목록" aria-busy="true">
+            <div class="swiper"><div class="swiper-wrapper"></div></div>
+            <div class="sl_prog" aria-hidden="true"><span></span></div>
+          </div>
         </div>
       </div>
     </section>
   </main>
-
-  <%-- 비교 서랍 --%>
-  <div class="cmp" data-compare aria-live="polite" hidden>
-    <div class="inner cmp_in">
-      <div class="cmp_tbl" data-compare-table></div>
-      <button class="icon_btn cmp_close" type="button" data-compare-clear aria-label="비교 모두 해제"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    </div>
-  </div>
-
-  <%-- 정식 견적 요청 창 --%>
-  <div class="modal" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-title">
-    <div class="mdl_card qt">
-      <div class="qt_head">
-        <h2 id="quote-title">정식 견적 요청</h2>
-        <button class="icon_btn" type="button" data-modal-close aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      </div>
-      <form class="qt_form" id="quote-form" novalidate>
-        <div class="qt_sum" data-quote-summary></div>
-        <div class="qt_row">
-          <div class="fld" data-field="name">
-            <label class="fld_lbl" for="q-name">이름 · 회사 <b aria-hidden="true">*</b></label>
-            <input class="input" id="q-name" name="name" autocomplete="name" aria-describedby="q-name-err">
-            <p class="fld_err" id="q-name-err" hidden></p>
-          </div>
-          <div class="fld" data-field="phone">
-            <label class="fld_lbl" for="q-phone">연락처 <b aria-hidden="true">*</b></label>
-            <input class="input" id="q-phone" name="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-describedby="q-phone-err">
-            <p class="fld_err" id="q-phone-err" hidden></p>
-          </div>
-        </div>
-        <div class="fld" data-field="email">
-          <label class="fld_lbl" for="q-email">이메일 (견적서 받을 곳) <b aria-hidden="true">*</b></label>
-          <input class="input" id="q-email" name="email" type="email" autocomplete="email" aria-describedby="q-email-err">
-          <p class="fld_err" id="q-email-err" hidden></p>
-        </div>
-        <div class="fld">
-          <label class="fld_lbl" for="q-memo">요청 사항 (선택)</label>
-          <textarea class="input qt_memo" id="q-memo" name="memo" rows="3" placeholder="후가공 · 색상 · 공차 등"></textarea>
-        </div>
-        <button class="btn_sq btn_sq_or qt_sbm" type="submit">견적서 받기</button>
-      </form>
-      <div class="qt_done" hidden>
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#ff6a13"/><path d="M20 33l8 8 16-18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>견적 요청이 접수되었어요</h3>
-        <p class="txt_mono" data-quote-no></p>
-        <p data-quote-mail></p>
-        <button class="btn_sq btn_sq_ln" type="button" data-modal-close>확인</button>
-      </div>
-    </div>
-  </div>
 
   <%@ include file="/jsp/sian_5/include/footer.jsp" %>
 

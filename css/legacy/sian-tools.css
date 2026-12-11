@@ -1,0 +1,21 @@
+/* ==========================================================
+   css/common/sian-tools.css — 시안 확인용 도구 (실제 사이트 반영 시 이 파일만 빼면 됨)
+   .sian_back : 왼쪽 아래 "시안 목록" 버튼
+   색은 각 시안 tokens.css의 --sian-back-bg / --sian-back-badge / --sian-back-badge-ink
+   ========================================================== */
+.sian_back {
+  position: fixed; left: var(--space-16); bottom: var(--space-16); z-index: 60;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 var(--space-12) 0 var(--space-8);
+  font: var(--text-caption); font-weight: 700; color: #fff;
+  background: var(--sian-back-bg, rgba(15, 15, 16, 0.84));
+  border-radius: var(--sian-back-radius, var(--radius-full));
+  box-shadow: var(--shadow-lift);
+  opacity: 0.94; transition: opacity var(--duration-base) var(--ease-out);
+}
+.sian_back:hover { opacity: 1; text-decoration: none; }
+.sian_back svg { width: 14px; height: 14px; }
+.sian_back b {
+  padding: 1px 6px; border-radius: var(--sian-back-radius, var(--radius-full)); font-size: 11px;
+  background: rgba(255, 255, 255, 0.2); color: #fff;
+}

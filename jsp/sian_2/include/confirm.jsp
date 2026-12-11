@@ -1,12 +1,14 @@
+<%-- 시안 2 확인 창 : UI.confirm(문장, 버튼 글자, 위험) 이 쓴다 --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- 확인 창 (신청 취소 · 탈퇴 등). 쓰는 법: UI.confirm('문장', '확인 버튼 글자', 위험?).then(ok => …) --%>
-<div class="modal" id="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cfm-tit" aria-describedby="cfm-msg">
-  <div class="mdl_card cfm">
-    <h2 class="cfm_tit" id="cfm-tit">확인해 주세요</h2>
-    <p class="cfm_msg" id="cfm-msg" data-cfm-msg></p>
-    <div class="cfm_act">
-      <button class="btn btn_line" type="button" data-cfm-no>돌아가기</button>
-      <button class="btn btn_pri" type="button" data-cfm-ok>확인</button>
-    </div>
-  </div>
+<div class="popup_dim" id="confirm_pop" data-layer role="alertdialog" aria-modal="true" aria-labelledby="confirm_tit" aria-describedby="confirm_msg" hidden>
+	<div class="popup_box">
+		<div class="popup_body">
+			<h2 class="popup_tit" id="confirm_tit">확인해 주세요</h2>
+			<p id="confirm_msg" data-confirm-msg></p>
+		</div>
+		<div class="btn_wrap">
+			<button type="button" class="btn btn-line-dark" data-confirm-no>취소</button>
+			<button type="button" class="btn btn-primary" data-confirm-ok>확인</button>
+		</div>
+	</div>
 </div>

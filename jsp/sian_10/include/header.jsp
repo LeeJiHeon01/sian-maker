@@ -1,162 +1,164 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- 시안 10 헤더 — 양끝까지 한 줄, 메인에서는 어두운 사진 위에 투명하게 얹히고 내리면 흰 바탕.
-     스크롤: 내리면 숨고 올리면 나옴 (data-hd="smart").
-     하위 메뉴: 올린 메뉴 하나만 보여 주는 전체 폭 판 (왼쪽 메뉴 설명 · 가운데 큰 링크 · 오른쪽 바로 신청 카드).
-     전체 메뉴: 전체 화면 흰 판 — 왼쪽 1단계 큰 글자, 오른쪽 고른 메뉴의 하위 (데스크톱에서도, data-sitemap).
-     통합검색: 가운데 뜨는 둥근 창. 메뉴를 추가하면 data-page 값을 body[data-page]와 맞춘다. --%>
+<%-- 시안 10 헤더 — "포털형 2단 + 청록 메뉴 띠"
+     위 줄(흰색): 로고 · 가운데 큰 통합검색 · 오른쪽 작은 글자 링크. 스크롤하면 위 줄은 지나가고 청록 메뉴 띠만 붙어 따라온다.
+     하위 메뉴는 화면 폭 전체 판(왼쪽 메뉴 설명 · 가운데 링크 · 오른쪽 이달의 안내 카드).
+     모바일(1024px 이하): 위 줄만 남고, 화면 아래에 고정 탭 바(홈 · 지도 · 지원사업 · 쿠폰 · 전체) → "전체"는 아래에서 올라오는 시트.
+     메뉴를 추가하면 data-page 값을 각 페이지 body[data-page]와 맞춘다. --%>
 <a class="skip" href="#main">본문 바로가기</a>
-<header class="hd" data-hd="smart">
-  <div class="hd_in">
-    <a class="logo" href="${pageContext.request.contextPath}/jsp/sian_10/index.jsp">
-      <svg class="logo_mark" viewBox="0 0 40 40" aria-hidden="true">
-        <rect class="logo_bg" width="40" height="40" rx="12"/>
-        <path class="logo_stp" d="M9 29h7v-6h7v-6h8"/>
-        <circle class="logo_dot" cx="31" cy="11" r="2.6"/>
-      </svg>
-      <span class="logo_txt">
-        <span class="logo_name">한빛시 청년창업지원센터</span>
-        <span class="logo_sub">HANBIT YOUTH STARTUP CENTER</span>
-      </span>
-    </a>
+<header class="hd" data-hd="sticky">
+  <div class="hd_top">
+    <div class="inner hd_top_in">
+      <a class="logo" href="${pageContext.request.contextPath}/jsp/sian_10/index.jsp">
+        <svg class="logo_mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#0b6670"/>
+          <path d="M0 26h40M15 0v40M29 0v40" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>
+          <path d="M20 8.5a7.5 7.5 0 00-7.5 7.5c0 5.6 7.5 14 7.5 14s7.5-8.4 7.5-14A7.5 7.5 0 0020 8.5z" fill="#f6b44a"/>
+          <circle cx="20" cy="16" r="2.8" fill="#06343a"/>
+        </svg>
+        <span class="logo_text">
+          <span class="logo_name">누리골목</span>
+          <span class="logo_sub">누리시 골목상권 플랫폼</span>
+        </span>
+      </a>
+      <form class="hd_srch" role="search" action="#" data-soon-form>
+        <label class="blind" for="hd-q">통합검색</label>
+        <input class="hd_q" id="hd-q" type="search" placeholder="가게 이름, 골목, 지원사업을 찾아보세요" autocomplete="off">
+        <button class="hd_go" type="submit" aria-label="검색">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <p class="hd_hot"><span>많이 찾는</span><a href="#events">김장 장터</a><a href="#programs">간판 지원</a><a href="#coupons">1+1 쿠폰</a></p>
+      </form>
+      <ul class="util">
+        <li><a href="#" data-soon>재단 소개</a></li>
+        <li><a href="#" data-soon>사장님 전용</a></li>
+        <li><a href="#" data-soon>로그인</a></li>
+        <li><a class="util_join" href="#" data-soon>회원가입</a></li>
+      </ul>
+      <a class="mo_srch icon_btn" href="#hero-q" aria-label="가게 검색으로 이동">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
 
-    <nav class="nav" id="site-nav" aria-label="주 메뉴">
-      <div class="nav_pn">
-        <div class="nav_top">
-          <p class="nav_tit" aria-hidden="true">전체 메뉴</p>
-          <button class="nav_x" type="button" data-nav-close aria-label="전체 메뉴 닫기">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-        </div>
+  <div class="mbar">
+    <div class="inner mbar_in">
+      <nav class="nav" id="site-nav" aria-label="주 메뉴">
+        <p class="nav_head" aria-hidden="true">전체 메뉴</p>
         <ul class="gnb">
           <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-about">센터소개</button>
-            <div class="gnb_sub" id="gnb-about">
-              <div class="gnb_in">
-                <div class="gnb_info"><p class="gnb_tit">센터소개</p><p class="gnb_desc">한빛청년창업타운 1–5층, 만 39세 이하 창업자를 위한 공간과 사람이 있는 곳</p></div>
+            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-map">상권 지도</button>
+            <div class="gnb_sub" id="gnb-map">
+              <div class="inner gnb_pane">
+                <div class="gnb_intro">
+                  <p class="gnb_ttl">상권 지도</p>
+                  <p>동네별 가게 지도와 영업 정보. 업종 · 골목으로 걸러 볼 수 있어요.</p>
+                </div>
                 <ul class="gnb_list">
-                  <li><a href="#" data-soon>인사말</a></li>
-                  <li><a href="#" data-soon>시설 안내</a></li>
-                  <li><a href="#" data-soon>오시는 길</a></li>
+                  <li><a href="#map">상권 지도</a></li>
+                  <li><a href="#map">가게 찾기</a></li>
+                  <li><a href="#" data-soon>새로 문 연 가게</a></li>
+                  <li><a href="#" data-soon>골목 이야기</a></li>
                 </ul>
-                <a class="gnb_card" href="#" data-soon><small>찾아오는 길</small><b>한빛역 3번 출구, 걸어서 4분</b></a>
+                <a class="gnb_card" href="#" data-soon><small>이달의 안내</small><b>이번 주 새로 연 가게 7곳</b><span>지도에서 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
               </div>
             </div>
           </li>
           <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-biz">지원사업</button>
-            <div class="gnb_sub" id="gnb-biz">
-              <div class="gnb_in">
-                <div class="gnb_info"><p class="gnb_tit">지원사업</p><p class="gnb_desc">사업화 자금 · 시제품 · 판로 · 지식재산 지원 공고를 보고 3단계 신청서로 신청합니다</p></div>
+            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-stat">상권 분석</button>
+            <div class="gnb_sub" id="gnb-stat">
+              <div class="inner gnb_pane">
+                <div class="gnb_intro">
+                  <p class="gnb_ttl">상권 분석</p>
+                  <p>유동인구 · 업종 구성 · 매출 흐름을 골목 단위로 봅니다. 매월 5일 갱신.</p>
+                </div>
                 <ul class="gnb_list">
-                  <li><a href="#biz">사업 공고</a></li>
-                  <li><a href="#" data-soon>사업 신청</a></li>
+                  <li><a href="#analysis">골목별 상권 분석</a></li>
+                  <li><a href="#analysis">시간대 유동인구</a></li>
+                  <li><a href="#" data-soon>업종 구성 비교</a></li>
+                  <li><a href="#" data-soon>상권 보고서</a></li>
                 </ul>
-                <a class="gnb_card is_hot" href="#biz"><small>마감 임박 · D-3</small><b>2027 예비창업패키지 한빛 특화분야</b></a>
+                <a class="gnb_card" href="#" data-soon><small>이달의 안내</small><b>3분기 골목상권 동향 보고서</b><span>내려받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
               </div>
             </div>
           </li>
           <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-edu">교육·행사</button>
-            <div class="gnb_sub" id="gnb-edu">
-              <div class="gnb_in">
-                <div class="gnb_info"><p class="gnb_tit">교육·행사</p><p class="gnb_desc">창업 기초부터 IR 피칭까지 무료 교육과정, 설명회 · 네트워킹 일정</p></div>
+            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-prog">지원사업</button>
+            <div class="gnb_sub" id="gnb-prog">
+              <div class="inner gnb_pane">
+                <div class="gnb_intro">
+                  <p class="gnb_ttl">지원사업</p>
+                  <p>자금 · 시설 · 판로 · 교육 등 사장님이 신청할 수 있는 사업을 한곳에 모았습니다.</p>
+                </div>
                 <ul class="gnb_list">
-                  <li><a href="#edu">교육과정</a></li>
-                  <li><a href="#news">행사 일정</a></li>
+                  <li><a href="#programs">접수 중인 사업</a></li>
+                  <li><a href="#" data-soon>내게 맞는 사업 찾기</a></li>
+                  <li><a href="#" data-soon>신청 내역 확인</a></li>
+                  <li><a href="#" data-soon>선정 결과</a></li>
                 </ul>
-                <a class="gnb_card" href="#edu"><small>12월 7일 개강</small><b>창업 기초 8주 과정 12기 · 남은 자리 6석</b></a>
+                <a class="gnb_card" href="#" data-soon><small>이달의 안내</small><b>마감 임박 2건</b><span>접수 중 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
               </div>
             </div>
           </li>
           <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-rsv">공간예약</button>
-            <div class="gnb_sub" id="gnb-rsv">
-              <div class="gnb_in">
-                <div class="gnb_info"><p class="gnb_tit">공간예약</p><p class="gnb_desc">회의실 · 세미나실 · 영상 스튜디오를 날짜와 시간을 골라 예약합니다. 회원 무료</p></div>
+            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-fest">축제 · 쿠폰</button>
+            <div class="gnb_sub" id="gnb-fest">
+              <div class="inner gnb_pane">
+                <div class="gnb_intro">
+                  <p class="gnb_ttl">축제 · 쿠폰</p>
+                  <p>골목 축제와 장터 일정, 이번 주 동네 쿠폰을 확인하세요.</p>
+                </div>
                 <ul class="gnb_list">
-                  <li><a href="#space">회의실 예약</a></li>
-                  <li><a href="#space">스튜디오 예약</a></li>
+                  <li><a href="#events">골목 축제 · 장터</a></li>
+                  <li><a href="#coupons">동네 쿠폰</a></li>
+                  <li><a href="#" data-soon>받은 쿠폰함</a></li>
+                  <li><a href="#" data-soon>행사 지원 신청</a></li>
                 </ul>
-                <a class="gnb_card" href="#space"><small>오늘 빈 시간</small><b>회의실 A 15시 · 영상 스튜디오 17시</b></a>
+                <a class="gnb_card" href="#" data-soon><small>이달의 안내</small><b>누리역 겨울 야장 골목</b><span>일정 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
               </div>
             </div>
           </li>
           <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-comm">커뮤니티</button>
-            <div class="gnb_sub" id="gnb-comm">
-              <div class="gnb_in">
-                <div class="gnb_info"><p class="gnb_tit">커뮤니티</p><p class="gnb_desc">공지사항과 서식 자료, 자주 묻는 질문, 담당자에게 남기는 1:1 문의</p></div>
+            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-info">알림마당</button>
+            <div class="gnb_sub" id="gnb-info">
+              <div class="inner gnb_pane">
+                <div class="gnb_intro">
+                  <p class="gnb_ttl">알림마당</p>
+                  <p>재단 공지, 자료실, 상담 창구 안내입니다.</p>
+                </div>
                 <ul class="gnb_list">
-                  <li><a href="#news">공지사항</a></li>
-                  <li><a href="#news">자료실</a></li>
-                  <li><a href="#faq">FAQ</a></li>
-                  <li><a href="#" data-soon>1:1 문의</a></li>
+                  <li><a href="#board">공지사항</a></li>
+                  <li><a href="#board">자료실</a></li>
+                  <li><a href="#" data-soon>자주 묻는 질문</a></li>
+                  <li><a href="#" data-soon>상담 · 오시는 길</a></li>
                 </ul>
-                <a class="gnb_card" href="#" data-soon><small>1:1 문의</small><b>평일 기준 하루 안에 답변합니다</b></a>
-              </div>
-            </div>
-          </li>
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-my">마이페이지</button>
-            <div class="gnb_sub" id="gnb-my">
-              <div class="gnb_in">
-                <div class="gnb_info"><p class="gnb_tit">마이페이지</p><p class="gnb_desc">신청한 사업의 심사 단계, 예약한 공간, 회원 정보를 확인합니다</p></div>
-                <ul class="gnb_list">
-                  <li><a href="#" data-soon>신청 내역</a></li>
-                  <li><a href="#" data-soon>예약 내역</a></li>
-                  <li><a href="#" data-soon>정보 수정</a></li>
-                  <li><a href="#" data-soon>회원 탈퇴</a></li>
-                </ul>
-                <a class="gnb_card" href="#" data-soon><small>로그인 후 이용</small><b>회원가입은 3단계, 1분이면 끝납니다</b></a>
+                <a class="gnb_card" href="#" data-soon><small>이달의 안내</small><b>상담센터 평일 09–18시</b><span>전화 · 방문 안내 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
               </div>
             </div>
           </li>
         </ul>
-        <div class="nav_foot">
-          <p class="nav_call"><span>창업 상담</span><a class="txt_num" href="tel:042-719-3500">042-719-3500</a></p>
-          <div class="nav_acnt">
-            <a class="btn btn_line" href="#" data-soon>로그인</a>
-            <a class="btn btn_pri" href="#" data-soon>회원가입</a>
-          </div>
+        <div class="nav_acnt">
+          <a class="btn btn_line" href="#" data-soon>로그인</a>
+          <a class="btn btn_pri" href="#" data-soon>회원가입</a>
         </div>
-      </div>
-    </nav>
-
-    <div class="hd_act">
-      <button class="hd_srch" type="button" data-modal-open="srch-modal" aria-label="통합검색 열기">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <a class="hd_login" href="#" data-soon>로그인 · 회원가입</a>
-      <button class="hd_menu" type="button" data-sitemap aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="site-nav">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
+      </nav>
+      <p class="mbar_call"><span>소상공인 상담</span><a class="txt_num" href="tel:1588-0000">1588-0000</a></p>
     </div>
   </div>
+
+  <%-- 모바일 아래 탭 바 --%>
+  <nav class="tabbar" aria-label="빠른 이동">
+    <ul>
+      <li><a href="#main" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>홈</a></li>
+      <li><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 4.5 6 12 6 12s6-7.5 6-12a6 6 0 00-6-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.2" fill="currentColor"/></svg>지도</a></li>
+      <li><a href="#programs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>지원사업</a></li>
+      <li><a href="#coupons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h17v3a1.5 1.5 0 000 3v3h-17v-3a1.5 1.5 0 000-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 8v8" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 1.8"/></svg>쿠폰</a></li>
+      <li>
+        <button class="hd_menu" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+          <svg class="ic_open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="ic_close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span aria-hidden="true">전체</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
 </header>
-
-<%-- 통합검색 (가운데 뜨는 둥근 창) --%>
-<div class="modal srch" id="srch-modal" role="dialog" aria-modal="true" aria-labelledby="srch-tit">
-  <div class="srch_box">
-    <div class="srch_top">
-      <h2 class="srch_tit" id="srch-tit">무엇을 찾으세요</h2>
-      <button class="srch_x" type="button" data-modal-close aria-label="통합검색 닫기">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <form class="srch_form" role="search" data-srch>
-      <label class="blind" for="srch-q">검색어</label>
-      <input class="srch_q" id="srch-q" type="search" placeholder="공고 · 교육 · 공간 · 자료를 한 번에 찾습니다" autocomplete="off">
-      <button class="srch_go" type="submit" aria-label="검색">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-    </form>
-    <p class="srch_lbl">많이 찾는 말</p>
-    <ol class="srch_rank">
-      <li><a href="#biz" data-modal-close><b class="txt_num">1</b>예비창업패키지</a></li>
-      <li><a href="#space" data-modal-close><b class="txt_num">2</b>영상 스튜디오</a></li>
-      <li><a href="#news" data-modal-close><b class="txt_num">3</b>사업계획서 양식</a></li>
-      <li><a href="#edu" data-modal-close><b class="txt_num">4</b>창업 기초 과정</a></li>
-      <li><a href="#faq" data-modal-close><b class="txt_num">5</b>나이 기준</a></li>
-    </ol>
-  </div>
-</div>

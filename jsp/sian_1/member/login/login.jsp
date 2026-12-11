@@ -1,66 +1,58 @@
+<%-- 시안 1 로그인 : 아이디와 비밀번호로 로그인합니다. (tools/build_sian_1.py 가 만든다) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- 시안 1 서브 · 로그인 — 머리(.sub_top) · 2단계 메뉴(.lnb) 틀은 모든 서브 화면이 같다. 틀을 바꾸면 전부 같이 바꾼다 --%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <%@ include file="/jsp/sian_1/include/head.jsp" %>
-  <title>로그인 | 한결시민지원원</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_1/sub.css">
-  <script src="${pageContext.request.contextPath}/js/sian_1/member/login/login.js" defer></script>
+<%@ include file="/jsp/sian_1/include/head.jsp" %>
+<title>로그인 | 가람시 평생학습관</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_1/sub.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_1/board.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_1/member.css">
+<script defer src="${pageContext.request.contextPath}/js/sian_1/member/login/login.js"></script>
 </head>
 <body data-page="login" data-ctx="${pageContext.request.contextPath}">
-  <%@ include file="/jsp/sian_1/include/header.jsp" %>
-
-  <main id="main" class="sub">
-    <div class="sub_top">
-      <div class="inner sub_hd">
-        <div>
-          <nav class="crumb" aria-label="현재 위치"><ol><li><a href="${pageContext.request.contextPath}/jsp/sian_1/index.jsp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13H10V9.5H6V13H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="blind">홈</span></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/login/login.jsp">회원</a></li><li><span aria-current="page">로그인</span></li></ol></nav>
-          <h1 class="sub_tit" data-sub-tit>로그인</h1>
-          <p class="sub_desc">로그인하면 시설 · 장비 예약과 예약 내역 확인을 할 수 있어요.</p>
-        </div>
-        <div class="sub_util">
-          <button type="button" data-sub="print" aria-label="이 화면 인쇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17.5H4.5v-7A1.5 1.5 0 016 9h12a1.5 1.5 0 011.5 1.5v7H17M7 14.5h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
-          <button type="button" data-sub="copy" aria-label="이 화면 주소 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <nav class="lnb" aria-label="회원 메뉴"><div class="inner"><ul class="lnb_list"><li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/login/login.jsp" aria-current="page">로그인</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/join/joinForm.jsp">회원가입</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/find/find.jsp">아이디 · 비밀번호 찾기</a></li></ul></div></nav>
-
-    <div class="inner sub_body">
-      <section class="auth" aria-labelledby="lg-tit">
-        <form class="auth_box" id="lg-form" novalidate>
-          <h2 class="blind" id="lg-tit">아이디로 로그인</h2>
-          <div class="fld">
-            <label class="fld_lbl" for="lg-id">아이디</label>
-            <input class="input" id="lg-id" required data-name="아이디" autocomplete="username" autocapitalize="off">
-            <p class="frm_err" aria-live="polite"></p>
-          </div>
-          <div class="fld">
-            <label class="fld_lbl" for="lg-pw">비밀번호</label>
-            <div class="pw_wrap"><input class="input" id="lg-pw" type="password" required data-name="비밀번호" autocomplete="current-password"><button class="pw_eye" type="button" aria-label="비밀번호 보기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
-            <p class="frm_err" aria-live="polite"></p>
-          </div>
-          <div class="auth_opt">
-            <label class="chk"><input type="checkbox" id="lg-save"><i aria-hidden="true"></i>아이디 저장</label>
-            <span class="frm_help" data-caps hidden>Caps Lock이 켜져 있어요</span>
-          </div>
-          <button class="btn btn_pri" type="submit">로그인</button>
-          <ul class="auth_lnk">
-            <li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/find/find.jsp">아이디 찾기</a></li>
-            <li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/find/find.jsp?tab=pw">비밀번호 찾기</a></li>
-            <li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/join/joinForm.jsp">회원가입</a></li>
-          </ul>
-          <p class="auth_or">다른 방법으로 로그인</p>
-          <div class="auth_alt">
-            <button class="btn btn_line" type="button" data-soon><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>휴대폰 본인인증으로 로그인</button>
-            <button class="btn btn_line" type="button" data-soon><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>간편인증서로 로그인</button>
-          </div>
-        </form>
-      </section>
-    </div>
-  </main>
-
-  <%@ include file="/jsp/sian_1/include/footer.jsp" %>
+<%@ include file="/jsp/sian_1/include/header.jsp" %>
+<main id="main_con">
+	<div class="sub_top">
+		<nav class="location" aria-label="현재 위치">
+			<div class="inner"><ol><li><a href="${pageContext.request.contextPath}/jsp/sian_1/index.jsp"><i class="icon-house" aria-hidden="true"></i><span class="sr_only">홈</span></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/login/login.jsp">회원</a></li><li aria-current="page">로그인</li></ol></div>
+		</nav>
+		<div class="inner sub_head">
+			<div>
+				<p class="sub_cate">회원</p>
+				<h1 class="sub_tit">로그인</h1>
+				<p class="sub_exp">아이디와 비밀번호로 로그인합니다.</p>
+			</div>
+			<div class="sub_tools">
+				<button type="button" class="btn btn-icon" data-print aria-label="이 화면 인쇄"><i class="icon-printer" aria-hidden="true"></i></button>
+				<button type="button" class="btn btn-icon" data-copy-url aria-label="이 화면 주소 복사"><i class="icon-link" aria-hidden="true"></i></button>
+			</div>
+		</div>
+		<nav class="sub_tab_menu" aria-label="회원 하위 메뉴">
+			<div class="inner"><ul>
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/login/login.jsp" data-menu="login">로그인</a></li>
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/join/join.jsp" data-menu="join">회원가입</a></li>
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_1/member/find/find.jsp" data-menu="find">아이디 · 비밀번호 찾기</a></li>
+			</ul></div>
+		</nav>
+	</div>
+	<div class="sub_con">
+		<div class="inner">
+			<div class="member_box">
+				<div class="member_head"><h2>로그인</h2><p>수강 신청 · 대관 신청 · 마이페이지는 로그인한 뒤 쓸 수 있습니다.</p></div>
+				<form id="login_form" class="member_form" novalidate>
+					<div class="form_group"><label for="lg_id" class="form_label">아이디</label><input type="text" id="lg_id" name="id" class="form_control" required minlength="5" autocomplete="username"></div>
+					<div class="form_group"><label for="lg_pw" class="form_label">비밀번호</label><div class="pw_field"><input type="password" id="lg_pw" name="pw" class="form_control" required minlength="8" autocomplete="current-password"><button type="button" class="pw_toggle" aria-label="비밀번호 보기" aria-pressed="false"><i class="icon-eye" aria-hidden="true"></i></button></div><p class="caps_msg" hidden><i class="icon-circle-alert" aria-hidden="true"></i>Caps Lock이 켜져 있습니다.</p></div>
+					<div class="member_opt"><span class="designChk"><input type="checkbox" id="lg_save"><label for="lg_save">아이디 저장</label></span><span class="member_links"><a href="${pageContext.request.contextPath}/jsp/sian_1/member/find/find.jsp">아이디 찾기</a><a href="${pageContext.request.contextPath}/jsp/sian_1/member/find/find.jsp?tab=pw">비밀번호 찾기</a></span></div>
+					<button type="submit" class="btn btn-primary lg btn_submit">로그인</button>
+					<p class="demo_note">시안에서는 5자 이상 아이디와 8자 이상 비밀번호면 가상 회원 「김가람」으로 들어갑니다.</p>
+				</form>
+				<div class="member_join"><p>아직 회원이 아니면 1분이면 가입할 수 있습니다.</p><a href="${pageContext.request.contextPath}/jsp/sian_1/member/join/join.jsp" class="btn btn-line-dark sm">회원가입<i class="icon-arrow-right" aria-hidden="true"></i></a></div>
+			</div>
+		</div>
+	</div>
+</main>
+<%@ include file="/jsp/sian_1/include/confirm.jsp" %>
+<%@ include file="/jsp/sian_1/include/footer.jsp" %>
 </body>
 </html>

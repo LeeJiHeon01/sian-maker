@@ -13,7 +13,7 @@
 .adm-logo img{width:150px;height:auto;}
 .adm-logo a:focus-visible{outline:2px solid var(--primary);outline-offset:4px;}
 .adm-side-close{display:none;flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;}
-.adm-side-close .bx{font-size:22px;}
+.adm-side-close i{font-size:22px;}
 .adm-side-close:hover{background:var(--gray-100);}
 .adm-side-close:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
 
@@ -27,7 +27,7 @@
 }
 .sm-btn:hover,.sm-link:hover{background:#f3f7fd;color:var(--primary);}
 .sm-btn:focus-visible,.sm-link:focus-visible{outline:2px solid var(--primary);outline-offset:-2px;}
-.sm-ic{flex:none;width:20px;font-size:20px;line-height:1;text-align:center;}   /* boxicons : 색은 메뉴 글자색을 따라감 */
+.sm-ic{flex:none;width:20px;font-size:20px;line-height:1;text-align:center;}   /* 아이콘(Lucide) : 색은 메뉴 글자색을 따라감 */
 .sm-btn::after{
   content:'';flex:none;width:14px;height:14px;margin-left:auto;background:url("../images/common/arrow_down_icon.svg") center/contain no-repeat;
   opacity:.8;transition:transform .25s var(--ease),opacity .2s;
@@ -60,7 +60,7 @@
   background:rgba(255,255,255,.94);border-bottom:1px solid #e3e9f2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
 }
 .adm-menu-btn{display:flex;flex:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:5px;border:1px solid #e3e9f2;background:#fff;}
-.adm-menu-btn .bx{font-size:22px;}
+.adm-menu-btn i{font-size:22px;}
 .adm-menu-btn:hover{border-color:var(--primary);}
 .adm-menu-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
 /* PC (1001px 이상) : [메뉴] 버튼으로 왼쪽 메뉴 닫기 · 열기 — 닫힘 = 화면 밖 + visibility hidden(초점 · 스크린리더에서도 빠짐), 본문은 왼쪽 끝까지 */
@@ -98,7 +98,7 @@
 .adm-path a:hover{color:var(--primary);}
 .adm-path a:focus-visible{outline:2px solid var(--primary);outline-offset:1px;}
 .adm-path .home{min-width:24px;justify-content:center;}
-.adm-path .home .bx{font-size:15px;}
+.adm-path .home i{font-size:15px;}
 .adm-path [aria-current="page"]{padding:2px 4px;font-weight:700;color:var(--ink);}
 .adm-path li > span{padding:2px 4px;}
 /* 페이지 탭 : 사용자 사이트 탭(.tab-switch)과 같은 모양 — 흰 둥근 바 + 지금 탭만 파란 알약 / 페이지 이동 링크(aria-current) — 화면 안 탭(.in-tabs, board.css)도 같은 모양 */

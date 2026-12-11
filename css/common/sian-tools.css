@@ -1,21 +1,16 @@
-/* ==========================================================
-   css/common/sian-tools.css — 시안 확인용 도구 (실제 사이트 반영 시 이 파일만 빼면 됨)
-   .sian_back : 왼쪽 아래 "시안 목록" 버튼
-   색은 각 시안 tokens.css의 --sian-back-bg / --sian-back-badge / --sian-back-badge-ink
-   ========================================================== */
-.sian_back {
-  position: fixed; left: var(--space-16); bottom: var(--space-16); z-index: 60;
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 36px; padding: 0 var(--space-12) 0 var(--space-8);
-  font: var(--text-caption); font-weight: 700; color: #fff;
-  background: var(--sian-back-bg, rgba(15, 15, 16, 0.84));
-  border-radius: var(--sian-back-radius, var(--radius-full));
-  box-shadow: var(--shadow-lift);
-  opacity: 0.94; transition: opacity var(--duration-base) var(--ease-out);
+@charset "utf-8";
+/* 시안 보기 도구 : 모든 시안 화면 왼쪽 아래 "시안 목록" 바로가기. 시안 디자인과 섞이지 않게 작게 둔다. */
+
+.sian_tool {position: fixed; left: var(--space_16); bottom: var(--space_16); z-index: 80; display: inline-flex; align-items: center; gap: var(--space_5); padding: var(--space_8) var(--space_12); font-size: var(--fs_xs); color: var(--txt_inv); background: var(--ad-dark); border-radius: var(--radius_pill); transition: background-color var(--dur_fast) var(--ease_out);}
+.sian_tool:hover {background: var(--tit_color);}
+@media print, (max-width: 768px) {
+	.sian_tool {display: none;}
 }
-.sian_back:hover { opacity: 1; text-decoration: none; }
-.sian_back svg { width: 14px; height: 14px; }
-.sian_back b {
-  padding: 1px 6px; border-radius: var(--sian-back-radius, var(--radius-full)); font-size: 11px;
-  background: rgba(255, 255, 255, 0.2); color: #fff;
-}
+
+/* 컴포넌트 모음(ui.jsp) 칸 */
+.ui_page {padding: var(--space_48) 0 var(--space_120);}
+.ui_sec {padding: var(--space_32) 0; border-bottom: 1px solid var(--line_soft);}
+.ui_sec > h2 {margin-bottom: var(--space_20); font-size: var(--fs_lg);}
+.ui_row {display: flex; flex-wrap: wrap; align-items: center; gap: var(--space_12);}
+.ui_row + .ui_row {margin-top: var(--space_12);}
+.ui_box {max-width: 480px; /* ok */ border: 1px solid var(--line_soft);}

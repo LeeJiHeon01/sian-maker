@@ -1,4 +1,6 @@
+target/
 .idea/
+*.iml
 .playwright-mcp/
 *.log
 Thumbs.db

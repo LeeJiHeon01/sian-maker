@@ -36,7 +36,7 @@
 
 | 역할 | 이름 |
 |---|---|
-| 틀 | `inner` · `header_wrap` · `gnb_nav` · `sub_menu` · `top_menu` · `all_menu_btn` · `all_menu`(`all_menu_top` · `all_menu_body` · `all_sub`) · `all_close_btn` · `link_rolling`(관련기관) · `foot_left` · `foot_right` · `top_btn`(맨 위로) |
+| 틀 | `inner` · `header_wrap` · `gnb_nav` · `sub_menu` · `top_menu` · `all_menu_btn` · `all_menu`(`all_menu_top` · `all_menu_body` · `all_sub`) · `all_close_btn` · `link_rolling`(관련기관 · 협력기관 띠: `link_head` · `roll_stop` · `roll_view` · `roll_track` · `roll_list`) · `foot_left` · `foot_right` · `top_btn`(맨 위로) |
 | 메인 | `main_wrap` · `main_visual` · `main_quick` · `main_역할`(섹션마다, 예 `main_notice`) · `main_tit`(섹션 제목) · `main_exp`(섹션 설명) · `link_more`(더보기) |
 | 서브 틀 | `sub_wrap` · `sub_top` · `location`(현재 위치) · `sub_tab_menu` · `sub_con` · `sm_tit` · `semi_tit` |
 | 단계 · 탈퇴 | `step_list` · `leave_box` |
@@ -62,7 +62,7 @@
 | 본문 · 첨부 | `bbsView_body` · `bbsView_contents` · `bbsView_file` · `file_list` |
 | 이전 · 다음 글 | `view_paging` > `prev_btn` · `next_btn` |
 | 댓글 · 답변 | `commentArea`(`comment_list` · `comment_box`) · `replyArea` |
-| 공유 | `sns_box` · `sns_btn` (아이콘은 boxicons `bx-share-alt` · `bxl-` 로고) |
+| 공유 | `sns_box` · `sns_btn` (공유 아이콘은 Lucide `icon-share-2`, SNS 로고는 boxicons `bxl-`) |
 
 ### 이름-값 표 · 폼
 
@@ -85,6 +85,7 @@
 | 배지 · 상태 | `badge`(크기 `md`) · `state`(진행 `ing` · 끝 `end`는 새 이름) |
 | 설명 글 | `exp_wrap` · `exp_title` · `exp_txt`(강조 `mark`) · `exp_mark` · `info_box` · `def_box` · `line_box` |
 | 목록 점 | `list_st_dot`(크기 `lg`) · `list_st_dash` · `bul_list` |
+| 차트 | `chart_box`(제목 · 설명 · 그림 감싸기) · `chart_canvas`(canvas 자리, 높이 `--chart_h`) · `chart_table`(Chart.js를 못 불러올 때 보이는 표) — 안쪽은 `Kit.chart`가 그린다 |
 | 표 · 그림 | `tb_normal` · `scrollTable` · `tbFixed` · 좁은 화면 세로 줄 `tb_m_block` · `img_box` |
 | 창 | `popup_box`(`popup_header` · `popup_tit` · `popup_body`) · `close_btn` |
 
@@ -99,8 +100,10 @@
 
 | 상태 | 공통 JS가 바꾸는 것 | 시안 CSS 선택자 예 |
 |---|---|---|
-| 하위 메뉴 · 전체 메뉴 · 아코디언 열림 | 버튼 `aria-expanded="true"`, 패널 `data-state="open"` | `.all_menu[data-state="open"]` |
-| 창(모달) 열림 | `hidden` 없앰 + `data-state="open"` | `.popup_box[data-state="open"]` |
+| 하위 메뉴 · 전체 메뉴 · 아코디언 열림 | 버튼 `aria-expanded="true"`, 패널 `data-state="open"` (닫히는 중 `closed`, 다 닫히면 `hidden` · `SKILL.md` 8-6-2) | `.all_menu[data-state="open"]` |
+| 창(모달) · 드롭다운 · 토스트 열림 | `App.show`: `hidden` 없앰 → `data-state="open"` / `App.hide`: `data-state="closed"` → 움직임 끝 → `hidden` | `.popup_box[data-state="open"]` |
+| 탭 표시 막대 위치 | tablist에 `--tab_x` · `--tab_w` | `[role="tablist"]::after { transform: translateX(var(--tab_x)) }` |
+| 목록 차례 등장 | 앞 6줄에 `--i` | `transition-delay: calc(var(--i) * 35ms)` |
 | 탭 선택 | `aria-selected="true"`, 패널 `hidden` | `[role="tab"][aria-selected="true"]` |
 | 현재 화면 · 현재 쪽 | `aria-current="page"` (+ 시안이 원하면 `.on`) | `[aria-current="page"]` |
 | 헤더 스크롤 | `<html data-scroll="down|up|top">` | `[data-scroll="down"] .header_wrap` |

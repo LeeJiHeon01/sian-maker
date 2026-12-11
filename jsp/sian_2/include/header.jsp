@@ -1,93 +1,87 @@
+<%-- 시안 2 머리 : 본문 바로가기 · 유틸 줄 · 주 메뉴(항목별 카드 하위 메뉴) · 검색 · 전체 메뉴 버튼 · 오른쪽 서랍 전체 메뉴 (tools/build_sian_2.py 가 만든다) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- 시안 2 헤더 — "양옆 꽉 찬 한 줄": 화면 끝에서 끝까지 쓰는 흰 바, 로고 바로 옆에 메뉴를 왼쪽 정렬,
-     오른쪽 끝에 상담 전화 + 로그인 · 수강신청 버튼. 스크롤해도 위에 붙어 따라옴(data-hd="sticky").
-     하위 메뉴는 항목마다 따로 내려오는 작은 카드. 모바일은 오른쪽에서 밀려 나오는 서랍.
-     메뉴를 추가하면 data-page 값을 각 페이지 body[data-page]와 맞춘다.
-     서브 화면: jsp/sian_2/<메뉴>/<하위메뉴>/<화면>.jsp (목록 List · 상세 Detail · 작성 Form). 메뉴 순서: 소개 맨 앞, 내 강의실 맨 뒤. --%>
-<% String ctx = request.getContextPath(); %>
-<a class="skip" href="#main">본문 바로가기</a>
-<header class="hd" data-hd="sticky">
-  <div class="mbar">
-    <div class="mbar_in">
-      <a class="logo" href="<%= ctx %>/jsp/sian_2/index.jsp" data-page="home">
-        <svg class="logo_mark" viewBox="0 0 36 36" aria-hidden="true">
-          <rect class="logo_bg" width="36" height="36" rx="11"/>
-          <path class="logo_line" d="M11 24.5L18 12l7 12.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle class="logo_dot" cx="18" cy="12" r="3.4"/>
-          <circle class="logo_dot" cx="11" cy="24.5" r="3"/>
-          <circle class="logo_sun" cx="25" cy="24.5" r="3"/>
-        </svg>
-        <span class="logo_text">
-          <span class="logo_name">한결 AI 교육센터</span>
-          <span class="logo_en">Hangyeol AI Learning Center</span>
-        </span>
-      </a>
-
-      <nav class="nav" id="site-nav" aria-label="주 메뉴">
-        <ul class="gnb">
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-about">센터소개</button>
-            <ul class="gnb_sub" id="gnb-about">
-              <li><a href="<%= ctx %>/jsp/sian_2/about/intro/about.jsp" data-page="about">센터 소개 · 강사진</a></li>
-              <li><a href="<%= ctx %>/jsp/sian_2/about/location/location.jsp" data-page="location">교육장 · 오시는 길</a></li>
-            </ul>
-          </li>
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-course">교육과정</button>
-            <ul class="gnb_sub" id="gnb-course">
-              <li><a href="<%= ctx %>/jsp/sian_2/course/course/courseList.jsp" data-page="course">전체 과정<small>모집 중 · 접수 예정 · 지난 과정</small></a></li>
-              <li><a href="<%= ctx %>/jsp/sian_2/course/visit/visitForm.jsp" data-page="visit">찾아가는 교육<small>경로당 · 학교 · 기업 단체 신청</small></a></li>
-            </ul>
-          </li>
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-apply">수강신청</button>
-            <ul class="gnb_sub" id="gnb-apply">
-              <li><a href="<%= ctx %>/jsp/sian_2/apply/apply/applyForm.jsp" data-page="apply">온라인 신청<small>회원 · 비회원 모두 가능</small></a></li>
-              <li><a href="<%= ctx %>/jsp/sian_2/apply/check/applyList.jsp" data-page="check">신청 확인 · 취소</a></li>
-              <li><a href="<%= ctx %>/jsp/sian_2/apply/guide/guide.jsp" data-page="guide">수강 자격 · 선정 기준</a></li>
-            </ul>
-          </li>
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-learn">학습지원</button>
-            <ul class="gnb_sub" id="gnb-learn">
-              <li><a href="<%= ctx %>/jsp/sian_2/learn/schedule/scheduleList.jsp" data-page="schedule">교육 일정</a></li>
-              <li><a href="<%= ctx %>/jsp/sian_2/learn/cert/certList.jsp" data-page="cert">수료증 발급</a></li>
-              <li><a href="<%= ctx %>/jsp/sian_2/learn/laptop/laptopForm.jsp" data-page="laptop">노트북 대여</a></li>
-            </ul>
-          </li>
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-community">커뮤니티</button>
-            <ul class="gnb_sub" id="gnb-community">
-              <li><a href="<%= ctx %>/jsp/sian_2/community/notice/noticeList.jsp" data-page="notice">공지사항</a></li>
-              <li><a href="<%= ctx %>/jsp/sian_2/community/review/reviewList.jsp" data-page="review">수료생 후기</a></li>
-              <li><a href="<%= ctx %>/jsp/sian_2/community/faq/faqList.jsp" data-page="faq">자주 묻는 질문</a></li>
-              <li><a href="<%= ctx %>/jsp/sian_2/community/qna/qnaList.jsp" data-page="qna">Q&amp;A</a></li>
-            </ul>
-          </li>
-          <li class="gnb_item">
-            <button class="gnb_trg" type="button" aria-expanded="false" aria-controls="gnb-mypage">내 강의실</button>
-            <ul class="gnb_sub" id="gnb-mypage">
-              <li><a href="<%= ctx %>/jsp/sian_2/mypage/course/myCourseList.jsp" data-page="my-course">수강 현황</a></li>
-              <li><a href="<%= ctx %>/jsp/sian_2/mypage/info/myInfoForm.jsp" data-page="my-info">내 정보 수정</a></li>
-            </ul>
-          </li>
-        </ul>
-        <div class="nav_acnt">
-          <a class="btn btn_line" href="<%= ctx %>/jsp/sian_2/member/login/login.jsp">로그인</a>
-          <a class="btn btn_pri" href="<%= ctx %>/jsp/sian_2/member/join/joinForm.jsp">회원가입</a>
-        </div>
-      </nav>
-
-      <div class="mbar_act">
-        <p class="hd_call"><span>수강 상담</span><a class="txt_num" href="tel:031-555-0240">031-555-0240</a></p>
-        <a class="icon_btn hd_srch" href="<%= ctx %>/jsp/sian_2/help/search/searchList.jsp" aria-label="통합검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
-        <a class="btn btn_line hd_btn" href="<%= ctx %>/jsp/sian_2/member/login/login.jsp">로그인</a>
-        <a class="btn btn_pri hd_btn" href="<%= ctx %>/jsp/sian_2/apply/apply/applyForm.jsp">수강신청</a>
-        <button class="icon_btn hd_menu" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="site-nav">
-          <svg class="ic_open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg class="ic_close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
+<a class="skip_link" href="#main_con">본문 바로가기</a>
+<header class="header_wrap" id="page_top">
+	<div class="util_bar">
+		<div class="inner">
+			<p><i class="icon-clock" aria-hidden="true"></i><strong>오늘 09:00 ~ 22:00 운영</strong><span>· 토 09:00 ~ 18:00 · 일 · 공휴일 휴관</span></p>
+			<ul class="top_menu">
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/login/login.jsp" data-login-link>로그인</a></li>
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_2/member/join/join.jsp" data-join-link>회원가입</a></li>
+				<li><a href="${pageContext.request.contextPath}/jsp/sian_2/help/sitemap/sitemap.jsp">사이트맵</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="header_main">
+		<div class="inner">
+			<a class="logo" href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp"><img src="${pageContext.request.contextPath}/img/sian_2/logo_mark.svg" alt="" width="40" height="40"><span class="logo_txt"><strong>가람시 평생학습관</strong><span>시민 누구나 배우는 곳</span></span></a>
+			<nav class="gnb_nav" aria-label="주 메뉴" data-gnb>
+				<ul>
+				<li>
+					<button type="button" class="gnb_btn" data-gnb-btn aria-expanded="false" aria-controls="sub_menu_1">학습관 소개<i class="icon-chevron-down" aria-hidden="true"></i></button>
+					<div class="sub_menu" id="sub_menu_1" hidden>
+						<div class="sub_menu_head"><p>운영 목적과 층별 시설, 찾아오는 길을 안내합니다.</p></div>
+						<ul class="sub_menu_list"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/greeting/greeting.jsp" data-menu="greeting">인사말<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/history/history.jsp" data-menu="history">연혁<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/facility/facility.jsp" data-menu="facility">시설 안내<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/location/location.jsp" data-menu="location">오시는 길<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul>
+					</div>
+				</li>
+				<li>
+					<button type="button" class="gnb_btn" data-gnb-btn aria-expanded="false" aria-controls="sub_menu_2">강좌 신청<i class="icon-chevron-down" aria-hidden="true"></i></button>
+					<div class="sub_menu" id="sub_menu_2" hidden>
+						<div class="sub_menu_head"><p>학기별 정규 강좌와 특강을 찾아 신청합니다.</p></div>
+						<ul class="sub_menu_list"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/regular/regularList.jsp" data-menu="regular">정규 강좌<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/oneday/onedayList.jsp" data-menu="oneday">원데이 특강<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/online/onlineList.jsp" data-menu="online">온라인 강좌<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/guide/guide.jsp" data-menu="guide">수강 신청 안내<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul>
+					</div>
+				</li>
+				<li>
+					<button type="button" class="gnb_btn" data-gnb-btn aria-expanded="false" aria-controls="sub_menu_3">학습 공간<i class="icon-chevron-down" aria-hidden="true"></i></button>
+					<div class="sub_menu" id="sub_menu_3" hidden>
+						<div class="sub_menu_head"><p>세미나실 · 공작실 · 조리실습실 대관을 신청합니다.</p></div>
+						<ul class="sub_menu_list"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/space/space.jsp" data-menu="space">공간 안내<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/rental/rentalForm.jsp" data-menu="rental">대관 신청<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/status/rentalStatus.jsp" data-menu="rentalStatus">대관 현황<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul>
+					</div>
+				</li>
+				<li>
+					<button type="button" class="gnb_btn" data-gnb-btn aria-expanded="false" aria-controls="sub_menu_4">학습 동아리<i class="icon-chevron-down" aria-hidden="true"></i></button>
+					<div class="sub_menu" id="sub_menu_4" hidden>
+						<div class="sub_menu_head"><p>수강생이 꾸리는 동아리를 찾고 등록합니다.</p></div>
+						<ul class="sub_menu_list"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/club/clubList.jsp" data-menu="club">동아리 찾기<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/register/clubForm.jsp" data-menu="clubForm">동아리 등록<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/news/clubNewsList.jsp" data-menu="clubNews">활동 소식<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul>
+					</div>
+				</li>
+				<li>
+					<button type="button" class="gnb_btn" data-gnb-btn aria-expanded="false" aria-controls="sub_menu_5">알림 마당<i class="icon-chevron-down" aria-hidden="true"></i></button>
+					<div class="sub_menu" id="sub_menu_5" hidden>
+						<div class="sub_menu_head"><p>공지와 학습 자료, 자주 묻는 질문을 모았습니다.</p></div>
+						<ul class="sub_menu_list"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/notice/noticeList.jsp" data-menu="notice">공지사항<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/archive/archiveList.jsp" data-menu="archive">학습 자료실<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/faq/faq.jsp" data-menu="faq">자주 묻는 질문<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/qna/qnaList.jsp" data-menu="qna">묻고 답하기<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul>
+					</div>
+				</li>
+				<li>
+					<button type="button" class="gnb_btn" data-gnb-btn aria-expanded="false" aria-controls="sub_menu_6">마이페이지<i class="icon-chevron-down" aria-hidden="true"></i></button>
+					<div class="sub_menu" id="sub_menu_6" hidden>
+						<div class="sub_menu_head"><p>수강 · 대관 내역과 회원 정보를 확인합니다.</p></div>
+						<ul class="sub_menu_list"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/course/myCourse.jsp" data-menu="myCourse">수강 내역<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/rental/myRental.jsp" data-menu="myRental">대관 내역<i class="icon-arrow-right" aria-hidden="true"></i></a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/info/myInfo.jsp" data-menu="myInfo">회원정보 수정<i class="icon-arrow-right" aria-hidden="true"></i></a></li></ul>
+					</div>
+				</li>
+				</ul>
+			</nav>
+			<div class="util_menu">
+				<a href="${pageContext.request.contextPath}/jsp/sian_2/help/search/search.jsp" class="search_btn" aria-label="강좌 · 공간 검색"><i class="icon-search" aria-hidden="true"></i><span>강좌 · 공간 검색</span></a>
+				<button type="button" class="all_menu_btn" data-all-menu-btn aria-label="전체메뉴 열기" aria-expanded="false" aria-controls="all_menu"><i class="icon-menu" aria-hidden="true"></i></button>
+			</div>
+		</div>
+	</div>
 </header>
+<div class="all_menu" id="all_menu" data-layer data-dim-close role="dialog" aria-modal="true" aria-label="전체 메뉴" hidden>
+	<div class="all_menu_sheet">
+		<div class="all_menu_top">
+			<a class="logo" href="${pageContext.request.contextPath}/jsp/sian_2/index.jsp"><img src="${pageContext.request.contextPath}/img/sian_2/logo_mark.svg" alt="" width="40" height="40"><span class="logo_txt"><strong>가람시 평생학습관</strong></span></a>
+			<button type="button" class="all_close_btn" data-all-menu-close aria-label="전체 메뉴 닫기"><i class="icon-x" aria-hidden="true"></i></button>
+		</div>
+		<nav class="all_menu_body" aria-label="전체 메뉴 목록">
+			<section aria-labelledby="all_tit_1"><h2 id="all_tit_1">학습관 소개</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/greeting/greeting.jsp">인사말</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/history/history.jsp">연혁</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/facility/facility.jsp">시설 안내</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/about/location/location.jsp">오시는 길</a></li></ul></section>
+			<section aria-labelledby="all_tit_2"><h2 id="all_tit_2">강좌 신청</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/regular/regularList.jsp">정규 강좌</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/oneday/onedayList.jsp">원데이 특강</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/online/onlineList.jsp">온라인 강좌</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/course/guide/guide.jsp">수강 신청 안내</a></li></ul></section>
+			<section aria-labelledby="all_tit_3"><h2 id="all_tit_3">학습 공간</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/space/space.jsp">공간 안내</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/rental/rentalForm.jsp">대관 신청</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/space/status/rentalStatus.jsp">대관 현황</a></li></ul></section>
+			<section aria-labelledby="all_tit_4"><h2 id="all_tit_4">학습 동아리</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/club/clubList.jsp">동아리 찾기</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/register/clubForm.jsp">동아리 등록</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/club/news/clubNewsList.jsp">활동 소식</a></li></ul></section>
+			<section aria-labelledby="all_tit_5"><h2 id="all_tit_5">알림 마당</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/notice/noticeList.jsp">공지사항</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/archive/archiveList.jsp">학습 자료실</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/faq/faq.jsp">자주 묻는 질문</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/community/qna/qnaList.jsp">묻고 답하기</a></li></ul></section>
+			<section aria-labelledby="all_tit_6"><h2 id="all_tit_6">마이페이지</h2><ul class="all_sub"><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/course/myCourse.jsp">수강 내역</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/rental/myRental.jsp">대관 내역</a></li><li><a href="${pageContext.request.contextPath}/jsp/sian_2/mypage/info/myInfo.jsp">회원정보 수정</a></li></ul></section>
+		</nav>
+		<div class="all_menu_foot"><a href="${pageContext.request.contextPath}/jsp/sian_2/member/login/login.jsp" data-login-link>로그인</a><a href="${pageContext.request.contextPath}/jsp/sian_2/member/join/join.jsp" data-join-link>회원가입</a></div>
+	</div>
+</div>

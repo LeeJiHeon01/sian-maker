@@ -1,20 +1,18 @@
-/* login.js — 로그인: 필수 검사 · 아이디 저장(App.store) · Caps Lock 알림 → 시안: 마이페이지로 이동 */
-(function () {
-  'use strict';
-  document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('lg-form');
-    const id = document.getElementById('lg-id'), pw = document.getElementById('lg-pw'), save = document.getElementById('lg-save');
-    const saved = App.store.get('s1.saveId', '');
-    if (saved) { id.value = saved; save.checked = true; }
-    UI.liveCheck(form);
-    const caps = form.querySelector('[data-caps]');
-    pw.addEventListener('keyup', e => { if (e.getModifierState) caps.hidden = !e.getModifierState('CapsLock'); });
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      if (!UI.checkForm(form)) return;
-      App.store.set('s1.saveId', save.checked ? id.value.trim() : '');
-      App.toast(id.value.trim() + ' 님, 반가워요');
-      setTimeout(() => { location.href = UI.url('myFacilityList'); }, 900);
-    });
-  });
-})();
+/* 로그인 : 아이디 저장 · Caps Lock · 비밀번호 보기 → 가상 회원으로 통과 */
+document.addEventListener('DOMContentLoaded', function () {
+	var form = document.getElementById('login_form'), save = document.getElementById('lg_save');
+	var kept = App.store.get('sian1_saved_id', '');
+	if (kept) { form.id.value = kept; save.checked = true; }
+	UI.initPw(form);
+	UI.liveCheck(form);
+	form.addEventListener('submit', function (ev) {
+		ev.preventDefault();
+		if (!UI.checkForm(form)) return;
+		App.store.set('sian1_saved_id', save.checked ? form.id.value.trim() : '');
+		UI.login(form.id.value.trim());
+		var next = App.store.get('sian1_after_login', '');
+		App.store.set('sian1_after_login', '');
+		App.toast(MOCK.user.name + ' 님, 어서 오세요.');
+		setTimeout(function () { location.href = next || UI.url('myCourse'); }, 500);
+	});
+});

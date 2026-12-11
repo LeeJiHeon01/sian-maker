@@ -1,189 +1,127 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- 시안 13 상권닥터 메인 (화면설계서 ver3.0 S-01)
-     순서는 설계서 그대로: 통합 검색 → 주간 조회 순위 → 매물 내놓기 입구 → 매물 바로가기(프랜차이즈 · 부동산)
-     → 추천 매물(프랜차이즈 먼저) → 최신 매물 → 건물관리 배너 → 창업후기 --%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <%@ include file="/jsp/sian_13/include/head.jsp" %>
-  <title>상권닥터 — 프랜차이즈 양도 · 부동산 매물 찾기</title>
-  <meta name="description" content="대구 · 경북 프랜차이즈 양도 매물과 상가 · 사무실 · 주거 부동산 매물을 함께 찾고, 내 가게를 내놓는 상권닥터">
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_13/main.css">
-  <script src="${pageContext.request.contextPath}/js/sian_13/main.js" defer></script>
+  <title>한빛시 청년창업지원센터 | 지원사업 공고 · 창업 교육 · 공간 예약</title>
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sian_13/home.css">
+  <script src="${pageContext.request.contextPath}/js/sian_13/home.js" defer></script>
 </head>
 <body data-page="home" data-ctx="${pageContext.request.contextPath}">
   <%@ include file="/jsp/sian_13/include/header.jsp" %>
 
-  <main id="main" class="main_wrap" tabindex="-1">
-
-    <%-- 1. 통합 검색 (S-01 2번) + 주간 조회 순위 (3번) --%>
-    <section class="main_visual" aria-labelledby="mv_t">
-      <div class="mv_seal" aria-hidden="true"></div>
-      <div class="inner mv_in">
-        <h1 class="mv_tit" id="mv_t">통합 검색</h1>
-
-        <form class="mv_search" id="mv_search" role="search" novalidate>
-          <div class="mv_tabs" role="tablist" aria-label="검색 대상">
-            <button type="button" role="tab" id="sc_all" aria-selected="true" aria-controls="mv_field" data-scope="all">전체</button>
-            <button type="button" role="tab" id="sc_fr" aria-selected="false" aria-controls="mv_field" data-scope="fr" tabindex="-1">프랜차이즈</button>
-            <button type="button" role="tab" id="sc_re" aria-selected="false" aria-controls="mv_field" data-scope="re" tabindex="-1">부동산</button>
+  <main id="main">
+    <%-- 1. 비주얼: 왼쪽 소개 글 + 오른쪽 마감 · 행사 달력 (달력이 주인공) --%>
+    <section class="hero" aria-labelledby="hero-tit">
+      <div class="inner hero_in">
+        <div class="hero_txt" data-reveal>
+          <p class="hero_eye">한빛시 청년창업지원센터</p>
+          <h1 class="hero_tit" id="hero-tit">만 39세 이하 예비 · 초기 창업자의<br><em>사업화 · 공간 · 교육</em> 지원 창구</h1>
+          <p class="hero_desc">사업화 자금 · 입주 공간 · 창업 교육 · 전문가 상담</p>
+          <div class="hero_act">
+            <a class="btn btn_pri" href="#biz">접수 중인 공고 보기 <span class="btn_ar" aria-hidden="true">→</span></a>
+            <a class="btn btn_line" href="#rsv">회의실 · 스튜디오 예약</a>
           </div>
-          <div class="mv_field" id="mv_field" role="tabpanel" aria-labelledby="sc_all">
-            <label class="sr_only" for="mv_q">검색어 (1~50자)</label>
-            <i class="bx bx-search mv_ic" aria-hidden="true"></i>
-            <input id="mv_q" name="q" type="search" maxlength="50" autocomplete="off" placeholder="업종 · 브랜드 · 지역 · 매물 유형 · 매물번호 검색" aria-describedby="mv_ex mv_err">
-            <button class="btn btn-primary lg mv_btn" type="submit">검색</button>
-          </div>
-          <p class="mv_err" id="mv_err" role="alert" hidden></p>
-          <div class="mv_ex" id="mv_ex">
-            <span class="mv_ex_lbl">예시</span>
-            <ul class="mv_ex_list" data-ex></ul>
-          </div>
-        </form>
-
-        <div class="rank_bar" data-state="closed">
-          <p class="rank_lbl" id="rank_t"><i class="bx bx-trending-up" aria-hidden="true"></i>주간 조회 순위</p>
-          <ol class="rank_roll" aria-labelledby="rank_t" aria-live="off"></ol>
-          <p class="rank_date txt_num"><span class="sr_only">집계 기간 </span>11. 2. ~ 11. 8. 기준</p>
-          <div class="rank_ctrl">
-            <button class="rank_stop" type="button" aria-pressed="false" aria-label="순위 자동 넘김 정지"></button>
-            <button class="rank_more" type="button" aria-expanded="false" aria-controls="rank_all" aria-label="주간 조회 순위 1~8위 펼치기"><i class="bx bx-chevron-down" aria-hidden="true"></i></button>
-          </div>
-          <ol class="rank_all" id="rank_all" aria-label="주간 조회 순위 1~8위" hidden></ol>
+          <p class="hero_note" data-hero-note></p>
         </div>
+        <div class="cal" data-cal data-reveal data-reveal-delay="1"></div>
       </div>
     </section>
 
-    <%-- 2. 매물 내놓기 입구 (4번) --%>
-    <section class="main_sell inner" aria-labelledby="sell_t" data-reveal>
-      <div class="sell_head">
-        <p class="sell_eye">매물 내놓기</p>
-        <h2 class="sell_tit" id="sell_t">가게 · 매물을<br>내놓으시나요?</h2>
-      </div>
-      <ul class="sell_list">
-        <li>
-          <a class="sell_link easy" href="${pageContext.request.contextPath}/jsp/sian_13/consult/apply/consultForm.jsp?type=sell">
-            <span class="sell_no txt_num">01</span>
-            <span class="sell_txt"><b>간편 상담으로 내놓기</b><span>대략적인 정보만 남기면 담당자가 연락드려요</span></span>
-            <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
-          </a>
-        </li>
-        <li>
-          <a class="sell_link self" href="${pageContext.request.contextPath}/jsp/sian_13/item/register/registerForm.jsp">
-            <span class="sell_no txt_num">02</span>
-            <span class="sell_txt"><b>직접 매물 등록하기</b><span>가격 · 사진까지 직접 올려요</span></span>
-            <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <%-- 3. 매물 바로가기 (5 · 6번): PC 두 상자 나란히(프랜차이즈 먼저), 768 이하 탭 --%>
-    <section class="main_quick" aria-labelledby="quick_t">
+    <%-- 2. 바로가기 --%>
+    <nav class="qk" aria-label="자주 찾는 메뉴">
       <div class="inner">
-        <div class="tit_wrap" data-reveal>
-          <div>
-            <h2 class="main_tit" id="quick_t">매물 바로가기</h2>
-          </div>
-        </div>
-        <div class="tab_list quick_tabs" role="tablist" aria-label="바로가기 종류">
-          <button type="button" role="tab" id="qt_fr" aria-selected="true" aria-controls="qp_fr">프랜차이즈 · 업종</button>
-          <button type="button" role="tab" id="qt_re" aria-selected="false" aria-controls="qp_re" tabindex="-1">부동산 · 매물 유형</button>
-        </div>
-        <div class="quick_boxes" data-reveal>
-          <div class="quick_box fr" id="qp_fr" role="tabpanel" aria-labelledby="qt_fr">
-            <h3 class="quick_box_tit"><span>프랜차이즈</span> 업종</h3>
-            <ul class="cate_list" data-cate="franchise"></ul>
-          </div>
-          <div class="quick_box re" id="qp_re" role="tabpanel" aria-labelledby="qt_re">
-            <h3 class="quick_box_tit"><span>부동산</span> 매물 유형</h3>
-            <ul class="cate_list" data-cate="realestate"></ul>
-          </div>
-        </div>
+        <ul class="qk_list" data-quick></ul>
       </div>
-    </section>
+    </nav>
 
-    <%-- 4. 추천 매물 두 묶음 (7 · 8 · 9번): 왼쪽 세로 머리 + 오른쪽 프랜차이즈 → 부동산 --%>
-    <section class="main_rec" aria-labelledby="rec_t">
-      <div class="inner rec_in">
-        <div class="rec_head" data-reveal>
-          <h2 class="main_tit" id="rec_t">추천<br>매물</h2>
-          <p class="main_exp">데이터와 현장정보를 기준으로 선별한 매물입니다</p>
-          <span class="rec_rule" aria-hidden="true"></span>
-        </div>
-        <div class="rec_body">
-          <div class="rec_group">
-            <div class="rec_group_top">
-              <h3 class="rec_group_tit"><span class="kind_lbl fr">프랜차이즈</span>프랜차이즈 추천</h3>
-              <a class="link_more" href="${pageContext.request.contextPath}/jsp/sian_13/franchise/category/categoryList.jsp">프랜차이즈 전체 보기<i class="bx bx-chevron-right" aria-hidden="true"></i></a>
-            </div>
-            <ul class="card_list" data-list="frRec" aria-busy="true"></ul>
-          </div>
-          <div class="rec_group">
-            <div class="rec_group_top">
-              <h3 class="rec_group_tit"><span class="kind_lbl re">부동산</span>부동산 추천</h3>
-              <a class="link_more" href="${pageContext.request.contextPath}/jsp/sian_13/realestate/list/realestateList.jsp">부동산 전체 보기<i class="bx bx-chevron-right" aria-hidden="true"></i></a>
-            </div>
-            <ul class="card_list" data-list="reRec" aria-busy="true"></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <%-- 5. 최신 매물 (10번): 종류 탭 + 대표 하나 + 줄 목록 --%>
-    <section class="main_new" aria-labelledby="new_t">
+    <%-- 3. 지원사업 공고 (상태 칩 + 표) --%>
+    <section class="sec" id="biz" aria-labelledby="biz-tit">
       <div class="inner">
-        <div class="tit_wrap new_top" data-reveal>
+        <div class="sec_head" data-reveal>
           <div>
-            <h2 class="main_tit" id="new_t">최신 매물</h2>
+            <p class="sec_eye">지원사업</p>
+            <h2 class="sec_tit" id="biz-tit">사업 공고</h2>
+            <p class="sec_desc">접수 중인 공고를 마감이 가까운 순서로 확인하고 온라인으로 신청합니다.</p>
           </div>
-          <div class="tab_list new_tabs" role="tablist" aria-label="최신 매물 종류">
-            <button type="button" role="tab" id="nt_all" aria-selected="true" aria-controls="new_panel" data-kind="all">전체</button>
-            <button type="button" role="tab" id="nt_fr" aria-selected="false" aria-controls="new_panel" data-kind="fr" tabindex="-1">프랜차이즈</button>
-            <button type="button" role="tab" id="nt_re" aria-selected="false" aria-controls="new_panel" data-kind="re" tabindex="-1">부동산</button>
-          </div>
-          <a class="link_more new_more" href="${pageContext.request.contextPath}/jsp/sian_13/realestate/list/realestateList.jsp">전체 보기<i class="bx bx-chevron-right" aria-hidden="true"></i></a>
+          <div class="chips" role="group" aria-label="공고 상태로 거르기" data-biz-chips></div>
         </div>
-        <div id="new_panel" role="tabpanel" aria-labelledby="nt_all">
-          <ul class="new_list" aria-busy="true"></ul>
+        <div class="biz_wrap" data-reveal data-reveal-delay="1">
+          <table class="biz_tbl" role="table">
+            <caption class="blind">지원사업 공고 목록 — 상태, 분야, 사업명과 지원 내용, 접수 기간, 마감까지 남은 날</caption>
+            <colgroup><col class="w_10"><col class="w_10"><col><col class="w_20"><col class="w_10"></colgroup>
+            <thead role="rowgroup">
+              <tr role="row"><th scope="col" role="columnheader">상태</th><th scope="col" role="columnheader">분야</th><th scope="col" role="columnheader">사업명</th><th scope="col" role="columnheader">접수 기간</th><th scope="col" role="columnheader">마감</th></tr>
+            </thead>
+            <tbody role="rowgroup" data-biz aria-busy="true"></tbody>
+          </table>
+        </div>
+        <div class="sec_foot">
+          <p class="sec_note">신청서는 3단계(신청자 정보 → 사업 계획 → 확인 · 제출)로 작성하며, 중간 저장 후 이어 쓸 수 있습니다.</p>
+          <a class="link_more" href="#" data-soon>공고 전체 보기 <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <%-- 6. 건물관리 배너 (12번): 외부 사이트 새 창 · 연결 주소 회신 대기 --%>
-    <section class="main_banner inner" aria-label="건물관리 바로가기" data-reveal>
-      <a class="bn_link" href="#" data-wait>
-        <span class="bn_txt">
-          <b class="bn_eye">건물 관리</b>
-          <strong>상권닥터 건물관리에서 임대 · 시설 · 관리비까지 한 번에</strong>
-        </span>
-        <span class="bn_go">건물관리 사이트로 이동<i class="bx bx-link-external" aria-hidden="true"></i><span class="sr_only">(새 창)</span></span>
-      </a>
+    <%-- 4. 교육과정 (남색 띠: 왼쪽 분야 + 오른쪽 카드 슬라이드) --%>
+    <section class="sec on_dark" id="edu" aria-labelledby="edu-tit">
+      <div class="inner edu">
+        <div class="edu_side" data-reveal>
+          <p class="sec_eye">교육 · 행사</p>
+          <h2 class="sec_tit" id="edu-tit">12월 <em>창업 교육과정</em></h2>
+          <p class="sec_desc">분야를 고르면 모집 중인 과정만 보입니다. 수강료는 모두 무료입니다.</p>
+          <ul class="edu_cats" aria-label="교육 분야" data-edu-cats></ul>
+          <div class="sl_ctrl" data-target="edu-rail">
+            <button class="arw_btn" type="button" data-prev aria-label="이전 과정"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="sl_cnt" aria-hidden="true"><b data-current>01</b><span data-total>01</span></p>
+            <button class="arw_btn" type="button" data-next aria-label="다음 과정"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <div class="edu_main" data-reveal data-reveal-delay="1">
+          <div class="slider" id="edu-rail" data-list="courses" aria-label="교육과정 목록" aria-busy="true">
+            <div class="swiper"><div class="swiper-wrapper"></div></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <%-- 7. 창업후기 (11번): 4개씩 5초마다 넘김, 올리면 멈춤, ‹ › · 정지 --%>
-    <section class="main_review" aria-labelledby="rv_t">
+    <%-- 5. 공간 예약 현황 (날짜 탭 + 공간 × 시간 표) --%>
+    <section class="sec sec_soft" id="rsv" aria-labelledby="rsv-tit">
       <div class="inner">
-        <div class="tit_wrap" data-reveal>
+        <div class="sec_head" data-reveal>
           <div>
-            <h2 class="main_tit" id="rv_t">창업후기</h2>
+            <p class="sec_eye">공간예약</p>
+            <h2 class="sec_tit" id="rsv-tit">회의실 · 스튜디오 예약 현황</h2>
+            <p class="sec_desc">날짜를 고르면 공간별 빈 시간이 보입니다. 회원은 하루 4시간까지 무료입니다.</p>
           </div>
-          <div class="rv_side">
-            <div class="slide_ctrl" data-slide-ctrl="rv_slide">
-              <p class="slide_num"><span data-current>01</span> / <span data-total>03</span></p>
-              <div class="slide_btns">
-                <button type="button" data-prev aria-label="이전 후기 묶음"><i class="bx bx-chevron-left" aria-hidden="true"></i></button>
-                <button type="button" data-stop aria-pressed="false" aria-label="자동 넘김 정지"><i class="bx bx-pause" aria-hidden="true"></i></button>
-                <button type="button" data-next aria-label="다음 후기 묶음"><i class="bx bx-chevron-right" aria-hidden="true"></i></button>
-              </div>
+          <div class="rsv_days" role="tablist" aria-label="예약 날짜" data-rsv-days></div>
+        </div>
+        <div class="rsv" id="rsv-panel" role="tabpanel" data-rsv data-reveal data-reveal-delay="1"></div>
+      </div>
+    </section>
+
+    <%-- 6. 센터 소식 (공지 │ 자료실 탭) + 행사 일정 --%>
+    <section class="sec" id="news" aria-labelledby="news-tit">
+      <div class="inner news">
+        <div class="news_main" data-reveal>
+          <div class="news_head">
+            <h2 class="sec_tit" id="news-tit">센터 소식</h2>
+            <div class="tabs" role="tablist" aria-label="소식 종류" data-news-tabs>
+              <button class="tab" type="button" role="tab" id="tab-ntc" aria-controls="pn-ntc" aria-selected="true">공지사항</button>
+              <button class="tab" type="button" role="tab" id="tab-file" aria-controls="pn-file" aria-selected="false" tabindex="-1">자료실</button>
             </div>
-            <a class="link_more" href="${pageContext.request.contextPath}/jsp/sian_13/review/list/reviewList.jsp">전체 보기<i class="bx bx-chevron-right" aria-hidden="true"></i></a>
+            <a class="link_more" href="#" data-soon>더보기 <span aria-hidden="true">→</span></a>
           </div>
+          <div id="pn-ntc" role="tabpanel" aria-labelledby="tab-ntc"><ul class="ntc_list" data-notices aria-busy="true"></ul></div>
+          <div id="pn-file" role="tabpanel" aria-labelledby="tab-file" hidden><ul class="ntc_list" data-files aria-busy="true"></ul></div>
         </div>
-        <div class="slide_box" id="rv_slide" data-reveal>
-          <div class="swiper"><div class="swiper-wrapper"></div></div>
-        </div>
-        <div class="slide_pager" data-slide-pager="rv_slide" role="group" aria-label="후기 묶음 위치"></div>
+        <section class="evt" aria-labelledby="evt-tit" data-reveal data-reveal-delay="1">
+          <div class="evt_head">
+            <h2 class="evt_tit" id="evt-tit">12월 행사 일정</h2>
+            <a class="link_more" href="#" data-soon>달력 보기 <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="evt_list" data-events aria-busy="true"></ul>
+        </section>
       </div>
     </section>
   </main>

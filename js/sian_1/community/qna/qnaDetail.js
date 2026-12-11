@@ -1,21 +1,28 @@
-/* qnaDetail.js — 질문 보기(?id=): 질문 + 답변(대기면 안내) + 이전/다음 글 */
-(function () {
-  'use strict';
-  const { esc, formatDate } = Kit;
-  document.addEventListener('DOMContentLoaded', () => {
-    const all = MOCK.qna.filter(q => !q.secret);
-    const i = Math.max(0, all.findIndex(q => String(q.id) === (App.getParam('id') || String(all[1].id))));
-    const q = all[i], s = MOCK.qnaSample;
-    document.title = q.title + ' | Q&A | 한결시민지원원';
-    document.querySelector('[data-v-tag]').innerHTML = '<span class="tag">' + esc(q.cat) + '</span> <span class="badge ' + (q.status === 'done' ? 'b_ok">답변 완료' : 'b_wait">답변 대기') + '</span>';
-    document.querySelector('[data-v-tit]').textContent = q.title;
-    document.querySelector('[data-v-meta]').innerHTML = '<div><dt>작성자</dt><dd>' + esc(q.author) + '</dd></div><div><dt>등록일</dt><dd><time datetime="' + q.date + '">' + formatDate(q.date) + '</time></dd></div><div><dt>조회</dt><dd class="txt_num">' + q.views + '</dd></div>';
-    document.querySelector('[data-v-q]').textContent = s.question;
-    const a = document.querySelector('[data-v-a]');
-    a.innerHTML = q.status === 'done'
-      ? '<h3 class="qa_lbl" id="a-lbl"><i aria-hidden="true">A</i>답변 <small>' + esc(s.answeredBy) + ' · ' + s.answeredAt + '</small></h3>' + s.answer.map(p => '<p>' + esc(p) + '</p>').join('')
-      : '<h3 class="qa_lbl" id="a-lbl"><i aria-hidden="true">A</i>답변</h3><p>담당 부서에서 확인하고 있어요. 2일(근무일) 안에 답을 드립니다.</p>';
-    const nav = (lbl, x) => '<div><dt>' + lbl + '</dt><dd>' + (x ? '<a href="' + UI.url('qnaDetail', { id: x.id }) + '">' + esc(x.title) + '</a>' : '<span class="txt_mute">' + lbl + ' 글이 없습니다.</span>') + '</dd></div>';
-    document.querySelector('[data-v-nav]').innerHTML = nav('이전 글', all[i + 1]) + nav('다음 글', all[i - 1]);
-  });
-})();
+/* 질문 보기 : 질문 · 답변(replyArea) · 비공개 처리 · 내 글 삭제(확인 창) */
+document.addEventListener('DOMContentLoaded', function () {
+	var e = Kit.esc;
+	var items = App.store.get('sian1_qna', []).concat(MOCK.qna);
+	UI.detailPage({
+		items: items, detail: 'qnaDetail', list: 'qnaList',
+		render: function (n) {
+			var locked = n.secret && !n.mine;
+			var body = locked ? '<p>비공개 글입니다. 작성자만 볼 수 있습니다.</p>' : '<p>' + e(n.body) + '</p>';
+			var reply = locked ? '' : (n.done
+				? '<section class="replyArea" aria-labelledby="reply_tit"><div class="reply_head"><span class="badge state ing">답변 완료</span><strong id="reply_tit">답변</strong></div><p>' + e(n.answer) + '</p></section>'
+				: '<section class="replyArea" aria-labelledby="reply_tit"><div class="reply_head"><span class="badge state wait">답변 준비</span><strong id="reply_tit">답변</strong><span>평일 이틀 안에 답합니다.</span></div></section>');
+			return UI.viewHead(n.cate, n.secret ? '<span class="badge">비공개</span>' : '', n.tit, [['작성자', n.writer], ['등록일', n.date], ['조회', n.view]]) +
+				'<div class="bbsView_body"><div class="bbsView_contents">' + body + '</div>' + reply + '</div>';
+		},
+		buttons: function (n) { return n.mine ? '<button type="button" class="btn btn-line-danger" id="del_btn">삭제</button>' : ''; }
+	});
+	var del = document.getElementById('del_btn');
+	if (del) del.addEventListener('click', function () {
+		UI.confirm('이 질문을 지울까요? 지운 글은 되살릴 수 없습니다.', '삭제', true, '질문 삭제').then(function (ok) {
+			if (!ok) return;
+			var id = App.getParam('id');
+			App.store.set('sian1_qna', App.store.get('sian1_qna', []).filter(function (x) { return x.id !== id; }));
+			App.toast('질문을 지웠습니다.');
+			setTimeout(function () { location.href = UI.url('qnaList'); }, 700);
+		});
+	});
+});
