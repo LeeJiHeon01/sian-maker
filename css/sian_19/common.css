@@ -1,0 +1,52 @@
+@charset "utf-8";
+/* 시안 19 공통 부품 : 직각 버튼(채움 · 선) · 지면형 섹션 머리(굵은 윗선 + 제목 + 오른쪽 설명) · 이동 링크(밑줄 자람) · 분류 글 · 고르기 버튼 · 폼 칸 · 체크 */
+
+.btn {display: inline-flex; align-items: center; justify-content: center; gap: var(--space_8); height: var(--btn_h); padding: 0 var(--space_24); font-size: var(--fs_md); font-weight: 700; border: 1px solid transparent; transition: background-color var(--dur_fast) var(--ease_out), color var(--dur_fast) var(--ease_out), transform var(--dur_fast) var(--ease_out);}
+.btn i {font-size: var(--icon_sm);}
+.btn:active {transform: scale(.98);}
+.btn.sm {height: var(--space_40); padding: 0 var(--space_16); font-size: var(--fs_sm);}
+.btn-primary {color: var(--ad-white); background: var(--main_color);}
+.btn-primary:hover {background: var(--ad-dark);}
+.btn-line-primary {color: var(--tit_color); border-color: var(--line_color);}
+.btn-line-primary:hover {color: var(--txt_inv); background: var(--tit_color);}
+.btn-light {color: var(--main_color); background: var(--ad-white);}
+.btn-light:hover {background: var(--main_soft);}
+.btn:disabled {color: var(--txt_mute); background: var(--bg_soft); cursor: not-allowed;}
+.btn-icon {display: inline-flex; align-items: center; justify-content: center;}
+
+/* 섹션 머리 : 제목만 있거나, 아래 한 줄 설명 · 옆 이동 링크를 섹션마다 골라 붙인다 (선 없음) */
+.main_head {margin-bottom: var(--space_24);}
+.main_head.row {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space_8) var(--space_32);}
+.main_tit {font-family: var(--tit_font); font-size: var(--fs_3xl); font-weight: 800; line-height: 1.2; letter-spacing: -.03em; color: var(--tit_color);}
+section > .inner > .main_tit, .contact_body > .main_tit {margin-bottom: var(--space_24);}
+.main_exp {max-width: 60ch; margin-top: var(--space_10); font-size: var(--fs_md); color: var(--txt_color);}
+.sec_more {margin-top: var(--space_24);}
+
+/* 이동 링크 : 글자 + 밑줄이 자라는 한 모양 (8-2-2 X-03) */
+.link_more {position: relative; display: inline-flex; align-items: center; gap: var(--space_6); font-size: var(--fs_sm); font-weight: 700; color: var(--main_color);}
+.link_more::after {content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; /* ok */ background: currentColor; transform: scaleX(.3); transform-origin: 0 50%; transition: transform var(--dur_base) var(--ease_out);}
+.link_more:hover::after, a:hover .link_more::after {transform: scaleX(1);}
+.link_more i {font-size: var(--icon_sm);}
+
+.cate {font-size: var(--fs_xs); font-weight: 700; color: var(--main_color);}
+.meta {font-size: var(--fs_xs); color: var(--txt_mute);}
+.state {display: inline-flex; align-items: center; height: 24px; /* ok */ padding: 0 var(--space_8); font-size: var(--fs_xs); font-weight: 700; color: var(--txt_strong); border: 1px solid var(--line_soft); white-space: nowrap;}
+.state.ing {color: var(--txt_inv); background: var(--main_color); border-color: var(--main_color);}
+.state.end {color: var(--txt_mute);}
+
+/* 고르기 버튼 (aria-pressed) */
+.pick_btn {display: inline-flex; align-items: center; height: var(--space_40); padding: 0 var(--space_16); font-size: var(--fs_sm); font-weight: 700; color: var(--txt_strong); border: 1px solid var(--line_soft); transition: background-color var(--dur_fast) var(--ease_out), color var(--dur_fast) var(--ease_out);}
+.pick_btn:hover {border-color: var(--line_color);}
+.pick_btn[aria-pressed="true"] {color: var(--txt_inv); background: var(--tit_color); border-color: var(--tit_color);}
+
+/* 폼 칸 */
+.form_group + .form_group {margin-top: var(--space_20);}
+.form_label {display: block; margin-bottom: var(--space_8); font-size: var(--fs_sm); font-weight: 700; color: var(--tit_color);}
+.form_label em {margin-left: var(--space_4); font-style: normal; color: var(--ad-danger);}
+.form_control {width: 100%; height: var(--btn_h); padding: 0 var(--space_16); font-size: var(--fs_md); color: var(--tit_color); background: var(--bg_color); border: 0; border-bottom: 2px solid var(--line_form); /* ok */ transition: border-color var(--dur_fast) var(--ease_out);}
+.form_control::placeholder {color: var(--txt_mute);}
+.form_control:hover, .form_control:focus {border-color: var(--main_color);}
+.form_control[aria-invalid="true"] {border-color: var(--ad-danger);}
+.form_err {margin-top: var(--space_6); font-size: var(--fs_xs); font-weight: 600; color: var(--ad-danger);}
+.designChk {display: inline-flex; align-items: center; gap: var(--space_8); font-size: var(--fs_sm); color: var(--txt_color); cursor: pointer;}
+.designChk input {width: 20px; height: 20px; /* ok */ accent-color: var(--main_color);}

@@ -1,0 +1,141 @@
+@charset "utf-8";
+/* 시안 19 메인 : 표지(큰 사진 + 이번 호 기사) · 방문 목적별 링크 · 기술 표 · 성과(대표 하나 + 작은 사진 줄) · 산학 공고 큰 숫자 줄(짙은 초록 띠) · 시설 지그재그 · 담당자 + 상담 판 · 공지
+   장치는 큰 숫자 · 지그재그 두 가지만. 칸 높이 · 줄 끝은 내용대로 두고, 괘선은 표 · 목록 줄에만 (SKILL 8-2-3) */
+
+.main_wrap > section {padding: var(--section_gap) 0;}
+
+/* ---------- 표지 : 큰 사진 + 오른쪽 이번 호 기사 (높이를 맞추지 않음) ---------- */
+.main_wrap > .main_visual {padding: var(--space_40) 0 var(--space_48);}
+.cover_wrap {display: flex; align-items: flex-start; gap: var(--col_gap);}
+.cover_photo {flex: 0 0 58%; min-width: 0;}
+.cover_photo img {width: 100%; aspect-ratio: 3 / 2; object-fit: cover;}
+.cover_photo figcaption {margin-top: var(--space_8); font-size: var(--fs_xs); color: var(--txt_mute);}
+.cover_side {flex: 1 1 0; min-width: 0; padding-top: var(--space_8);}
+.cover_issue {font-size: var(--fs_sm); color: var(--txt_mute);}
+.cover_issue b {margin-left: var(--space_6); color: var(--main_color);}
+.cover_side h1 {margin: var(--space_16) 0 var(--space_32); font-family: var(--tit_font); font-size: var(--fs_hero); font-weight: 800; line-height: 1.25; letter-spacing: -.035em; color: var(--tit_color);}
+.issue_list li + li {margin-top: var(--space_20);}
+.issue_list a {display: flex; flex-direction: column; gap: var(--space_4);}
+.issue_list strong {font-size: var(--fs_lg); line-height: 1.45; color: var(--tit_color);}
+.issue_list a:hover strong {text-decoration: underline; text-underline-offset: 4px; /* ok */}
+.issue_exp {font-size: var(--fs_sm); color: var(--txt_color);}
+
+/* ---------- 방문 목적 : 고르기 + 글 링크 (상자 없이) ---------- */
+.main_wrap > .main_pick {padding: var(--space_32) 0 var(--space_40); background: var(--bg_soft);}
+.pick_wrap {display: flex; flex-wrap: wrap; align-items: center; gap: var(--space_12) var(--space_24);}
+.pick_tit {font-family: var(--tit_font); font-size: var(--fs_xl); font-weight: 800; color: var(--tit_color);}
+.pick_btns {display: flex; flex-wrap: wrap; gap: var(--space_6);}
+.pick_btns .pick_btn {background: var(--bg_color); border-color: transparent;}
+.pick_btns .pick_btn[aria-pressed="true"] {background: var(--tit_color);}
+.pick_list {flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: var(--space_10) var(--space_40); padding-top: var(--space_8);}
+.pick_list a {font-size: var(--fs_md);}
+.pick_list strong {color: var(--tit_color); text-decoration: underline; text-decoration-color: var(--main_color); text-underline-offset: 5px; /* ok */}
+.pick_list span {font-size: var(--fs_sm); color: var(--txt_color);}
+.pick_list a:hover strong {color: var(--main_color);}
+.pick_list[data-state="closed"] > li {opacity: 0;}
+.pick_list[data-state="open"] > li {opacity: 1; transition: opacity var(--dur_base) var(--ease_out); transition-delay: calc(var(--i) * 35ms);}
+
+/* ---------- 이전 가능 기술 : 분야 거르기 + 표 ---------- */
+.tech_filter {display: flex; flex-wrap: wrap; gap: var(--space_6); margin-bottom: var(--space_12);}
+.tech_tb {overflow-x: auto;}
+.tb_normal {width: 100%; border-collapse: collapse; text-align: left;}
+.tb_normal th {padding: var(--space_12) var(--space_16); font-size: var(--fs_xs); font-weight: 700; color: var(--txt_mute); border-bottom: 1px solid var(--tit_color);}
+.tb_normal td {padding: var(--space_16); font-size: var(--fs_sm); color: var(--txt_color); border-bottom: 1px solid var(--line_soft);}
+.tb_normal td.tit a {font-size: var(--fs_md); font-weight: 700; color: var(--tit_color);}
+.tb_normal td.tit a:hover {color: var(--main_color); text-decoration: underline; text-underline-offset: 3px; /* ok */}
+[data-tech-list][data-state="closed"] > tr {opacity: 0;}
+[data-tech-list][data-state="open"] > tr {opacity: 1; transition: opacity var(--dur_base) var(--ease_out); transition-delay: calc(var(--i) * 35ms);}
+
+/* ---------- 연구 성과 : 대표 하나 + 옆에 작은 사진 줄 (높이 맞추지 않음) ---------- */
+.story_grid {display: flex; align-items: flex-start; gap: var(--col_gap);}
+.story_main {flex: 0 0 56%; min-width: 0;}
+.story_main img {width: 100%; aspect-ratio: 3 / 2; object-fit: cover;}
+.story_main .story_body {display: flex; flex-direction: column; gap: var(--space_6); padding-top: var(--space_16);}
+.story_main strong {font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 800; line-height: 1.35; color: var(--tit_color);}
+.story_side {flex: 1 1 0; min-width: 0;}
+.story_side .story_card + .story_card {margin-top: var(--space_28);}
+.story_side a {display: flex; align-items: flex-start; gap: var(--space_16);}
+.story_side .story_img {flex: 0 0 120px; /* ok */}
+.story_side img {width: 100%; aspect-ratio: 3 / 2; object-fit: cover;}
+.story_side .story_body {display: flex; flex-direction: column; gap: var(--space_4);}
+.story_side strong {font-size: var(--fs_lg); line-height: 1.45; color: var(--tit_color);}
+.story_card a:hover strong {text-decoration: underline; text-underline-offset: 4px; /* ok */}
+
+/* ---------- 산학 공고 : 짙은 초록 띠, 남은 날 큰 숫자 줄 (장치 1) ---------- */
+.main_wrap > .main_call {color: var(--txt_inv); background: var(--ad-dark);}
+.main_call .main_tit {color: var(--txt_inv);}
+.main_call .link_more {color: var(--main_light);}
+.call_list li {border-bottom: 1px solid var(--line_inv);}
+.call_list a {display: flex; align-items: center; gap: var(--space_32); padding: var(--space_12) 0;}
+.call_dday {flex: 0 0 clamp(120px, 12vw, 200px); /* ok */ font-family: var(--tit_font); font-size: var(--fs_big); font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--main_light); font-variant-numeric: tabular-nums;}
+.call_dday small {font-size: .45em; letter-spacing: 0;}
+.call_body {flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--space_4);}
+.call_body strong {font-size: var(--fs_xl); color: var(--txt_inv);}
+.call_body .meta {color: var(--txt_inv_mute);}
+.call_list .state.ing {color: var(--tit_color); background: var(--main_light); border-color: var(--main_light);}
+.call_list a > i {font-size: var(--icon_md); color: var(--txt_inv); transition: transform var(--dur_fast) var(--ease_out);}
+.call_list a:hover > i {transform: translateX(var(--space_4));}
+.call_list a:hover strong {text-decoration: underline; text-underline-offset: 4px; /* ok */}
+
+/* ---------- 공동 이용 시설 : 지그재그 (장치 2), 사진 폭 · 글 위치를 줄마다 다르게 ---------- */
+.fac_row {display: flex; align-items: flex-start; gap: var(--col_gap);}
+.fac_row + .fac_row {margin-top: var(--space_64);}
+.fac_row:nth-child(even) {flex-direction: row-reverse;}
+.fac_img {flex: 0 0 52%; min-width: 0;}
+.fac_row:nth-child(2) .fac_img {flex-basis: 44%;}
+.fac_img img {width: 100%; aspect-ratio: 3 / 2; object-fit: cover;}
+.fac_txt {flex: 1 1 0; min-width: 0; padding-top: var(--space_24);}
+.fac_row:nth-child(3) .fac_txt {padding-top: var(--space_56);}
+.fac_txt h3 {font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 800; color: var(--tit_color);}
+.fac_txt > p {max-width: 46ch; margin-top: var(--space_12); color: var(--txt_color);}
+.fac_txt .fac_facts {margin: var(--space_12) 0 var(--space_20); font-size: var(--fs_sm); color: var(--txt_color);}
+.fac_facts b {color: var(--txt_strong);}
+
+/* ---------- 담당자 + 상담 판 (높이를 맞추지 않음) ---------- */
+.main_wrap > .main_contact {background: var(--bg_soft);}
+.contact_wrap {display: flex; align-items: flex-start; gap: var(--col_gap);}
+.contact_body {flex: 1 1 0; min-width: 0;}
+.contact_list > div {display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space_4) var(--space_16); padding: var(--space_12) 0; border-bottom: 1px solid var(--line_soft);}
+.contact_list dt {font-size: var(--fs_md); font-weight: 700; color: var(--tit_color);}
+.contact_list dd {font-size: var(--fs_sm); color: var(--txt_color);}
+.contact_list dd a {font-family: var(--tit_font); font-size: var(--fs_md); font-weight: 600; color: var(--tit_color);}
+.contact_cta {flex: 0 0 36%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space_10); margin-top: var(--space_56); padding: var(--pad_card); color: var(--txt_inv); background: var(--main_color); transition: background-color var(--dur_base) var(--ease_out);}
+.contact_cta:hover {background: var(--ad-dark);}
+.contact_label {font-size: var(--fs_sm); font-weight: 700; color: var(--txt_inv);}
+.contact_cta strong {font-family: var(--tit_font); font-size: var(--fs_xl); font-weight: 800; line-height: 1.4; color: var(--txt_inv);}
+.contact_meta {font-size: var(--fs_sm); color: var(--txt_inv);}
+.contact_cta .btn {margin-top: var(--space_8);}
+
+/* ---------- 공지 : 대표 하나 + 줄 목록 ---------- */
+.notice_wrap {display: flex; align-items: flex-start; gap: var(--col_gap);}
+.notice_main {flex: 0 0 40%; display: flex; flex-direction: column; gap: var(--space_10);}
+.notice_main strong {font-family: var(--tit_font); font-size: var(--fs_xl); font-weight: 800; line-height: 1.4; color: var(--tit_color);}
+.notice_main span:last-child {color: var(--txt_color);}
+.notice_main:hover strong {text-decoration: underline; text-underline-offset: 5px; /* ok */}
+.notice_list {flex: 1 1 0; min-width: 0;}
+.notice_list a {display: flex; align-items: baseline; justify-content: space-between; gap: var(--space_16); padding: var(--space_12) 0; border-bottom: 1px solid var(--line_soft);}
+.notice_list li:first-child a {padding-top: 0;}
+.notice_list strong {min-width: 0; overflow: hidden; font-size: var(--fs_md); font-weight: 600; color: var(--tit_color); white-space: nowrap; text-overflow: ellipsis;}
+.notice_list a:hover strong {color: var(--main_color);}
+
+@media (max-width: 1024px) {
+	.cover_wrap, .contact_wrap, .notice_wrap, .story_grid {flex-direction: column;}
+	.cover_photo, .contact_cta, .notice_main, .story_main {flex: none; width: 100%;}
+	.contact_cta {margin-top: 0;}
+	.story_side, .notice_list {flex: none; width: 100%;}
+	.fac_row, .fac_row:nth-child(even) {flex-direction: column;}
+	.fac_img, .fac_row:nth-child(2) .fac_img {flex: none; width: 100%;}
+	.fac_txt, .fac_row:nth-child(3) .fac_txt {padding-top: 0;}
+}
+@media (max-width: 768px) {
+	.call_list a {gap: var(--space_16); flex-wrap: wrap;}
+	.call_dday {flex-basis: auto;}
+	.call_body {flex-basis: 100%; order: 3;}
+	.story_side .story_img {flex-basis: 96px; /* ok */}
+	/* 좁은 화면 : 기술 표를 줄마다 쌓기 */
+	.tb_normal, .tb_normal tbody {display: block;}
+	.tb_normal thead {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);}
+	.tb_normal tr {display: flex; flex-wrap: wrap; gap: var(--space_6) var(--space_12); padding: var(--space_16) 0; border-bottom: 1px solid var(--line_soft);}
+	.tb_normal td {padding: 0; border: 0;}
+	.tb_normal td.tit {flex: 0 0 100%;}
+}

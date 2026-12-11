@@ -1,0 +1,47 @@
+@charset "utf-8";
+/* 시안 20 공통 부품 : 알약 버튼 · 섹션 머리(둥근 제목 + 한 줄 설명) · 이동 링크(원 화살표) · 분류 · 상태 · 탭(알약 표시) · 폼 칸 · 체크 */
+
+.btn {display: inline-flex; align-items: center; justify-content: center; gap: var(--space_8); height: var(--btn_h); padding: 0 var(--space_24); font-size: var(--fs_md); font-weight: 700; border: 1px solid transparent; border-radius: var(--radius_pill); transition: background-color var(--dur_fast) var(--ease_out), transform var(--dur_fast) var(--ease_out);}
+.btn i {font-size: var(--icon_sm); transition: transform var(--dur_fast) var(--ease_out);}
+.btn:hover i {transform: translateX(var(--space_4));}
+.btn:active {transform: scale(.98);}
+.btn.sm {height: var(--space_40); padding: 0 var(--space_16); font-size: var(--fs_sm);}
+.btn-primary {color: var(--ad-white); background: var(--main_color);}
+.btn-primary:hover {background: var(--sub_color);}
+.btn-light {color: var(--bg_color); background: var(--tit_color);}
+.btn-light:hover {background: var(--txt_strong);}
+.btn-line-light {color: var(--tit_color); border-color: var(--tit_color);}
+.btn-line-light:hover {background: var(--line_inv);}
+.btn:disabled {color: var(--txt_mute); background: var(--bg_soft); cursor: not-allowed;}
+.btn-icon {display: inline-flex; align-items: center; justify-content: center;}
+
+.main_head {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space_12) var(--space_32); margin-bottom: var(--space_32);}
+.main_tit {font-family: var(--tit_font); font-size: var(--fs_3xl); font-weight: 700; line-height: 1.2; color: var(--tit_color);}
+.main_exp {font-size: var(--fs_md); color: var(--txt_color);}
+
+/* 이동 링크 : 글자 + 원 안 화살표 (한 모양) */
+.link_more {display: inline-flex; align-items: center; gap: var(--space_10); font-size: var(--fs_sm); font-weight: 700; color: var(--tit_color);}
+.link_more i {display: inline-flex; align-items: center; justify-content: center; width: var(--space_32); height: var(--space_32); font-size: var(--fs_md); color: var(--ad-white); background: var(--main_color); border-radius: 50%; transition: transform var(--dur_fast) var(--ease_out);}
+.link_more:hover i {transform: translateX(var(--space_4));}
+
+.cate {font-size: var(--fs_xs); font-weight: 700; color: var(--main_light);}
+.state {display: inline-flex; align-items: center; height: 28px; /* ok */ padding: 0 var(--space_12); font-size: var(--fs_xs); font-weight: 700; color: var(--txt_strong); background: var(--bg_soft); border-radius: var(--radius_pill);}
+.state.end {color: var(--txt_mute);}
+
+/* 탭 : 알약 표시가 미끄러짐 */
+[role="tablist"] {position: relative; display: inline-flex; padding: var(--space_4); background: var(--bg_card); border-radius: var(--radius_pill);}
+[role="tablist"]::before {content: ''; position: absolute; left: 0; top: var(--space_4); width: var(--tab_w, 0); height: calc(100% - var(--space_8)); background: var(--main_color); border-radius: var(--radius_pill); transform: translateX(var(--tab_x, 0)); transition: transform var(--dur_base) var(--ease_out), width var(--dur_base) var(--ease_out); /* ok */}
+[role="tab"] {position: relative; height: var(--space_40); padding: 0 var(--space_20); font-size: var(--fs_sm); font-weight: 700; color: var(--txt_color); border-radius: var(--radius_pill); transition: color var(--dur_fast) var(--ease_out);}
+[role="tab"][aria-selected="true"] {color: var(--ad-white);}
+[role="tabpanel"] {opacity: 0; transition: opacity var(--dur_fast) var(--ease_out);}
+[role="tabpanel"][data-state="open"] {opacity: 1;}
+
+.form_group + .form_group {margin-top: var(--space_20);}
+.form_label {display: block; margin-bottom: var(--space_8); font-size: var(--fs_sm); font-weight: 700; color: var(--tit_color);}
+.form_label em {margin-left: var(--space_4); font-style: normal; color: var(--ad-danger);}
+.form_control {width: 100%; height: var(--btn_h); padding: 0 var(--space_20); font-size: var(--fs_md); color: var(--tit_color); background: var(--bg_card); border: 1px solid var(--line_form); border-radius: var(--radius_pill);}
+.form_control::placeholder {color: var(--txt_mute);}
+.form_control[aria-invalid="true"] {border-color: var(--ad-danger);}
+.form_err {margin-top: var(--space_6); font-size: var(--fs_xs); font-weight: 600; color: var(--ad-danger);}
+.designChk {display: inline-flex; align-items: center; gap: var(--space_8); font-size: var(--fs_sm); color: var(--txt_color); cursor: pointer;}
+.designChk input {width: 20px; height: 20px; /* ok */ accent-color: var(--main_color);}

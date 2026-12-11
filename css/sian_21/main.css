@@ -1,0 +1,152 @@
+@charset "utf-8";
+/* 시안 21 메인 : 먹색 면 + 사진 반반 비주얼(수량 계산) · 핵심 사실 4칸 띠(기준 시점) · 제품 탭 판 · 세로 머리 인증 표 · 교체 주기 번호 4칸 · 사례 대표 하나 + 줄 · 교육 / 점검 두 색 나눔 · 첨부 버튼 · 빨간 견적 띠 */
+
+.main_wrap > section {padding: var(--section_gap) 0;}
+
+/* ---------- 비주얼 : 왼쪽 먹색 면(제목 + 계산) · 오른쪽 사진 ---------- */
+.main_wrap > .main_visual {padding: 0;}
+.visual_wrap {display: flex; min-height: clamp(560px, 46vw, 720px); /* ok */}
+.visual_left {flex: 0 0 56%; display: flex; color: var(--txt_inv); background: var(--ad-dark);}
+.visual_inner {width: 100%; max-width: 820px; /* ok */ margin-left: auto; padding: var(--space_56) var(--col_gap) var(--space_56) var(--gutter);}
+.visual_label {font-size: var(--fs_sm); font-weight: 700; color: var(--main_light);}
+.visual_left h1 {margin: var(--space_12) 0 var(--space_32); font-family: var(--tit_font); font-size: var(--fs_hero); font-weight: 800; line-height: 1.2; color: var(--txt_inv);}
+.visual_photo {flex: 1 1 0; min-width: 0; position: relative;}
+.visual_photo img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%;}
+/* 수량 계산 */
+.calc_box {padding: var(--pad_card); background: var(--bg_ink); border-left: 4px solid var(--main_color); /* ok */}
+.calc_tit {display: flex; align-items: center; gap: var(--space_8); margin-bottom: var(--space_20); font-family: var(--tit_font); font-size: var(--fs_xl); font-weight: 800; color: var(--txt_inv);}
+.calc_tit i {color: var(--main_light);}
+.calc_step + .calc_step {margin-top: var(--space_16);}
+.calc_step legend, .calc_label {display: flex; align-items: center; gap: var(--space_8); margin-bottom: var(--space_10); font-size: var(--fs_sm); font-weight: 700; color: var(--txt_inv);}
+.calc_step legend span, .calc_label span {display: inline-flex; align-items: center; justify-content: center; width: var(--space_24); height: var(--space_24); font-size: var(--fs_xs); color: var(--ad-white); background: var(--main_color);}
+.calc_uses {display: flex; flex-wrap: wrap; gap: var(--space_6);}
+.calc_use {position: relative; cursor: pointer;}
+.calc_use input {position: absolute; opacity: 0;}
+.calc_use span {display: inline-flex; align-items: center; height: var(--space_40); padding: 0 var(--space_16); font-size: var(--fs_sm); font-weight: 700; color: var(--txt_inv); border: 1px solid var(--line_inv); border-radius: var(--radius_md); transition: background-color var(--dur_fast) var(--ease_out);}
+.calc_use input:checked + span {color: var(--tit_color); background: var(--txt_inv); border-color: var(--txt_inv);}
+.calc_use input:focus-visible + span {outline: 2px solid var(--main_light); /* ok */ outline-offset: 2px; /* ok */}
+.calc_box .form_control {max-width: 240px; /* ok */ color: var(--txt_inv); background: var(--ad-dark); border-color: var(--line_inv);}
+.calc_box .input_group {max-width: 240px; /* ok */}
+.calc_result {display: flex; flex-direction: column; align-items: flex-start; gap: var(--space_8); margin-top: var(--space_20); padding-top: var(--space_20); border-top: 1px solid var(--line_inv);}
+.calc_num {display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space_8); color: var(--txt_inv);}
+.calc_num b {font-family: var(--tit_font); font-size: var(--fs_big); font-weight: 800; line-height: 1; color: var(--main_light);}
+.calc_extra {font-size: var(--fs_sm); font-weight: 700; color: var(--txt_inv);}
+.calc_note, .calc_warn {font-size: var(--fs_xs); color: var(--txt_inv_mute);}
+.calc_warn {display: flex; align-items: center; gap: var(--space_6); font-size: var(--fs_sm); color: var(--main_light);}
+
+/* ---------- 핵심 사실 4칸 띠 (G-01, 기준 시점) ---------- */
+.main_wrap > .main_facts {padding: 0; border-bottom: 1px solid var(--line_color);}
+.main_facts .inner {display: flex; align-items: center; gap: var(--space_24);}
+.fact_list {flex: 1 1 auto; display: flex;}
+.fact_list > div {flex: 1 1 0; padding: var(--space_24) var(--space_20); border-left: 1px solid var(--line_soft);}
+.fact_list > div:first-child {padding-left: 0; border-left: 0;}
+.fact_list dt {font-size: var(--fs_sm); color: var(--txt_color);}
+.fact_list dd {font-size: var(--fs_md); font-weight: 700; color: var(--tit_color);}
+.fact_list dd b {margin-right: var(--space_4); font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 800;}
+.fact_basis {flex: none; font-size: var(--fs_xs); color: var(--txt_mute);}
+
+/* ---------- 제품 : 탭 + 넓은 판 ---------- */
+.prod_tabs {margin-bottom: var(--space_32);}
+.prod_wrap {display: flex; gap: var(--col_gap);}
+.prod_img {flex: 0 0 44%; min-width: 0;}
+.prod_img img {width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius_lg);}
+.prod_body {flex: 1 1 0; min-width: 0;}
+.prod_body h3 {font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 800; color: var(--tit_color);}
+.prod_body > p {margin: var(--space_12) 0 var(--space_24); color: var(--txt_color);}
+.prod_spec {margin-bottom: var(--space_24); border-top: 2px solid var(--tit_color); /* ok */}
+.prod_spec div {display: flex; gap: var(--space_16); padding: var(--space_12) 0; border-bottom: 1px solid var(--line_soft);}
+.prod_spec dt {flex: 0 0 30%; font-size: var(--fs_sm); color: var(--txt_mute);}
+.prod_spec dd {font-size: var(--fs_sm); font-weight: 700; color: var(--txt_strong);}
+
+/* ---------- 형식승인 현황 : 세로 머리 + 표 ---------- */
+.main_wrap > .main_cert {background: var(--bg_soft);}
+.cert_wrap {display: flex; gap: var(--col_gap);}
+.cert_head {flex: 0 0 28%; min-width: 0;}
+.cert_head .main_exp {margin-top: var(--space_12);}
+.cert_tb {flex: 1 1 0; min-width: 0; overflow-x: auto;}
+.tb_normal {width: 100%; border-collapse: collapse; text-align: left; background: var(--bg_color);}
+.tb_normal th, .tb_normal td {padding: var(--space_16) var(--space_20); border-bottom: 1px solid var(--line_soft);}
+.tb_normal thead th {font-size: var(--fs_xs); font-weight: 800; color: var(--txt_inv); background: var(--ad-dark);}
+.tb_normal tbody th {font-size: var(--fs_md); font-weight: 700; color: var(--tit_color);}
+.tb_normal td {font-size: var(--fs_sm); color: var(--txt_color);}
+
+/* ---------- 교체 주기 : 번호 4칸, 번호를 여백에 걸고 본문을 제목에 맞춤 (T-05) ---------- */
+.cycle_wrap {display: flex; flex-direction: column; gap: var(--space_32);}
+.cycle_head {display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space_12) var(--space_32);}
+.cycle_head .main_exp {flex: 1 1 auto;}
+.cycle_list {display: flex; gap: var(--gap_card);}
+.cycle_list li {flex: 1 1 0; min-width: 0; display: flex; gap: var(--space_12); padding-top: var(--space_20); border-top: 4px solid var(--line_color); /* ok */}
+.cycle_list li:last-child {border-top-color: var(--main_color);}
+.cycle_num {flex: 0 0 var(--space_40); font-family: var(--tit_font); font-size: var(--fs_xl); font-weight: 800; color: var(--txt_mute);}
+.cycle_when {font-size: var(--fs_xs); font-weight: 800; color: var(--main_color);}
+.cycle_list h3 {margin: var(--space_4) 0 var(--space_8); font-size: var(--fs_lg); font-weight: 800; color: var(--tit_color);}
+.cycle_list li p:last-child {font-size: var(--fs_sm); color: var(--txt_color);}
+
+/* ---------- 납품 사례 : 대표 하나 + 줄 목록 ---------- */
+.case_wrap {display: flex; gap: var(--gap_card);}
+.case_main {position: relative; flex: 0 0 58%; min-width: 0; overflow: hidden; border-radius: var(--radius_lg);}
+.case_main img {width: 100%; aspect-ratio: 16 / 10; object-fit: cover;}
+.case_txt {position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: var(--space_4); padding: var(--space_40) var(--pad_card) var(--pad_card); background: linear-gradient(180deg, rgba(26, 27, 30, 0), rgba(26, 27, 30, .88));}
+.case_txt strong {font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 800; color: var(--txt_inv);}
+.case_txt span {font-size: var(--fs_sm); color: var(--txt_inv);}
+.case_list {flex: 1 1 0; min-width: 0; display: flex; flex-direction: column;}
+.case_list li {flex: 1 1 0; border-top: 1px solid var(--line_color);}
+.case_list li:last-child {border-bottom: 1px solid var(--line_color);}
+.case_list a {display: flex; flex-direction: column; justify-content: center; gap: var(--space_4); height: 100%; padding: var(--space_16) var(--space_20); border-left: 4px solid transparent; /* ok */ transition: border-color var(--dur_fast) var(--ease_out), background-color var(--dur_fast) var(--ease_out);}
+.case_list a:hover {background: var(--bg_soft); border-color: var(--main_color);}
+.case_list strong {font-size: var(--fs_md); color: var(--tit_color);}
+.case_list span {font-size: var(--fs_sm); color: var(--txt_mute);}
+
+/* ---------- 교육 / 점검 : 두 색 나눔 ---------- */
+.main_wrap > .main_service {padding: 0;}
+.service_wrap {display: flex;}
+.service_box {position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: flex-end; min-height: 380px; /* ok */ overflow: hidden;}
+.service_dark {background: var(--ad-dark);}
+.service_dark img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38;}
+.service_light {background: var(--bg_soft);}
+.service_txt {position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space_8); padding: var(--space_48) var(--gutter);}
+.service_label {font-size: var(--fs_sm); font-weight: 800; color: var(--main_color);}
+.service_dark .service_label {color: var(--main_light);}
+.service_txt strong {font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 800; color: var(--tit_color);}
+.service_txt > span:not(.service_label):not(.link_more) {color: var(--txt_color);}
+.service_dark strong, .service_dark .service_txt > span:not(.service_label):not(.link_more) {color: var(--txt_inv);}
+.service_txt .link_more {margin-top: var(--space_8);}
+
+/* ---------- 자료실 ---------- */
+.file_wrap {display: flex; gap: var(--col_gap);}
+.file_wrap .main_tit {flex: 0 0 28%;}
+.file_list {flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; gap: var(--space_8);}
+.file_list li {flex: 0 0 calc((100% - var(--space_8)) / 2); min-width: 0;}
+
+/* ---------- 견적 행동 띠 : 빨간 채운 띠 ---------- */
+.main_wrap > .main_cta {padding: var(--space_48) 0; background: var(--main_color);}
+.cta_wrap {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space_24) var(--col_gap);}
+.cta_wrap h2 {font-family: var(--tit_font); font-size: var(--fs_2xl); font-weight: 800; color: var(--txt_inv);}
+.cta_wrap p {margin-top: var(--space_8); color: var(--txt_inv);}
+.cta_btns {display: flex; flex-wrap: wrap; gap: var(--space_12);}
+
+@media (max-width: 1024px) {
+	.visual_wrap, .prod_wrap, .cert_wrap, .case_wrap, .file_wrap {flex-direction: column;}
+	.visual_left, .prod_img, .cert_head, .case_main {flex: none; width: 100%;}
+	.visual_photo {min-height: 320px; /* ok */}
+	.prod_body, .cert_tb, .case_list, .file_list {flex: none; width: 100%;}
+	.cycle_list {flex-wrap: wrap;}
+	.cycle_list li {flex: 0 0 calc((100% - var(--gap_card)) / 2);}
+}
+@media (max-width: 768px) {
+	.main_facts .inner {flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: var(--space_16);}
+	.fact_list {flex-wrap: wrap; width: 100%;}
+	.fact_list > div {flex: 0 0 50%; padding: var(--space_16) 0; border-left: 0;}
+	.service_wrap {flex-direction: column;}
+	.file_list li {flex-basis: 100%;}
+	[role="tab"] {padding: var(--space_12) var(--space_16); font-size: var(--fs_md);}
+	/* 좁은 화면 : 인증 표를 줄마다 쌓기 */
+	.tb_normal, .tb_normal tbody, .tb_normal tr {display: block;}
+	.tb_normal thead {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);}
+	.tb_normal tr {display: flex; flex-wrap: wrap; align-items: center; gap: var(--space_4) var(--space_12); padding: var(--space_16); border-bottom: 1px solid var(--line_soft);}
+	.tb_normal th, .tb_normal td {padding: 0; border: 0;}
+	.tb_normal tbody th {flex: 0 0 100%;}
+}
+@media (max-width: 425px) {
+	.cycle_list li {flex-basis: 100%;}
+}

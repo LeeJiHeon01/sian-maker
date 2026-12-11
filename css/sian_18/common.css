@@ -1,0 +1,66 @@
+@charset "utf-8";
+/* 시안 18 공통 부품 : 버튼(각진 6px · 화살표) · 섹션 머리(넓은 자간 머리글 + 큰 제목) · 단독 이동 링크(한 모양) · 상태 칩 · 분류 글 · 탭(미끄러지는 밑줄) · 폼 칸 · 체크 */
+
+/* ---------- 버튼 ---------- */
+.btn {display: inline-flex; align-items: center; justify-content: center; gap: var(--space_8); height: var(--btn_h); padding: 0 var(--space_24); font-size: var(--fs_md); font-weight: 700; border: 1px solid transparent; border-radius: var(--radius_sm); transition: background-color var(--dur_fast) var(--ease_out), border-color var(--dur_fast) var(--ease_out), transform var(--dur_fast) var(--ease_out);}
+.btn i {font-size: var(--icon_sm); transition: transform var(--dur_fast) var(--ease_out);}
+.btn:hover i {transform: translateX(var(--space_4));}
+.btn:active {transform: scale(.98);}
+.btn.sm {height: var(--space_40); padding: 0 var(--space_16); font-size: var(--fs_sm);}
+.btn-primary {color: var(--ad-white); background: var(--main_color);}
+.btn-primary:hover {background: var(--ink_2);}
+.btn-dark {color: var(--txt_inv); background: var(--ad-dark);}
+.btn-dark:hover {background: var(--ink_2);}
+.btn-line-dark {color: var(--tit_color); border-color: var(--tit_color);}
+.btn-line-dark:hover {background: var(--bg_soft);}
+.btn-line-light {color: var(--txt_inv); border-color: var(--txt_inv);}
+.btn-line-light:hover {background: var(--line_inv);}
+.btn:disabled {color: var(--txt_mute); background: var(--bg_soft); cursor: not-allowed;}
+.btn-icon {display: inline-flex; align-items: center; justify-content: center;}
+
+/* ---------- 섹션 머리 : 정보가 있을 때만 한국어 머리 줄(건수 · 기간) + 좁은 자간 큰 제목 + 한 줄 설명 ---------- */
+.main_head {display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space_24) var(--col_gap); margin-bottom: var(--space_32);}
+.eyebrow {display: block; margin-bottom: var(--space_10); font-size: var(--fs_sm); font-weight: 700; letter-spacing: var(--ls_eyebrow); color: var(--main_color);}
+.main_tit {font-family: var(--tit_font); font-size: var(--fs_3xl); font-weight: 800; line-height: 1.2; letter-spacing: var(--ls_tit); color: var(--tit_color);}
+.main_exp {margin-top: var(--space_12); font-size: var(--fs_md); color: var(--txt_color);}
+
+/* 단독 이동 링크 : 모든 더보기 · 자세히는 이 한 모양 (8-2-2 X-03) */
+.link_more {display: inline-flex; align-items: center; gap: var(--space_10); padding-bottom: var(--space_6); font-size: var(--fs_sm); font-weight: 700; color: var(--tit_color); border-bottom: 1px solid var(--tit_color); white-space: nowrap;}
+.link_more i {display: inline-flex; align-items: center; justify-content: center; width: var(--space_24); height: var(--space_24); font-size: var(--fs_sm); color: var(--txt_inv); background: var(--tit_color); border-radius: 50%; transition: transform var(--dur_fast) var(--ease_out);}
+.link_more:hover i, a:hover .link_more i {transform: translateX(var(--space_4));}
+.link_more.inv {color: var(--txt_inv); border-color: var(--txt_inv);}
+.link_more.inv i {color: var(--tit_color); background: var(--txt_inv);}
+
+/* ---------- 상태 칩 · 분류 글 ---------- */
+.state {display: inline-flex; align-items: center; gap: var(--space_6); height: 28px; /* ok */ padding: 0 var(--space_10); font-size: var(--fs_xs); font-weight: 700; color: var(--txt_strong); background: var(--bg_soft); border-radius: var(--radius_sm); white-space: nowrap;}
+.state::before {content: ''; width: var(--space_6); height: var(--space_6); background: currentColor; border-radius: 50%;}
+.state.ing {color: var(--tit_color); background: var(--main_soft);}
+.state.ing::before {background: var(--main_color);}
+.state.end {color: var(--txt_mute);}
+.state.soon {color: var(--txt_inv); background: var(--ad-dark);}
+.state.soon::before {background: var(--main_light);}
+.cate {font-size: var(--fs_xs); font-weight: 700; letter-spacing: .04em; color: var(--txt_mute);}
+.d_day {font-family: var(--tit_font); font-weight: 800; color: var(--main_color); font-variant-numeric: tabular-nums; white-space: nowrap;}
+.d_day.end {color: var(--txt_mute);}
+
+/* ---------- 탭 : 글자 탭 + 미끄러지는 밑줄 ---------- */
+.tab_list {position: relative; display: flex; gap: var(--space_4); border-bottom: 1px solid var(--line_color);}
+.tab_list::after {content: ''; position: absolute; left: 0; bottom: -1px; width: var(--tab_w, 0); height: 3px; /* ok */ background: var(--tit_color); transform: translateX(var(--tab_x, 0)); transition: transform var(--dur_base) var(--ease_out), width var(--dur_base) var(--ease_out); /* ok */}
+.tab_list [role="tab"] {padding: var(--space_12) var(--space_16); font-size: var(--fs_md); font-weight: 700; color: var(--txt_mute); white-space: nowrap; transition: color var(--dur_fast) var(--ease_out);}
+.tab_list [role="tab"]:hover, .tab_list [role="tab"][aria-selected="true"] {color: var(--tit_color);}
+.tab_list [role="tab"] small {margin-left: var(--space_4); font-size: var(--fs_xs); font-weight: 600; color: var(--main_color);}
+[role="tabpanel"] {opacity: 0; transition: opacity var(--dur_fast) var(--ease_out);}
+[role="tabpanel"][data-state="open"] {opacity: 1;}
+
+/* ---------- 폼 칸 · 체크 ---------- */
+.form_group + .form_group {margin-top: var(--space_20);}
+.form_label {display: block; margin-bottom: var(--space_8); font-size: var(--fs_sm); font-weight: 700; color: var(--tit_color);}
+.form_label em {margin-left: var(--space_4); font-style: normal; color: var(--ad-danger);}
+.form_control {width: 100%; height: var(--btn_h); padding: 0 var(--space_16); font-size: var(--fs_md); color: var(--tit_color); background: var(--bg_card); border: 1px solid var(--line_form); border-radius: var(--radius_sm); transition: border-color var(--dur_fast) var(--ease_out);}
+.form_control::placeholder {color: var(--txt_mute);}
+.form_control:hover {border-color: var(--tit_color);}
+.form_control[aria-invalid="true"] {border-color: var(--ad-danger);}
+.form_exp {margin-top: var(--space_6); font-size: var(--fs_xs); color: var(--txt_mute);}
+.form_err {margin-top: var(--space_6); font-size: var(--fs_xs); font-weight: 600; color: var(--ad-danger);}
+.designChk {display: inline-flex; align-items: center; gap: var(--space_8); font-size: var(--fs_sm); color: var(--txt_color); cursor: pointer;}
+.designChk input {width: 20px; height: 20px; /* ok */ accent-color: var(--main_color);}

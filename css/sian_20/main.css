@@ -1,0 +1,127 @@
+@charset "utf-8";
+/* 시안 20 메인 : 세로 사진 아코디언 · 축제 달력 가로 막대 · 코스 탭(사진 + 번호 걸친 일정) · 예약 현황 진한 띠 · 큰 인용(사진 녹임) · 안내소 약도 · 패스 행동 띠 · 알림 카드(귀퉁이 홈 + 원 화살표) */
+
+.main_wrap > section {padding: var(--section_gap) 0;}
+
+/* ---------- 비주얼 : 제목 줄 + 세로 사진 아코디언 5칸 ---------- */
+.main_wrap > .main_visual {padding: calc(var(--header_h) + var(--space_48)) 0 var(--space_40);}
+.visual_head {display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space_16) var(--space_40); margin-bottom: var(--space_28);}
+.visual_head h1 {font-family: var(--tit_font); font-size: var(--fs_hero); font-weight: 700; line-height: 1.22; color: var(--tit_color);}
+.visual_term {display: flex; flex-direction: column; align-items: flex-end; gap: var(--space_4); text-align: right;}
+.visual_term b {font-family: var(--tit_font); font-size: var(--fs_2xl); color: var(--main_light);}
+.visual_term span {font-size: var(--fs_sm); color: var(--txt_color);}
+.fest_list {display: flex; gap: var(--space_10); height: clamp(380px, 36vw, 560px); /* ok */}
+.fest_list li {flex: 1 1 0; min-width: 0;}
+.fest_list li.on {flex-grow: 4;}
+.fest_list a {position: relative; display: block; height: 100%; overflow: hidden; border-radius: var(--radius_lg);}
+.fest_list img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
+.fest_list a::after {content: ''; position: absolute; inset: 0; background: var(--photo_shade);}
+.fest_name {position: absolute; left: 50%; bottom: var(--space_24); z-index: 1; font-family: var(--tit_font); font-size: var(--fs_lg); color: var(--tit_color); white-space: nowrap; writing-mode: vertical-rl; transform: translateX(-50%); transition: opacity var(--dur_fast) var(--ease_out);}
+.fest_info {position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space_8); padding: var(--pad_card); opacity: 0; transition: opacity var(--dur_base) var(--ease_out);}
+.fest_list li.on .fest_name {opacity: 0;}
+.fest_list li.on .fest_info {opacity: 1; transition-delay: var(--dur_fast);}
+.fest_date {padding: var(--space_4) var(--space_12); font-size: var(--fs_sm); font-weight: 700; color: var(--ad-white); background: var(--main_color); border-radius: var(--radius_pill);}
+.fest_info strong {font-family: var(--tit_font); font-size: var(--fs_3xl); color: var(--tit_color);}
+.fest_exp {max-width: 46ch; color: var(--txt_strong);}
+.fest_place {display: inline-flex; align-items: center; gap: var(--space_6); font-size: var(--fs_sm); color: var(--txt_strong);}
+
+/* ---------- 축제 달력 : 석 달 눈금 위 가로 막대 ---------- */
+.cal_wrap {padding: var(--pad_card); background: var(--bg_card); border-radius: var(--radius_lg);}
+.cal_months {display: flex; margin-left: 28%; padding-bottom: var(--space_8); border-bottom: 1px solid var(--line_color);}
+.cal_months li {flex: 1 1 0; font-size: var(--fs_sm); font-weight: 700; color: var(--txt_strong);}
+.cal_months li + li {border-left: 1px solid var(--line_color); padding-left: var(--space_8);}
+.cal_rows li {display: flex; align-items: center; min-height: var(--space_48); border-bottom: 1px solid var(--line_soft);}
+.cal_name {flex: 0 0 28%; padding-right: var(--space_16); font-size: var(--fs_sm); font-weight: 700; color: var(--tit_color);}
+.cal_track {position: relative; flex: 1 1 auto; height: var(--space_16);}
+.cal_bar {position: absolute; top: 0; bottom: 0; left: var(--start); width: var(--len); min-width: var(--space_16); background: var(--main_light); border-radius: var(--radius_pill);}
+
+/* ---------- 여행 코스 : 사진 + 번호를 여백에 건 일정 (T-05) ---------- */
+.course_tabs {margin-bottom: var(--space_24);}
+.course_wrap {display: flex; gap: var(--col_gap);}
+.course_img {flex: 0 0 48%; min-width: 0;}
+.course_img img {width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius_lg);}
+.course_body {flex: 1 1 0; min-width: 0;}
+.course_body h3 {font-family: var(--tit_font); font-size: var(--fs_2xl); color: var(--tit_color);}
+.course_time {margin: var(--space_6) 0 var(--space_20); font-size: var(--fs_sm); color: var(--txt_color);}
+.stop_list li {display: flex; gap: var(--space_20); padding: var(--space_16) 0; border-top: 1px solid var(--line_soft);}
+.stop_num {flex: 0 0 var(--space_40); display: inline-flex; align-items: center; justify-content: center; height: var(--space_40); font-family: var(--tit_font); font-size: var(--fs_lg); color: var(--ad-white); background: var(--main_color); border-radius: 50%;}
+.stop_time {font-size: var(--fs_xs); font-weight: 700; color: var(--main_light);}
+.stop_list strong {display: block; margin: var(--space_4) 0; font-size: var(--fs_lg); color: var(--tit_color);}
+.stop_list li p:last-child {font-size: var(--fs_sm); color: var(--txt_color);}
+
+/* ---------- 체험 예약 현황 : 진한 자두색 띠 + 표 ---------- */
+.main_wrap > .main_exp_rsv {background: var(--bg_band);}
+.rsv_tb {overflow-x: auto;}
+.tb_normal {width: 100%; min-width: 720px; /* ok */ border-collapse: collapse; text-align: left;}
+.tb_normal th, .tb_normal td {padding: var(--space_16); border-bottom: 1px solid var(--line_inv);}
+.tb_normal thead th {font-size: var(--fs_xs); font-weight: 700; color: var(--txt_inv_mute);}
+.tb_normal tbody th {font-size: var(--fs_md); font-weight: 700; color: var(--tit_color);}
+.tb_normal td {font-size: var(--fs_sm); color: var(--txt_strong);}
+.seat {display: flex; align-items: center; gap: var(--space_12);}
+.seat_bar {position: relative; flex: 0 0 96px; /* ok */ height: var(--space_8); background: var(--line_inv); border-radius: var(--radius_pill);}
+.seat_bar::after {content: ''; position: absolute; inset: 0; background: var(--main_light); border-radius: inherit; transform: scaleX(var(--fill, 0)); transform-origin: 0 50%;}
+
+/* ---------- 여행자 한마디 : 큰 인용, 사진 오른쪽을 바탕으로 녹임 (P-03) ---------- */
+.review_wrap {display: flex; align-items: center; gap: var(--col_gap);}
+.review_img {position: relative; flex: 0 0 36%; min-width: 0; overflow: hidden; border-radius: var(--radius_lg);}
+.review_img img {width: 100%; aspect-ratio: 4 / 5; object-fit: cover;}
+.review_img::after {content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23, 17, 28, 0) 50%, var(--bg_color) 100%);}
+.review_txt {flex: 1 1 0; min-width: 0;}
+.review_txt blockquote p {font-family: var(--tit_font); font-size: var(--fs_3xl); line-height: 1.4; color: var(--tit_color);}
+.review_txt blockquote p::before {content: '“'; color: var(--main_light);}
+.review_txt blockquote footer {margin: var(--space_20) 0 var(--space_32); font-size: var(--fs_sm); color: var(--txt_color);}
+
+/* ---------- 관광 안내소 : 약도 + 목록 ---------- */
+.center_wrap {display: flex; align-items: center; gap: var(--col_gap);}
+.center_map {flex: 0 0 50%; min-width: 0;}
+.center_map img {width: 100%; height: auto;}
+.center_body {flex: 1 1 0; min-width: 0;}
+.center_body .main_exp {margin: var(--space_8) 0 var(--space_24);}
+.center_list li {display: flex; flex-direction: column; gap: var(--space_4); padding: var(--space_20); background: var(--bg_card); border-radius: var(--radius_md);}
+.center_list li + li {margin-top: var(--space_8);}
+.center_list strong {font-size: var(--fs_lg); color: var(--tit_color);}
+.center_list span {font-size: var(--fs_sm); color: var(--txt_color);}
+.center_list a {display: inline-flex; align-items: center; gap: var(--space_6); font-family: var(--tit_font); font-size: var(--fs_xl); color: var(--main_light);}
+
+/* ---------- 나이트 패스 : 대표색 채운 띠 (C-02) ---------- */
+.main_wrap > .main_pass {padding: var(--space_48) 0; background: var(--main_color);}
+.pass_wrap {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space_24) var(--col_gap);}
+.pass_wrap h2 {font-family: var(--tit_font); font-size: var(--fs_2xl); color: var(--txt_inv);}
+.pass_wrap h2 b {margin-left: var(--space_8); color: var(--txt_inv);}
+.pass_wrap p {margin-top: var(--space_8); color: var(--txt_inv);}
+.pass_btns {display: flex; flex-wrap: wrap; gap: var(--space_12);}
+
+/* ---------- 알림 : 균등 카드, 오른쪽 아래 귀퉁이 홈 + 원 화살표 (X-01) ---------- */
+.news_list {display: flex; gap: var(--gap_card);}
+.news_list li {flex: 1 1 0; min-width: 0;}
+.news_list li {position: relative;}
+.news_list a {position: relative; isolation: isolate; display: flex; flex-direction: column; gap: var(--space_8); height: 100%; min-height: 200px; /* ok */ padding: var(--pad_card) var(--pad_card) var(--space_64);}
+.news_list a::before {content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg_card); border-radius: var(--radius_lg); -webkit-mask: radial-gradient(circle 34px at 100% 100%, transparent 98%, #000 100%); mask: radial-gradient(circle 34px at 100% 100%, transparent 98%, #000 100%); /* ok */}
+.news_list strong {font-size: var(--fs_lg); line-height: 1.45; color: var(--tit_color);}
+.news_date {margin-top: auto; font-size: var(--fs_sm); color: var(--txt_mute);}
+.news_go {position: absolute; right: 0; bottom: 0; display: inline-flex; align-items: center; justify-content: center; width: var(--space_48); height: var(--space_48); font-size: var(--icon_md); color: var(--ad-white); background: var(--main_color); border-radius: 50%; transition: transform var(--dur_fast) var(--ease_out);}
+.news_list a:hover .news_go {transform: rotate(45deg);}
+.news_list a:hover strong {text-decoration: underline; text-underline-offset: 4px; /* ok */}
+
+@media (max-width: 1024px) {
+	.course_wrap, .center_wrap {flex-direction: column;}
+	.course_img, .center_map {flex: none; width: 100%;}
+	.course_body, .center_body {flex: none; width: 100%;}
+	.review_img {flex-basis: 40%;}
+	.news_list {flex-wrap: wrap;}
+	.news_list li {flex: 0 0 calc((100% - var(--gap_card)) / 2);}
+}
+@media (max-width: 768px) {
+	.fest_list {flex-direction: column; height: auto;}
+	.fest_list li, .fest_list li.on {flex: none; height: 96px; /* ok */}
+	.fest_list li.on {height: 360px; /* ok */}
+	.fest_name {left: var(--space_20); bottom: 50%; writing-mode: horizontal-tb; transform: translateY(50%);}
+	.visual_term {align-items: flex-start; text-align: left;}
+	.review_wrap {flex-direction: column; align-items: flex-start;}
+	.review_img {flex: none; width: 60%;}
+	.cal_months {margin-left: 0;}
+	.cal_rows li {flex-wrap: wrap; padding: var(--space_8) 0;}
+	.cal_name {flex-basis: 100%;}
+	.cal_track {flex: 0 0 100%; margin-top: var(--space_6);}
+	.news_list li {flex-basis: 100%;}
+}

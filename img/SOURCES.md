@@ -162,3 +162,49 @@
 | 아이콘 | boxicons 2.1.4 (시안 15 · 12) | unpkg CDN | MIT | 2026-11-29 |
 | 글꼴 | IBM Plex Sans KR (시안 17 제목 · 숫자) | Google Fonts CDN | SIL OFL 1.1 | 2026-12-09 |
 | 아이콘 | boxicons 2.1.4 (시안 17) | unpkg CDN | MIT | 2026-12-09 |
+| 글꼴 | SUIT Variable 2.0.5 (시안 18 제목) | jsDelivr CDN (sun-typeface/SUIT) | SIL OFL 1.1 | 2026-12-11 |
+| 그림 | img/sian_18/logo_mark.svg · motif_sunrise.svg · org/*.svg(가상 기관 8) | 직접 그림 | 자체 제작 | 2026-12-11 |
+| 사진 | img/sian_18/visual-industrial-park.jpg | https://unsplash.com/photos/kgMmpS9yvig | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/biz-tech-lab.jpg | https://unsplash.com/photos/8yS04veb1TQ | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/biz-export-port.jpg | https://unsplash.com/photos/NndKt2kF1L4 | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/biz-hr-engineers.jpg | https://unsplash.com/photos/WjOWazUPAss | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/biz-startup-office.jpg | https://unsplash.com/photos/dZxQn4VEv2M | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/edu-mes-line.jpg | https://unsplash.com/photos/KP6XQIEjjPA | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/edu-briefing.jpg | https://unsplash.com/photos/zt6OxRORM2g | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/edu-trade-desk.jpg | https://unsplash.com/photos/VWcPlbHglYc | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/edu-safety.jpg | https://unsplash.com/photos/wXs0mncHyfI | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/edu-ir-pitch.jpg | https://unsplash.com/photos/RfiBK6Y_upQ | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/tenant-food.jpg | https://unsplash.com/photos/69xMOSSOgLI | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/tenant-metal.jpg | https://unsplash.com/photos/O6YIDLs4AZE | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/tenant-sensor.jpg | https://unsplash.com/photos/3GZi6OpSDcY | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 사진 | img/sian_18/tenant-bio.jpg | https://unsplash.com/photos/_N7I1JyPYJw | Unsplash License (무료 검색 결과) | 2026-12-11 |
+| 글꼴 | 에스코어 드림 (시안 19 제목) | jsDelivr (projectnoonnu) | S-Core 무료 글꼴 — 상업 이용 허용 | 2026-12-12 |
+| 글꼴 | 카페24 써라운드 (시안 20 제목) | jsDelivr (projectnoonnu) | 카페24 무료 글꼴 — 상업 이용 허용 | 2026-12-12 |
+| 글꼴 | Paperlogy (시안 21 제목) | jsDelivr (projectnoonnu) | SIL OFL 1.1 | 2026-12-12 |
+| 그림 | img/sian_19/logo_mark.svg · motif · org/*.svg (가상 기관) | 직접 그림 | 자체 제작 | 2026-12-12 |
+| 사진 | img/sian_19/cover-lab-team.jpg | https://unsplash.com/photos/XLQuTdktpa8 | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_19/story-microscope.jpg | https://unsplash.com/photos/mO1eipp0ah8 | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_19/story-robot-arm.jpg | https://unsplash.com/photos/gEtezQMsu64 | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_19/story-battery.jpg | https://unsplash.com/photos/CH7kRmyBQ4I | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_19/story-flask.jpg | https://unsplash.com/photos/oCAsj5Tslic | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_19/campus-hall.jpg | https://unsplash.com/photos/JJSsYBO1aEs | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_19/fac-equipment.jpg | https://unsplash.com/photos/_9xRHrMOjeg | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_19/fac-incubator.jpg | https://unsplash.com/photos/ZKHksse8tUU | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_19/fac-prototype.jpg | https://unsplash.com/photos/NnGF2hsjtP8 | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 그림 | img/sian_20/logo_mark.svg · motif · org/*.svg (가상 기관) | 직접 그림 | 자체 제작 | 2026-12-12 |
+| 사진 | img/sian_20/fest-lantern-water.jpg | https://unsplash.com/photos/g5_KRSGemRA | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_20/fest-fireworks.jpg | https://unsplash.com/photos/ITe2NVbfefc | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_20/fest-night-market.jpg | https://unsplash.com/photos/zu_-vaLNzCI | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_20/fest-harbor.jpg | https://unsplash.com/photos/B3PEnkWKVXQ | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_20/fest-sky-lantern.jpg | https://unsplash.com/photos/IKUkv1T6iGQ | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_20/course-sunset-boats.jpg | https://unsplash.com/photos/uH78k0Yk7Yo | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_20/course-street-food.jpg | https://unsplash.com/photos/QAkqxrH6mvc | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_20/course-lantern-street.jpg | https://unsplash.com/photos/aNoW1UZnXEo | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 그림 | img/sian_21/logo_mark.svg · motif · org/*.svg (가상 기관) | 직접 그림 | 자체 제작 | 2026-12-12 |
+| 사진 | img/sian_21/hero-extinguisher.jpg | https://unsplash.com/photos/PWOV__8cRpw | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_21/prod-row.jpg | https://unsplash.com/photos/wNDZ0uSCB5A | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_21/prod-exit.jpg | https://unsplash.com/photos/lYyyP0ltB54 | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_21/edu-hydrant.jpg | https://unsplash.com/photos/bPUvUVxPzGE | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_21/case-warehouse.jpg | https://unsplash.com/photos/h3pVxOIpnzk | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_21/case-factory.jpg | https://unsplash.com/photos/3lkaszxWfGc | Unsplash License (무료 검색 결과) | 2026-12-12 |
+| 사진 | img/sian_21/case-parking.jpg | https://unsplash.com/photos/ukf9P1g4xiQ | Unsplash License (무료 검색 결과) | 2026-12-12 |
