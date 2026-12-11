@@ -39,6 +39,15 @@
                     <httpConnector>
                         <port>8090</port>
                     </httpConnector>
+                    <!-- http://localhost:8090/ -> /sian-maker/ (prototype list) -->
+                    <contextHandlers>
+                        <contextHandler implementation="org.eclipse.jetty.server.handler.MovedContextHandler">
+                            <contextPath>/</contextPath>
+                            <newContextURL>/sian-maker/</newContextURL>
+                            <discardPathInfo>true</discardPathInfo>
+                            <discardQuery>true</discardQuery>
+                        </contextHandler>
+                    </contextHandlers>
                 </configuration>
             </plugin>
         </plugins>
